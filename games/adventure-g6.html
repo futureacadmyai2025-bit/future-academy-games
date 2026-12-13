@@ -1,0 +1,2188 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="ai-matrix">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>أكاديمية الذكاء الاصطناعي وعلماء الجبر والهندسة التحليلية 2027 — الصف 6 الابتدائي</title>
+<style>
+:root, [data-theme="ai-matrix"] {
+  --bg-main: #040914;
+  --bg-grad: radial-gradient(circle at 18% 15%, #0f2942 0%, #040914 60%, #020409 100%);
+  --card-bg: rgba(11, 25, 44, 0.93);
+  --card-border: rgba(6, 182, 212, 0.4);
+  --primary: #06b6d4;
+  --primary-dark: #0891b2;
+  --secondary: #f59e0b;
+  --accent: #6366f1;
+  --danger: #ef4444;
+  --success: #10b981;
+  --text-main: #f8fafc;
+  --text-muted: #94a3b8;
+  --panel-bg: rgba(7, 16, 30, 0.93);
+  --shadow: 0 12px 32px rgba(0, 0, 0, 0.55);
+}
+[data-theme="royal-sapphire"] {
+  --bg-main: #080720;
+  --bg-grad: radial-gradient(circle at 20% 20%, #1e1b4b 0%, #080720 60%, #040310 100%);
+  --card-bg: rgba(23, 21, 64, 0.93);
+  --card-border: rgba(99, 102, 241, 0.42);
+  --primary: #6366f1;
+  --primary-dark: #4f46e5;
+  --secondary: #ec4899;
+  --accent: #06b6d4;
+  --text-main: #f5f3ff;
+  --text-muted: #cbd5e1;
+  --panel-bg: rgba(13, 12, 38, 0.93);
+}
+[data-theme="quantum-gold"] {
+  --bg-main: #161105;
+  --bg-grad: radial-gradient(circle at 20% 20%, #3b2d0d 0%, #161105 60%, #090702 100%);
+  --card-bg: rgba(38, 29, 9, 0.93);
+  --card-border: rgba(245, 158, 11, 0.45);
+  --primary: #f59e0b;
+  --primary-dark: #d97706;
+  --secondary: #10b981;
+  --accent: #38bdf8;
+  --text-main: #fef3c7;
+  --text-muted: #fde68a;
+  --panel-bg: rgba(22, 17, 5, 0.93);
+}
+[data-theme="daylight-academy"] {
+  --bg-main: #f8fafc;
+  --bg-grad: linear-gradient(135deg, #ecfeff 0%, #e0e7ff 55%, #fef3c7 100%);
+  --card-bg: rgba(255, 255, 255, 0.96);
+  --card-border: rgba(8, 145, 178, 0.35);
+  --primary: #0891b2;
+  --primary-dark: #0e7490;
+  --secondary: #d97706;
+  --accent: #4f46e5;
+  --text-main: #0f172a;
+  --text-muted: #475569;
+  --panel-bg: rgba(241, 245, 249, 0.95);
+  --shadow: 0 10px 25px rgba(15, 23, 42, 0.1);
+}
+* { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, system-ui, -apple-system, sans-serif; }
+body {
+  background: var(--bg-grad);
+  background-color: var(--bg-main);
+  color: var(--text-main);
+  min-height: 100vh;
+  overflow-x: hidden;
+  padding-bottom: 92px;
+  line-height: 1.5;
+}
+body.reduced-motion * { animation: none !important; transition: none !important; }
+.num-ltr { direction: ltr; display: inline-block; unicode-bidi: embed; font-weight: 800; }
+
+/* Header HUD */
+.hud-header {
+  position: sticky; top: 0; z-index: 100;
+  background: var(--panel-bg);
+  backdrop-filter: blur(12px);
+  border-bottom: 2px solid var(--card-border);
+  padding: 10px 16px;
+  display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px;
+  box-shadow: var(--shadow);
+}
+.brand-box { display: flex; align-items: center; gap: 10px; }
+.avatar-orb {
+  width: 48px; height: 48px; border-radius: 14px;
+  background: linear-gradient(135deg, var(--primary), var(--accent));
+  display: flex; align-items: center; justify-content: center;
+  font-size: 26px; cursor: pointer;
+  box-shadow: 0 4px 12px rgba(6, 182, 212, 0.4);
+  border: 2px solid #fff;
+}
+.brand-txt h1 { font-size: 1.02rem; font-weight: 900; color: var(--primary); }
+.brand-txt p { font-size: 0.78rem; color: var(--text-muted); font-weight: 700; }
+
+.hud-stats { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.stat-pill {
+  background: var(--card-bg);
+  border: 1.5px solid var(--card-border);
+  padding: 5px 11px; border-radius: 999px;
+  display: flex; align-items: center; gap: 5px;
+  font-size: 0.85rem; font-weight: 800;
+}
+.rank-badge {
+  background: linear-gradient(135deg, var(--accent), var(--primary-dark));
+  color: #fff; padding: 5px 12px; border-radius: 999px;
+  font-size: 0.8rem; font-weight: 900;
+}
+.hud-btn {
+  background: var(--card-bg); color: var(--text-main);
+  border: 1.5px solid var(--card-border);
+  padding: 6px 11px; border-radius: 10px;
+  cursor: pointer; font-weight: 800; font-size: 0.82rem;
+  transition: transform 0.15s, border-color 0.15s;
+}
+.hud-btn:hover { transform: translateY(-2px); border-color: var(--primary); }
+
+/* Container & Screens */
+.app-container { max-width: 1240px; margin: 16px auto; padding: 0 14px; }
+.screen { display: none; animation: fadeIn 0.25s ease; }
+.screen.active { display: block; }
+@keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+
+/* Bottom Navigation */
+.bottom-nav {
+  position: fixed; bottom: 0; left: 0; right: 0; z-index: 100;
+  background: var(--panel-bg);
+  backdrop-filter: blur(14px);
+  border-top: 2px solid var(--card-border);
+  display: flex; justify-content: center; gap: 5px; padding: 8px 8px;
+  overflow-x: auto;
+}
+.nav-tab {
+  flex: 1; max-width: 140px; min-width: 78px;
+  background: var(--card-bg); color: var(--text-muted);
+  border: 1.5px solid transparent; border-radius: 12px;
+  padding: 6px 5px; cursor: pointer;
+  display: flex; flex-direction: column; align-items: center; gap: 2px;
+  font-size: 0.72rem; font-weight: 800; transition: all 0.2s;
+}
+.nav-tab .ico { font-size: 1.2rem; }
+.nav-tab.active {
+  color: var(--text-main);
+  border-color: var(--primary);
+  background: linear-gradient(180deg, rgba(6,182,212,0.22), var(--card-bg));
+  transform: translateY(-3px);
+}
+
+/* Hero Banner */
+.hero-banner {
+  background: linear-gradient(135deg, rgba(6,182,212,0.2), rgba(99,102,241,0.18), rgba(245,158,11,0.14));
+  border: 2px solid var(--card-border);
+  border-radius: 20px; padding: 18px 20px; margin-bottom: 16px;
+  display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 14px;
+  box-shadow: var(--shadow);
+}
+.hero-info h2 { font-size: 1.3rem; font-weight: 900; color: var(--primary); margin-bottom: 4px; }
+.hero-info p { font-size: 0.88rem; color: var(--text-muted); max-width: 710px; }
+.filter-bar { display: flex; gap: 7px; flex-wrap: wrap; margin-bottom: 14px; }
+.filter-chip {
+  background: var(--card-bg); color: var(--text-muted);
+  border: 1.5px solid var(--card-border);
+  padding: 7px 14px; border-radius: 999px;
+  cursor: pointer; font-weight: 800; font-size: 0.82rem;
+}
+.filter-chip.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+
+/* Units Grid */
+.units-grid {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 14px;
+}
+.unit-card {
+  background: var(--card-bg);
+  border: 2px solid var(--card-border);
+  border-radius: 18px; padding: 16px;
+  display: flex; flex-direction: column; justify-content: space-between; gap: 12px;
+  box-shadow: var(--shadow); transition: transform 0.2s, border-color 0.2s;
+}
+.unit-card:hover { transform: translateY(-4px); border-color: var(--primary); }
+.unit-top { display: flex; align-items: flex-start; gap: 12px; }
+.unit-icon {
+  width: 52px; height: 52px; border-radius: 14px; flex-shrink: 0;
+  background: linear-gradient(135deg, rgba(6,182,212,0.25), rgba(99,102,241,0.25));
+  border: 1.5px solid var(--primary);
+  display: flex; align-items: center; justify-content: center; font-size: 1.65rem;
+}
+.unit-meta { flex: 1; }
+.unit-tag {
+  display: inline-block; font-size: 0.7rem; font-weight: 900;
+  padding: 2px 8px; border-radius: 6px; margin-bottom: 4px;
+  background: rgba(245, 158, 11, 0.2); color: var(--secondary);
+}
+.unit-title { font-size: 0.98rem; font-weight: 900; margin-bottom: 4px; }
+.unit-desc { font-size: 0.79rem; color: var(--text-muted); }
+.unit-prog-wrap { background: rgba(255,255,255,0.08); height: 8px; border-radius: 99px; overflow: hidden; }
+.unit-prog-bar { height: 100%; background: linear-gradient(90deg, var(--primary), var(--accent)); width: 0%; transition: width 0.3s; }
+.unit-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+.btn {
+  border: none; border-radius: 11px; padding: 9px 13px;
+  font-weight: 800; font-size: 0.82rem; cursor: pointer;
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  transition: transform 0.15s, opacity 0.15s;
+}
+.btn:hover { transform: translateY(-2px); }
+.btn-primary { background: linear-gradient(135deg, var(--primary), var(--primary-dark)); color: #fff; flex: 1; }
+.btn-exam { background: linear-gradient(135deg, var(--secondary), #b45309); color: #fff; flex: 1; }
+.btn-accent { background: linear-gradient(135deg, var(--accent), #4338ca); color: #fff; }
+.btn-outline { background: transparent; color: var(--text-main); border: 1.5px solid var(--card-border); }
+
+/* Quiz & Exam Arena */
+.quiz-box {
+  background: var(--card-bg); border: 2px solid var(--card-border);
+  border-radius: 20px; padding: 20px; box-shadow: var(--shadow);
+}
+.quiz-header {
+  display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px;
+  padding-bottom: 12px; margin-bottom: 14px; border-bottom: 1.5px solid var(--card-border);
+}
+.q-prompt {
+  font-size: 1.18rem; font-weight: 900; margin: 12px 0;
+  padding: 14px; border-radius: 14px;
+  background: rgba(6, 182, 212, 0.12); border-right: 4px solid var(--primary);
+}
+.visual-widget {
+  margin: 14px 0; padding: 14px; border-radius: 16px;
+  background: var(--panel-bg); border: 1.5px solid var(--card-border);
+  text-align: center;
+}
+.options-grid {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 10px; margin-top: 14px;
+}
+.opt-btn {
+  background: var(--panel-bg); color: var(--text-main);
+  border: 2px solid var(--card-border); border-radius: 14px;
+  padding: 13px 14px; font-size: 1rem; font-weight: 800;
+  cursor: pointer; transition: all 0.15s; text-align: center;
+}
+.opt-btn:hover { border-color: var(--primary); transform: translateY(-2px); }
+.opt-btn.correct { background: rgba(16, 185, 129, 0.25); border-color: var(--success); color: #34d399; }
+.opt-btn.wrong { background: rgba(239, 68, 68, 0.25); border-color: var(--danger); color: #f87171; }
+
+/* Digital Scratchpad inside Question */
+.scratchpad-drawer {
+  margin-top: 14px; background: var(--panel-bg);
+  border: 2px dashed var(--primary); border-radius: 14px; padding: 10px;
+  display: none;
+}
+.scratchpad-drawer.open { display: block; }
+.scratch-canvas {
+  width: 100%; height: 185px; background: #030712;
+  border-radius: 10px; cursor: crosshair; touch-action: none;
+  border: 1px solid var(--card-border);
+}
+
+/* Arcade Game Cards */
+.arcade-grid {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 14px; margin-bottom: 18px;
+}
+.arcade-card {
+  background: var(--card-bg); border: 2px solid var(--card-border);
+  border-radius: 16px; padding: 16px; cursor: pointer;
+  transition: transform 0.2s, border-color 0.2s; text-align: center;
+}
+.arcade-card:hover, .arcade-card.active { transform: translateY(-4px); border-color: var(--primary); }
+.arcade-stage {
+  background: var(--card-bg); border: 2px solid var(--primary);
+  border-radius: 20px; padding: 18px; min-height: 360px; box-shadow: var(--shadow);
+}
+
+/* Lab Simulators */
+.sim-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(310px, 1fr)); gap: 16px; }
+.sim-card {
+  background: var(--card-bg); border: 2px solid var(--card-border);
+  border-radius: 18px; padding: 16px; box-shadow: var(--shadow);
+}
+.sim-card h3 { color: var(--primary); margin-bottom: 8px; font-size: 1.02rem; }
+.sim-input {
+  background: var(--panel-bg); color: var(--text-main);
+  border: 1.5px solid var(--card-border); border-radius: 9px;
+  padding: 6px 8px; font-weight: 800; width: 78px; text-align: center; direction: ltr;
+}
+
+/* Certificate Canvas Wrap */
+.cert-preview-wrap {
+  margin-top: 16px; text-align: center; background: var(--panel-bg);
+  padding: 16px; border-radius: 18px; border: 2px solid var(--secondary);
+}
+#certCanvas { max-width: 100%; height: auto; border-radius: 12px; box-shadow: var(--shadow); }
+
+/* Toast Notification */
+.toast-msg {
+  position: fixed; top: 76px; left: 50%; transform: translateX(-50%);
+  background: linear-gradient(135deg, var(--primary), var(--accent));
+  color: #fff; padding: 10px 20px; border-radius: 999px; font-weight: 900;
+  z-index: 999; display: none; box-shadow: 0 8px 25px rgba(0,0,0,0.45);
+}
+</style>
+</head>
+<body>
+
+<div id="toastMsg" class="toast-msg"></div>
+
+<!-- Top HUD -->
+<header class="hud-header">
+  <div class="brand-box">
+    <div class="avatar-orb" id="avatarOrb" onclick="cycleAvatar()" title="اضغط لتغيير شعار عالم الجبر والذكاء الاصطناعي">🤖</div>
+    <div class="brand-txt">
+      <h1>أكاديمية الذكاء الاصطناعي وعلماء الجبر والهندسة التحليلية 2027</h1>
+      <p>الصف السادس الابتدائي • الأرقام العربية القياسية <span class="num-ltr">(0-9)</span> • <span id="studentNameHud">عالم الجبر والذكاء الاصطناعي</span></p>
+    </div>
+  </div>
+  <div class="hud-stats">
+    <span class="rank-badge" id="rankBadge">💻 باحث خوارزمي</span>
+    <div class="stat-pill">⭐ <span id="hudStars" class="num-ltr">0</span></div>
+    <div class="stat-pill">🪙 <span id="hudCoins" class="num-ltr">250</span></div>
+    <div class="stat-pill">🔥 <span id="hudStreak" class="num-ltr">0</span></div>
+    <button class="hud-btn" onclick="cycleTheme()" title="تبديل السمة اللونية">🎨 السمة</button>
+    <button class="hud-btn" id="soundBtn" onclick="toggleSound()">🔊 صوت</button>
+  </div>
+</header>
+
+<main class="app-container">
+
+  <!-- 1. MAP & 20 CURRICULUM UNITS SCREEN (160 CURATED QUESTIONS) -->
+  <section id="screen-map" class="screen active">
+    <div class="hero-banner">
+      <div class="hero-info">
+        <h2>🗺️ خريطة منهج الصف السادس الابتدائي الشامل 2027 (20 وحدة • 160 سؤالاً متدرجاً + مولد تمارين لـ 8 مسارات)</h2>
+        <p>تغطية دقيقة للأعداد النسبية والقيمة المطلقة <span class="num-ltr">|-x|</span>، المقادير الجبرية والأسس <span class="num-ltr">x²</span>، المعادلات والمتباينات، الدوال الخطية <span class="num-ltr">y = ax + b</span>، مخطط الصندوق <span class="num-ltr">Box Plot</span>، النسبة والمعدل والنسبة المئوية <span class="num-ltr">(%)</span>، الأرباع الأربعة <span class="num-ltr">(±x, ±y)</span>، ومساحات المضلعات والأسطح مع العلوم والدراسات والنحو المتقدم وHTML & AI.</p>
+      </div>
+      <div style="display:flex; gap:8px; flex-wrap:wrap;">
+        <button class="btn btn-accent" onclick="switchScreen('screen-drills')">⚡ مولد التمارين (8 مسارات)</button>
+        <button class="btn btn-exam" onclick="startComprehensiveExam('term1')">📜 اختبار نصف العام (ترم 1)</button>
+        <button class="btn btn-exam" onclick="startComprehensiveExam('term2')">📜 اختبار التخرج (ترم 2)</button>
+      </div>
+    </div>
+
+    <div class="filter-bar">
+      <button class="filter-chip active" onclick="filterUnits('all', this)">🌐 جميع الوحدات (20)</button>
+      <button class="filter-chip" onclick="filterUnits('math1', this)">🧮 جبر وإحصاء ترم 1 (U1-U7)</button>
+      <button class="filter-chip" onclick="filterUnits('math2', this)">📐 نسبة وهندسة ترم 2 (U8-U15)</button>
+      <button class="filter-chip" onclick="filterUnits('multi', this)">🔬 علوم ودراسات ونحو وAI (U16-U19)</button>
+      <button class="filter-chip" onclick="filterUnits('olympiad', this)">🏆 أولمبياد الخريجين (U20)</button>
+    </div>
+
+    <div id="unitsGrid" class="units-grid"></div>
+  </section>
+
+  <!-- 2. INTERACTIVE QUIZ & POST-UNIT EXAM ARENA -->
+  <section id="screen-quiz" class="screen">
+    <div class="quiz-box">
+      <div class="quiz-header">
+        <div>
+          <span class="unit-tag" id="quizModeBadge">تدريب تفاعلي</span>
+          <h2 id="quizUnitTitle" style="font-size:1.15rem; font-weight:900;">الوحدة 1</h2>
+        </div>
+        <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+          <div class="stat-pill">⏱️ <span id="quizTimer" class="num-ltr">00:00</span></div>
+          <div class="stat-pill">السؤال <span id="quizProgressTxt" class="num-ltr">1 / 8</span></div>
+          <button class="hud-btn" onclick="toggleScratchpad()">📝 سبورة الجبر والهندسة</button>
+          <button class="hud-btn" onclick="speakCurrentQuestion()">🔊 قراءة السؤال</button>
+          <button class="hud-btn" onclick="switchScreen('screen-map')">🔙 الخريطة</button>
+        </div>
+      </div>
+
+      <div id="questionContainer">
+        <div class="q-prompt" id="qPromptTxt"></div>
+        <div id="qVisualWidget" class="visual-widget" style="display:none;"></div>
+        <div id="qOptionsGrid" class="options-grid"></div>
+      </div>
+
+      <!-- Built-in Digital Scratchpad for Grade 6 Algebraic & Geometric Calculations -->
+      <div id="scratchpadDrawer" class="scratchpad-drawer">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px; flex-wrap:wrap; gap:6px;">
+          <strong style="font-size:0.85rem; color:var(--primary);">📝 سبورة المسودة الجبرية والهندسية (حل المعادلات أو النسب المئوية أو المساحات هنا):</strong>
+          <div style="display:flex; gap:6px;">
+            <button class="hud-btn" onclick="setScratchColor('#06b6d4')">🔵 سيان</button>
+            <button class="hud-btn" onclick="setScratchColor('#f59e0b')">🟡 ذهبي</button>
+            <button class="hud-btn" onclick="setScratchColor('#10b981')">🟢 زمردي</button>
+            <button class="hud-btn" onclick="clearScratchpad()">🗑️ مسح السبورة</button>
+          </div>
+        </div>
+        <canvas id="scratchCanvas" class="scratch-canvas" width="820" height="185"></canvas>
+      </div>
+
+      <div id="qFeedbackBar" style="margin-top:14px; display:none; padding:12px; border-radius:12px; font-weight:800;"></div>
+      <div style="margin-top:14px; display:flex; justify-content:space-between; align-items:center;">
+        <button class="btn btn-outline" onclick="useHintFifty()">💡 حذف إجابتين (25 🪙)</button>
+        <button class="btn btn-primary" id="nextQBtn" style="display:none; max-width:220px;" onclick="nextQuestion()">السؤال التالي ⬅️</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. INFINITE SMART DRILL GENERATOR (8 TRACKS FOR GRADE 6!) -->
+  <section id="screen-drills" class="screen">
+    <div class="hero-banner">
+      <div class="hero-info">
+        <h2>⚡ مولد التمارين الجبري والإحصائي والهندسي اللانهائي (8 مسارات)</h2>
+        <p>تدريبات متجددة بلا حدود مع شرح الخطوات في أهم 8 مهارات للصف السادس الابتدائي 2027 للتمهيد القوي للمرحلة الإعدادية.</p>
+      </div>
+    </div>
+
+    <div class="filter-bar">
+      <button class="filter-chip active" onclick="generateSmartDrill('integers', this)">1. ➕ الأعداد الصحيحة والقيمة المطلقة |-x|</button>
+      <button class="filter-chip" onclick="generateSmartDrill('exponents', this)">2. ⚡ الأسس والمقادير الجبرية (x²)</button>
+      <button class="filter-chip" onclick="generateSmartDrill('equations', this)">3. ⚖️ المعادلات والمتباينات</button>
+      <button class="filter-chip" onclick="generateSmartDrill('stats', this)">4. 📊 الوسط والوسيط والمدى ومخطط الصندوق</button>
+      <button class="filter-chip" onclick="generateSmartDrill('ratios', this)">5. 🏎️ النسبة ومعدل الوحدة</button>
+      <button class="filter-chip" onclick="generateSmartDrill('percent', this)">6. 💯 النسبة المئوية (%) والخصم</button>
+      <button class="filter-chip" onclick="generateSmartDrill('quadrants', this)">7. 🧭 الأرباع الأربعة والانعكاس (±x, ±y)</button>
+      <button class="filter-chip" onclick="generateSmartDrill('areas', this)">8. 📐 مساحة المضلعات ومساحة السطح</button>
+    </div>
+
+    <div class="quiz-box" id="drillStageBox"></div>
+  </section>
+
+  <!-- 4. ELECTRONIC EXAM CENTER & DETAILED PNG GRADUATION CERTIFICATES -->
+  <section id="screen-exams" class="screen">
+    <div class="hero-banner">
+      <div class="hero-info">
+        <h2>📜 مركز الاختبارات الإلكترونية وشهادات التخرج التفصيلية (الصف 6 - 2027)</h2>
+        <p>خض الاختبار الإلكتروني الشامل بعد كل وحدة أو اختبارات نصف ونهاية العام، واحصل على شهادة تخرج وتفوق رقمية عالية الدقة <span class="num-ltr">(PNG)</span> تتضمن تحليل المهارات الجبرية والإحصائية والهندسية.</p>
+      </div>
+      <div style="display:flex; gap:8px; flex-wrap:wrap;">
+        <button class="btn btn-exam" onclick="startComprehensiveExam('term1')">⚡ اختبار شامل ترم 1</button>
+        <button class="btn btn-exam" onclick="startComprehensiveExam('term2')">⚡ اختبار شامل ترم 2</button>
+        <button class="btn btn-primary" onclick="startComprehensiveExam('grand')">👑 أولمبياد التخرج الشامل</button>
+      </div>
+    </div>
+
+    <div class="sim-grid" style="margin-bottom:18px;">
+      <div class="sim-card">
+        <h3>📊 سجل نتائج الاختبارات الإلكترونية للوحدات الـ 20</h3>
+        <div id="examScoresList" style="max-height:290px; overflow-y:auto; display:flex; flex-direction:column; gap:8px; margin-top:10px;"></div>
+      </div>
+      <div class="sim-card">
+        <h3>🏅 تخصيص وإصدار شهادة التخرج والتفوق التفصيلية الفورية</h3>
+        <p style="font-size:0.84rem; color:var(--text-muted); margin-bottom:10px;">اكتب اسمك الثلاثي وأصدر شهادة تخرج الصف السادس الابتدائي 2027 فوراً:</p>
+        <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:10px;">
+          <input type="text" id="certCustomName" class="sim-input" style="width:220px; direction:rtl;" placeholder="اكتب اسم الطالب الثلاثي..." value="عالم الجبر والذكاء الاصطناعي">
+          <button class="btn btn-primary" onclick="renderCertificateCanvas('شهادة تخرج وتفوق شامل في منهج الصف 6 الابتدائي 2027', 99, 'ممتاز أسطوري — جاهز للمرحلة الإعدادية بتفوق')">🎨 توليد الشهادة</button>
+          <button class="btn btn-exam" onclick="downloadCertificatePNG()">📥 تحميل الشهادة PNG</button>
+        </div>
+        <div class="cert-preview-wrap">
+          <canvas id="certCanvas" width="900" height="600"></canvas>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. 8 INNOVATIVE AI CYBER LAB & WORDWALL PRO ARCADE GAMES -->
+  <section id="screen-arcade" class="screen">
+    <div class="hero-banner">
+      <div class="hero-info">
+        <h2>🎮 صالة ألعاب الذكاء الاصطناعي (8 أطوار Wordwall Pro & AI Cyber Arcade)</h2>
+        <p>ألعاب تفاعلية احترافية لطلاب الصف السادس الابتدائي (11–12 سنة) بالأرقام العربية <span class="num-ltr">(0-9)</span> لتدريب الأرباع الأربعة، المعادلات، مخطط الصندوق، والنسب المئوية.</p>
+      </div>
+    </div>
+
+    <div class="arcade-grid">
+      <div class="arcade-card active" onclick="launchArcadeMode(1, this)">
+        <div style="font-size:2rem;">🧭</div>
+        <h4>1. رادار الأرباع الأربعة (±x, ±y)</h4>
+        <p style="font-size:0.78rem; color:var(--text-muted);">اضبط الإحداثيات السالبة والموجبة وحدد الربع الهندسي</p>
+      </div>
+      <div class="arcade-card" onclick="launchArcadeMode(2, this)">
+        <div style="font-size:2rem;">⚖️</div>
+        <h4>2. مختبر المعادلات والأسس (x²)</h4>
+        <p style="font-size:0.78rem; color:var(--text-muted);">حل المعادلات الجبرية وفك الأسس بأقصى سرعة</p>
+      </div>
+      <div class="arcade-card" onclick="launchArcadeMode(3, this)">
+        <div style="font-size:2rem;">📊</div>
+        <h4>3. محلل مخطط الصندوق والإحصاء</h4>
+        <p style="font-size:0.78rem; color:var(--text-muted);">استخرج الوسيط والمدى والربعين السفلي والعلوي</p>
+      </div>
+      <div class="arcade-card" onclick="launchArcadeMode(4, this)">
+        <div style="font-size:2rem;">💯</div>
+        <h4>4. قناص النسب المئوية والمعدلات</h4>
+        <p style="font-size:0.78rem; color:var(--text-muted);">احسب النسب المئوية والخصومات ومعدلات الوحدة</p>
+      </div>
+      <div class="arcade-card" onclick="launchArcadeMode(5, this)">
+        <div style="font-size:2rem;">📐</div>
+        <h4>5. مهندس المضلعات ومساحة السطح</h4>
+        <p style="font-size:0.78rem; color:var(--text-muted);">احسب مساحة المثلث ومتوازي الأضلاع والمكعب</p>
+      </div>
+      <div class="arcade-card" onclick="launchArcadeMode(6, this)">
+        <div style="font-size:2rem;">🎡</div>
+        <h4>6. عجلة الخوارزميات الجبرية</h4>
+        <p style="font-size:0.78rem; color:var(--text-muted);">أدر عجلة الذكاء الاصطناعي وأجب عن السؤال</p>
+      </div>
+      <div class="arcade-card" onclick="launchArcadeMode(7, this)">
+        <div style="font-size:2rem;">🔐</div>
+        <h4>7. خزائن التشفير السيبراني</h4>
+        <p style="font-size:0.78rem; color:var(--text-muted);">افتح الخزنة المشفرة وضاعف عملاتك الذهبية</p>
+      </div>
+      <div class="arcade-card" onclick="launchArcadeMode(8, this)">
+        <div style="font-size:2rem;">📺</div>
+        <h4>8. استوديو أولمبياد الخريجين TV</h4>
+        <p style="font-size:0.78rem; color:var(--text-muted);">مسابقة التخرج الكبرى لأسئلة المهارات العليا</p>
+      </div>
+    </div>
+
+    <div id="arcadeStage" class="arcade-stage"></div>
+  </section>
+
+  <!-- 6. 4 INTERACTIVE GRADE 6 AI & STEM SIMULATORS LAB -->
+  <section id="screen-lab" class="screen">
+    <div class="hero-banner">
+      <div class="hero-info">
+        <h2>🧮 مختبر المحاكاة الجبري والإحصائي والهندسي الرباعي (Grade 6 STEM Lab)</h2>
+        <p>جرب بنفسك النماذج التفاعلية المقررة في منهج الصف السادس 2027: الدوال الخطية والأسس <span class="num-ltr">(y = ax + b)</span>، مخطط الصندوق الإحصائي <span class="num-ltr">(Box Plot)</span>، النسبة المئوية <span class="num-ltr">(%)</span>، والمستوى الإحداثي ذي الأرباع الأربعة <span class="num-ltr">(±x, ±y)</span>.</p>
+      </div>
+    </div>
+
+    <div class="sim-grid">
+      <!-- Simulator 1: Linear Function & Exponents (y = ax + b) -->
+      <div class="sim-card">
+        <h3>1. ⚡ محاكي المعادلات الخطية والمتغير التابع والمستقل <span class="num-ltr">(y = a·x + b)</span></h3>
+        <p style="font-size:0.8rem; color:var(--text-muted); margin-bottom:10px;">أدخل المعامل <span class="num-ltr">a</span> والثابت <span class="num-ltr">b</span> وقيمة المتغير المستقل <span class="num-ltr">x</span> ليحسب المحاكي المتغير التابع <span class="num-ltr">y</span> و<span class="num-ltr">x²</span>:</p>
+        <div style="display:flex; gap:6px; align-items:center; justify-content:center; flex-wrap:wrap; margin-bottom:10px;" class="num-ltr">
+          <label>a: <input type="number" id="simAlgA" class="sim-input" style="width:58px;" value="3" oninput="updateAlgebraSim()"></label>
+          <label>x: <input type="number" id="simAlgX" class="sim-input" style="width:58px;" value="4" oninput="updateAlgebraSim()"></label>
+          <label>b: <input type="number" id="simAlgB" class="sim-input" style="width:58px;" value="5" oninput="updateAlgebraSim()"></label>
+        </div>
+        <div id="algebraSimOutput" style="background:var(--panel-bg);padding:12px;border-radius:12px;text-align:center;"></div>
+      </div>
+
+      <!-- Simulator 2: Box Plot & 5-Number Summary + Mean -->
+      <div class="sim-card">
+        <h3>2. 📊 محاكي مخطط الصندوق <span class="num-ltr">(Box Plot)</span> والوسط والوسيط والمدى</h3>
+        <p style="font-size:0.8rem; color:var(--text-muted); margin-bottom:10px;">أدخل 5 قيم مرتبة ليرسم المحاكي مخطط الصندوق ويحسب الوسيط والوسط الحسابي والمدى:</p>
+        <div style="display:flex; gap:5px; justify-content:center; flex-wrap:wrap; margin-bottom:10px;" class="num-ltr">
+          <input type="number" id="bp1" class="sim-input" style="width:52px;" value="2" oninput="updateBoxPlotSim()">
+          <input type="number" id="bp2" class="sim-input" style="width:52px;" value="5" oninput="updateBoxPlotSim()">
+          <input type="number" id="bp3" class="sim-input" style="width:52px;" value="9" oninput="updateBoxPlotSim()">
+          <input type="number" id="bp4" class="sim-input" style="width:52px;" value="14" oninput="updateBoxPlotSim()">
+          <input type="number" id="bp5" class="sim-input" style="width:52px;" value="18" oninput="updateBoxPlotSim()">
+        </div>
+        <div id="boxPlotSimOutput" style="background:var(--panel-bg);padding:12px;border-radius:12px;text-align:center;"></div>
+      </div>
+
+      <!-- Simulator 3: Percentage (%) & Discount Calculator -->
+      <div class="sim-card">
+        <h3>3. 💯 محاكي النسبة المئوية <span class="num-ltr">(%)</span> وحساب الجزء والخصم</h3>
+        <p style="font-size:0.8rem; color:var(--text-muted); margin-bottom:8px;">حرك النسبة المئوية وأدخل العدد الكلي لحساب قيمة الجزء والسعر بعد الخصم:</p>
+        <div style="display:flex; gap:8px; justify-content:center; align-items:center; margin-bottom:8px;">
+          <label>الكل: <input type="number" id="pctWhole" class="sim-input" value="400" oninput="updatePctSim()"></label>
+          <label>النسبة <span class="num-ltr">%</span>: <input type="range" id="pctSlider" min="5" max="100" step="5" value="30" oninput="updatePctSim()"></label>
+        </div>
+        <div id="pctSimOutput" style="background:var(--panel-bg);padding:12px;border-radius:12px;text-align:center;"></div>
+      </div>
+
+      <!-- Simulator 4: 4-Quadrant Coordinate Plane & Reflection -->
+      <div class="sim-card">
+        <h3>4. 🧭 محاكي المستوى الإحداثي ذي الأرباع الأربعة <span class="num-ltr">(±x, ±y)</span> والانعكاس</h3>
+        <p style="font-size:0.8rem; color:var(--text-muted); margin-bottom:8px;">حرك <span class="num-ltr">x</span> و<span class="num-ltr">y</span> بين <span class="num-ltr">(-5 .. +5)</span> لمعرفة الربع الهندسي وصورة النقطة بالانعكاس في محوري <span class="num-ltr">x</span> و<span class="num-ltr">y</span>:</p>
+        <div style="display:flex; gap:10px; justify-content:center; margin-bottom:8px;">
+          <label><span class="num-ltr">x</span>: <input type="range" id="q4X" min="-5" max="5" value="-3" oninput="updateQuad4Sim()"></label>
+          <label><span class="num-ltr">y</span>: <input type="range" id="q4Y" min="-5" max="5" value="4" oninput="updateQuad4Sim()"></label>
+        </div>
+        <div id="quad4SimOutput" style="text-align:center;"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. BOSS BATTLE ARENA -->
+  <section id="screen-boss" class="screen">
+    <div class="quiz-box" style="text-align:center;">
+      <h2 style="color:var(--secondary); font-size:1.4rem; margin-bottom:6px;">🤖 ساحة معركة زعماء الذكاء الاصطناعي الـ 4 (AI Boss Arena)</h2>
+      <p style="color:var(--text-muted); font-size:0.88rem; margin-bottom:14px;">اختر المعالج الفائق وأجب عن تحدياته المتتالية لتفرغ درعه السيبراني وتكسب 250 عملة ذهبية ووسام التخرج!</p>
+      <div class="filter-bar" style="justify-content:center;">
+        <button class="filter-chip active" onclick="selectBoss(0, this)">⚡ معالج الجبر والمعادلات والأعداد النسبية</button>
+        <button class="filter-chip" onclick="selectBoss(1, this)">📊 عملاق الإحصاء ومخطط الصندوق والنسب %</button>
+        <button class="filter-chip" onclick="selectBoss(2, this)">🧭 حارس الأرباع الأربعة ومساحات المضلعات</button>
+        <button class="filter-chip" onclick="selectBoss(3, this)">👑 إمبراطور العلوم والوطن العربي وأولمبياد التخرج</button>
+      </div>
+      <div id="bossStage" style="margin-top:14px;"></div>
+    </div>
+  </section>
+
+  <!-- 8. STUDY GUIDE & MISTAKES BANK -->
+  <section id="screen-guide" class="screen">
+    <div class="hero-banner">
+      <div class="hero-info">
+        <h2>📚 الموسوعة التفاعلية الملخصة وبنك الأخطاء الذكي (الصف 6)</h2>
+        <p>ملخص القوانين الجبرية والإحصائية والهندسية والمفاهيم الأساسية لجميع وحدات الصف السادس الـ 20، مع إمكانية إعادة التدرب على بنك أخطائك.</p>
+      </div>
+      <button class="btn btn-exam" onclick="practiceMistakes()">🔄 تدرب على بنك أخطائي (<span id="mistakesCountBadge" class="num-ltr">0</span>)</button>
+    </div>
+    <div id="studyGuideGrid" class="units-grid"></div>
+  </section>
+
+  <!-- 9. AI COMPANION & 20-BADGE TROPHY ROOM -->
+  <section id="screen-trophies" class="screen">
+    <div class="hero-banner">
+      <div class="hero-info">
+        <h2>🏆 قاعة أوسمة التخرج الـ 20 والمساعد الذكي (AI Core)</h2>
+        <p>طور مساعدك الذكي بالعملات الذهبية واستعرض أوسمة الإتقان التي حققتها عبر وحدات الصف السادس الابتدائي.</p>
+      </div>
+      <button class="btn btn-primary" onclick="feedCompanion()">⚡ ترقية نواة الذكاء الاصطناعي (75 🪙)</button>
+    </div>
+    <div id="companionBox" class="sim-card" style="margin-bottom:16px; text-align:center;"></div>
+    <div id="badgesGrid" class="arcade-grid"></div>
+  </section>
+
+</main>
+
+<!-- Bottom Navigation Bar -->
+<nav class="bottom-nav">
+  <button class="nav-tab active" onclick="switchScreen('screen-map', this)"><span class="ico">🗺️</span><span>الخريطة (20)</span></button>
+  <button class="nav-tab" onclick="switchScreen('screen-drills', this)"><span class="ico">⚡</span><span>مولد التمارين (8)</span></button>
+  <button class="nav-tab" onclick="switchScreen('screen-exams', this)"><span class="ico">📜</span><span>الاختبارات والشهادات</span></button>
+  <button class="nav-tab" onclick="switchScreen('screen-arcade', this)"><span class="ico">🎮</span><span>صالة الألعاب (8)</span></button>
+  <button class="nav-tab" onclick="switchScreen('screen-lab', this)"><span class="ico">🧮</span><span>مختبر المحاكاة (4)</span></button>
+  <button class="nav-tab" onclick="switchScreen('screen-boss', this)"><span class="ico">🤖</span><span>ساحة الزعماء</span></button>
+  <button class="nav-tab" onclick="switchScreen('screen-guide', this)"><span class="ico">📚</span><span>الموسوعة وأخطائي</span></button>
+  <button class="nav-tab" onclick="switchScreen('screen-trophies', this)"><span class="ico">🏆</span><span>الأوسمة والـ AI</span></button>
+</nav>
+
+<script>
+/* ============================================================================
+   1. PLATFORM INTEGRATION, SESSION ISOLATION & POSTMESSAGE PROTOCOL (GRADE 6)
+   ============================================================================ */
+window.__KHOLI_ACTIVE_STUDENT_ID = "guest_g6";
+window.__KHOLI_SESSION_TOKEN = window.__KHOLI_SESSION_TOKEN || ("g6_tok_" + Math.random().toString(36).slice(2));
+
+function scopedKey(base) {
+  return "kholi_g6_2027_" + (window.__KHOLI_ACTIVE_STUDENT_ID || "guest_g6") + "_" + base;
+}
+
+const DEFAULT_STATE = {
+  studentName: "عالم الجبر والذكاء الاصطناعي",
+  avatarIdx: 0,
+  themeIdx: 0,
+  stars: 0,
+  coins: 250,
+  streak: 0,
+  companionLevel: 1,
+  unitProgress: {},
+  examScores: {},
+  mistakes: [],
+  customQuestions: []
+};
+
+let STATE = loadState();
+const AVATARS = ["🤖", "🧠", "🎓", "⚡", "🧭", "🔬", "👑"];
+const THEMES = ["ai-matrix", "royal-sapphire", "quantum-gold", "daylight-academy"];
+let soundEnabled = true;
+
+function loadState() {
+  try {
+    const raw = localStorage.getItem(scopedKey("state"));
+    if (raw) return Object.assign({}, DEFAULT_STATE, JSON.parse(raw));
+  } catch (e) {}
+  return JSON.parse(JSON.stringify(DEFAULT_STATE));
+}
+
+function saveState() {
+  try {
+    localStorage.setItem(scopedKey("state"), JSON.stringify(STATE));
+  } catch (e) {}
+  updateHudUI();
+}
+
+function sendKholiScoreUpdate(opts) {
+  const starsVal = Math.max(0, Math.min(500, Math.round(Number(opts.stars) || 15)));
+  const coinsVal = Math.max(0, Math.min(25000, Math.round(Number(opts.coins) || 35)));
+  const payload = {
+    type: "KHOLI_SCORE_UPDATE",
+    sessionToken: window.__KHOLI_SESSION_TOKEN,
+    eventId: "g6_ev_" + Date.now() + "_" + Math.random().toString(36).slice(2, 7),
+    grade: "الصف السادس الابتدائي",
+    gradeKey: "g6",
+    term: opts.term || "term1",
+    unitId: opts.unitId || "g6_u1",
+    lessonId: opts.lessonId || "g6_u1_l1",
+    lesson: opts.lesson || "الأعداد النسبية والجبر والهندسة",
+    stars: starsVal,
+    coins: coinsVal,
+    masteryPct: opts.masteryPct !== undefined ? opts.masteryPct : 97,
+    durationSec: opts.durationSec || 45,
+    evalMode: opts.evalMode || "practice"
+  };
+  try {
+    if (window.parent && window.parent !== window) {
+      window.parent.postMessage(payload, "*");
+    }
+  } catch (e) {}
+}
+
+window.addEventListener("message", function(ev) {
+  const d = ev.data;
+  if (!d || typeof d !== "object") return;
+  if (d.sessionToken) window.__KHOLI_SESSION_TOKEN = d.sessionToken;
+  if (d.type === "KHOLI_SET_STUDENT" || d.type === "KHOLI_INIT_CONTEXT") {
+    if (d.studentId) window.__KHOLI_ACTIVE_STUDENT_ID = String(d.studentId);
+    STATE = loadState();
+    if (d.studentName) STATE.studentName = d.studentName;
+    saveState();
+    renderUnitsGrid();
+  } else if (d.type === "KHOLI_START_UNIT") {
+    const idx = Number(d.unitIndex) || 0;
+    if (UNITS_DATA[idx]) startUnitQuiz(UNITS_DATA[idx].id, false);
+  } else if (d.type === "KHOLI_REDUCED_MOTION") {
+    document.body.classList.toggle("reduced-motion", !!d.reducedMotion);
+  } else if (d.type === "KHOLI_CUSTOM_QUESTIONS" && Array.isArray(d.questions)) {
+    STATE.customQuestions = d.questions;
+    saveState();
+    showToast("✅ تم استلام أسئلة المعلم المخصصة للصف السادس!");
+  }
+});
+
+/* ============================================================================
+   2. SOUND & SPEECH ENGINE (WEB AUDIO SYNTHESIS + ARABIC TTS)
+   ============================================================================ */
+let audioCtx = null;
+function playTone(freq, dur, type = "sine") {
+  if (!soundEnabled) return;
+  try {
+    if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    const osc = audioCtx.createOscillator();
+    const gain = audioCtx.createGain();
+    osc.type = type;
+    osc.frequency.value = freq;
+    gain.gain.setValueAtTime(0.12, audioCtx.currentTime);
+    gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + dur);
+    osc.connect(gain);
+    gain.connect(audioCtx.destination);
+    osc.start();
+    osc.stop(audioCtx.currentTime + dur);
+  } catch (e) {}
+}
+function sfxCorrect() { playTone(659, 0.11, "triangle"); setTimeout(() => playTone(784, 0.13, "triangle"), 105); setTimeout(() => playTone(987, 0.2, "triangle"), 210); }
+function sfxWrong() { playTone(200, 0.2, "sawtooth"); setTimeout(() => playTone(150, 0.26, "sawtooth"), 160); }
+function sfxWin() { [659, 784, 987, 1318].forEach((f, i) => setTimeout(() => playTone(f, 0.18, "triangle"), i * 110)); }
+
+function toggleSound() {
+  soundEnabled = !soundEnabled;
+  document.getElementById("soundBtn").textContent = soundEnabled ? "🔊 صوت" : "🔇 صامت";
+}
+function speakText(txt) {
+  if (!soundEnabled || !("speechSynthesis" in window)) return;
+  try {
+    window.speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(txt);
+    u.lang = "ar-EG";
+    u.rate = 0.96;
+    window.speechSynthesis.speak(u);
+  } catch (e) {}
+}
+
+function showToast(msg) {
+  const el = document.getElementById("toastMsg");
+  el.textContent = msg;
+  el.style.display = "block";
+  clearTimeout(window.__toastTimer);
+  window.__toastTimer = setTimeout(() => { el.style.display = "none"; }, 2800);
+}
+
+function getRankTitle(stars) {
+  if (stars >= 750) return "👑 بروفيسور الجبر والذكاء الاصطناعي";
+  if (stars >= 500) return "🎓 خبير الهندسة التحليلية والإحصاء";
+  if (stars >= 280) return "⚡ مهندس المعادلات والنسب المئوية";
+  if (stars >= 120) return "🧭 مستكشف الأعداد النسبية";
+  return "💻 باحث خوارزمي";
+}
+
+function updateHudUI() {
+  document.getElementById("studentNameHud").textContent = STATE.studentName;
+  document.getElementById("avatarOrb").textContent = AVATARS[STATE.avatarIdx % AVATARS.length];
+  document.getElementById("hudStars").textContent = STATE.stars;
+  document.getElementById("hudCoins").textContent = STATE.coins;
+  document.getElementById("hudStreak").textContent = STATE.streak;
+  document.getElementById("rankBadge").textContent = getRankTitle(STATE.stars);
+  const mc = document.getElementById("mistakesCountBadge");
+  if (mc) mc.textContent = STATE.mistakes.length;
+}
+function cycleAvatar() { STATE.avatarIdx = (STATE.avatarIdx + 1) % AVATARS.length; saveState(); }
+function cycleTheme() {
+  STATE.themeIdx = (STATE.themeIdx + 1) % THEMES.length;
+  document.documentElement.setAttribute("data-theme", THEMES[STATE.themeIdx]);
+  saveState();
+}
+
+/* ============================================================================
+   3. COMPLETE 20-UNIT CURRICULUM DATABASE FOR GRADE 6 (160 CURATED QUESTIONS!)
+   ============================================================================ */
+const UNITS_DATA = [
+  {
+    id: "g6_u1", code: "U1", cat: "math1", term: "term1", icon: "⭕",
+    title: "الوحدة 1: قابلية القسمة والعوامل الأولية ومخطط فن والتوزيع",
+    desc: "قواعد قابلية القسمة (2, 3, 4, 5, 6, 10)، مخطط فن لحساب (ع.م.أ GCF) و(م.م.أ LCM)، وخاصية التوزيع a(b + c).",
+    summary: "يقبل العدد القسمة على 3 إذا كان مجموع أرقامه يقبل القسمة على 3، ويقبل على 6 إذا قبل على 2 و 3 معاً. في مخطط فن: التقاطع الأوسط يمثل (ع.م.أ GCF)، وحاصل ضرب جميع أعداد المخطط يمثل (م.م.أ LCM).",
+    questions: [
+      { q: "انظر إلى مخطط فن المقابل: إذا كانت منطقة التقاطع تضم (2 , 3)، والجزء الأيمن (2) والجزء الأيسر (5)، فما قيمة (ع.م.أ GCF) و(م.م.أ LCM)؟", opts: ["ع.م.أ = 6 ، م.م.أ = 60", "ع.م.أ = 12 ، م.م.أ = 30", "ع.م.أ = 5 ، م.م.أ = 60", "ع.م.أ = 6 ، م.م.أ = 30"], ans: 0, exp: "التقاطع = 2 × 3 = 6 (ع.م.أ)، وحاصل ضرب كل العوامل في المخطط = 2 × 2 × 3 × 5 = 60 (م.م.أ).", visual: { type: "venn_gcf", left: "2", mid: "2 , 3", right: "5" } },
+      { q: "باستخدام العامل المشترك الأكبر (ع.م.أ GCF) وخاصية التوزيع، عبر عن المجموع (18 + 24):", opts: ["6(3 + 4)", "3(6 + 8)", "2(9 + 12)", "6(3 + 6)"], ans: 0, exp: "ع.م.أ للعددين 18 و 24 هو 6؛ نقسم الحد الأول 18÷6=3 والحد الثاني 24÷6=4 فيكون 6(3 + 4)." },
+      { q: "أي الأعداد التالية يقبل القسمة على 2 و 3 و 5 و 6 و 10 في نفس الوقت؟", opts: ["120", "105", "125", "112"], ans: 0, exp: "العدد 120 آحاده 0 (يقبل على 2 و 5 و 10) ومجموع أرقامه 1+2+0 = 3 (يقبل على 3 وعلى 6)." },
+      { q: "إذا لم توجد أي عوامل أولية مشتركة في منطقة التقاطع بمخطط فن بين عددين (أعداد أولية فيما بينها)، فإن (ع.م.أ GCF) يساوي:", opts: ["1", "0", "حاصل ضربهما", "2"], ans: 0, exp: "الواحد الصحيح (1) عامل مشترك لجميع الأعداد، وعند غياب عوامل أولية مشتركة يكون ع.م.أ = 1." },
+      { q: "ما أصغر رقم يمكن وضعه مكان المربع في العدد (45□) ليقبل القسمة على 3 وعلى 2 معاً؟", opts: ["0 (يصبح 450)", "2", "3", "1"], ans: 0, exp: "وضع 0 يجعل الآحاد زوجياً (يقبل على 2) ومجموع الأرقام 4+5+0 = 9 (يقبل على 3)." },
+      { q: "أوجد ناتج جمع الكسرين باستخدام (م.م.أ LCM): 5/12 + 3/8 =", opts: ["19/24", "8/20", "15/24", "17/24"], ans: 0, exp: "م.م.أ للمقامين 12 و 8 هو 24: 10/24 + 9/24 = 19/24." },
+      { q: "عددان أوليان فيما بينهما مثل 4 و 9، ما المضاعف المشترك الأصغر (م.م.أ LCM) لهما؟", opts: ["36 (حاصل ضربهما 4 × 9)", "1", "13", "18"], ans: 0, exp: "المضاعف المشترك الأصغر لعددين أوليين فيما بينهما يساوي حاصل ضربهما: 4 × 9 = 36." },
+      { q: "ما العدد الذي يمثله التعبير التوزيعي: 7(5 + 3)؟", opts: ["56", "38", "35", "21"], ans: 0, exp: "7 × (5 + 3) = 7 × 8 = 56." }
+    ]
+  },
+  {
+    id: "g6_u2", code: "U2", cat: "math1", term: "term1", icon: "➖",
+    title: "الوحدة 2: الأعداد الصحيحة والأعداد النسبية والقيمة المطلقة |-x|",
+    desc: "الأعداد الموجبة والسالبة، تمثيل الأعداد النسبية على خط الأعداد، المعكوس الجمعي، والمقارنة والقيمة المطلقة.",
+    summary: "الصفر ليس موجباً ولا سالباً، وهو أكبر من أي عدد سالب. القيمة المطلقة |-x| هي المسافة بين العدد والصفر وهي موجبة دائماً أو صفر.",
+    questions: [
+      { q: "انظر إلى خط الأعداد: ما المعكوس الجمعي للعدد (-7) وما قيمته المطلقة |-7|؟", opts: ["المعكوس الجمعي = 7 ، والقيمة المطلقة |-7| = 7", "المعكوس الجمعي = -7 ، والقيمة المطلقة = -7", "المعكوس الجمعي = 0 ، والقيمة المطلقة = 7", "المعكوس الجمعي = 7 ، والقيمة المطلقة = -7"], ans: 0, exp: "المعكوس الجمعي لـ (-7) هو 7، والمسافة عن الصفر |-7| = 7.", visual: { type: "number_line", val: -7 } },
+      { q: "قارن بين العددين النسبيين: (-3.5) و (-1.2)", opts: ["-1.2 > -3.5", "-1.2 < -3.5", "-1.2 = -3.5", "لا يمكن المقارنة"], ans: 0, exp: "في الأعداد السالبة كلما اقترب العدد من الصفر (يميناً على خط الأعداد) كانت قيمته أكبر، لذا -1.2 أكبر من -3.5." },
+      { q: "ما العدد الصحيح الذي ليس موجباً وليس سالباً ومعكوسه الجمعي هو نفسه؟", opts: ["0", "1", "-1", "10"], ans: 0, exp: "الصفر (0) ليس موجباً ولا سالباً ومعكوسه الجمعي هو 0." },
+      { q: "احسب قيمة التعبير: |-15| + |8| - |-3| =", opts: ["20", "-4", "26", "10"], ans: 0, exp: "|-15| = 15 ، و |8| = 8 ، و |-3| = 3؛ إذن 15 + 8 - 3 = 20." },
+      { q: "غواصة على عمق 45 متراً تحت سطح البحر، كيف نعبر عن موقعها كعدد صحيح؟", opts: ["-45", "+45", "0", "1/45"], ans: 0, exp: "تحت سطح البحر يعبر عنه بعدد سالب (-45)." },
+      { q: "أي المجموعات التالية ينتمي إليها العدد (-0.75)؟", opts: ["مجموعة الأعداد النسبية", "مجموعة أعداد العد فقط", "الأعداد الطبيعية", "الأعداد الصحيحة فقط"], ans: 0, exp: "-0.75 = -3/4 فهو عدد نسبي لأنه يكتب في صورة a/b حيث b ≠ 0." },
+      { q: "إذا كان |x| = 9، فما القيم الممكنة للمتغير x؟", opts: ["9 أو -9", "9 فقط", "-9 فقط", "0"], ans: 0, exp: "العددان 9 و -9 يبعدان نفس المسافة (9 وحدات) عن الصفر." },
+      { q: "أي الأعداد التالية يقع بين (-2) و (-3) على خط الأعداد؟", opts: ["-2.5 (أو -2 1/2)", "-1.5", "-3.5", "2.5"], ans: 0, exp: "العدد -2.5 يقع في المنتصف بين -2 و -3." }
+    ]
+  },
+  {
+    id: "g6_u3", code: "U3", cat: "math1", term: "term1", icon: "⚡",
+    title: "الوحدة 3: المقادير الجبرية والأسس (aⁿ) وترتيب العمليات",
+    desc: "الحدود الجبرية والمعاملات والثوابت، كتابة المقادير الجبرية، الأسس (القوى)، وترتيب العمليات وتكافؤ المقادير.",
+    summary: "في الحد الجبري (5x): العدد 5 هو المعامل، وx هو المتغير. الأساس مرفوعاً للأس: 4³ = 4 × 4 × 4 = 64. ترتيب العمليات: الأقواس، ثم الأسس، ثم الضرب والقسمة، ثم الجمع والطرح.",
+    questions: [
+      { q: "في المقدار الجبري (7x + 4y + 9): ما الثابت وما معامل المتغير x؟", opts: ["الثابت = 9 ، ومعامل x = 7", "الثابت = 7 ، ومعامل x = 9", "الثابت = 4 ، ومعامل x = 7", "الثابت = 9 ، ومعامل x = 4"], ans: 0, exp: "الثابت هو الحد الخالي من الرموز (9)، ومعامل x هو العدد المضروب فيه (7).", visual: { type: "algebra_card", expr: "7x + 4y + 9" } },
+      { q: "احسب قيمة القوة الأسية: 5³ (خمسة أس 3) =", opts: ["125", "15", "25", "75"], ans: 0, exp: "5³ = 5 × 5 × 5 = 125." },
+      { q: "احسب قيمة التعبير باستخدام ترتيب العمليات والأسس: 20 + 2 × (4² - 6) =", opts: ["40", "220", "32", "24"], ans: 0, exp: "داخل القوس نحسب الأس أولاً: 4² = 16، ثم 16 - 6 = 10، ثم الضرب 2 × 10 = 20، ثم الجمع 20 + 20 = 40." },
+      { q: "أوجد القيمة العددية للمقدار الجبري (3x² + 5) عندما تكون x = 2:", opts: ["17", "41", "11", "23"], ans: 0, exp: "نحسب الأس أولاً: x² = 2² = 4، ثم 3 × 4 + 5 = 12 + 5 = 17." },
+      { q: "أي المقادير الجبرية التالية يكافئ المقدار: 3(2x + 4)؟", opts: ["6x + 12", "6x + 4", "5x + 7", "6x + 7"], ans: 0, exp: "بتوزيع الضرب على الجمع: (3 × 2x) + (3 × 4) = 6x + 12." },
+      { q: "اكتب المقدار الجبري الذي يعبر عن: (ضعف العدد m مطروحاً منه 8):", opts: ["2m - 8", "8 - 2m", "m² - 8", "2(m - 8)"], ans: 0, exp: "ضعف m هو 2m، ومطروحاً منه 8 تعني نطرح 8 من 2m أي 2m - 8." },
+      { q: "كم عدد الحدود الجبرية في المقدار: (5a + 3b - 2c + 10)؟", opts: ["4 حدود", "3 حدود", "حدان", "5 حدود"], ans: 0, exp: "الحدود يفصل بينها علامات (+) أو (-) وهي 4 حدود: 5a و 3b و 2c و 10." },
+      { q: "ما قيمة (10⁰ + 3²)؟ (تذكر: أي عدد غير الصفر أس صفر = 1)", opts: ["10", "9", "19", "7"], ans: 0, exp: "10⁰ = 1 ، و 3² = 9 ، إذن 1 + 9 = 10." }
+    ]
+  },
+  {
+    id: "g6_u4", code: "U4", cat: "math1", term: "term1", icon: "⚖️",
+    title: "الوحدة 4: حل المعادلات الجبرية والمتباينات (x > a)",
+    desc: "حل معادلات الجمع والطرح والضرب بالعمليات العكسية، وفهم وحل المتباينات وتمثيلها على خط الأعداد.",
+    summary: "لحساب x في (4x = 28) نقسم الطرفين على 4 فتكون x = 7. المتباينة (x ≥ 5) لها عدد لا نهائي من الحلول يبدأ من 5 فأكثر (5, 6, 7...).",
+    questions: [
+      { q: "حل المعادلة الجبرية: 6x = 42", opts: ["x = 7", "x = 36", "x = 48", "x = 6"], ans: 0, exp: "العملية العكسية للضرب هي القسمة: x = 42 ÷ 6 = 7." },
+      { q: "في مجموعة الأعداد الصحيحة، أي القيم التالية ينتمي إلى مجموعة حل المتباينة: x > -3؟", opts: ["-2 , -1 , 0 , 1", "-4 , -5", "-3 فقط", "-6 , -7"], ans: 0, exp: "الأعداد الأكبر من (-3) تقع على يمينها على خط الأعداد وهي -2, -1, 0, 1...", visual: { type: "inequality_line", val: -3, op: ">" } },
+      { q: "حل المعادلة: x + 14 = 30", opts: ["x = 16", "x = 44", "x = 15", "x = 18"], ans: 0, exp: "بطرح 14 من الطرفين: x = 30 - 14 = 16." },
+      { q: "حل المعادلة: (1/4)m = 9", opts: ["m = 36", "m = 9/4", "m = 13", "m = 27"], ans: 0, exp: "بضرب الطرفين في 4: m = 9 × 4 = 36." },
+      { q: "ما المتباينة التي تعبر عن الموقف: (السرعة القصوى المسموح بها على الطريق v لا تزيد عن 90 km/h)؟", opts: ["v ≤ 90", "v > 90", "v ≥ 90", "v = 90"], ans: 0, exp: "(لا تزيد عن 90) تعني أصغر من أو تساوي 90 أي v ≤ 90." },
+      { q: "أوجد قيمة y في المعادلة: 2y + 5 = 19", opts: ["y = 7", "y = 12", "y = 9", "y = 6"], ans: 0, exp: "نطرح 5 أولاً: 2y = 14، ثم نقسم على 2: y = 7." },
+      { q: "ما أصغر عدد صحيح يحقق المتباينة: x ≥ -5؟", opts: ["-5", "-4", "-6", "0"], ans: 0, exp: "لوجود علامة (أو يساوي ≥) فإن -5 ينتمي لمجموعة الحل وهو أصغر عدد فيها." },
+      { q: "الفرق الجوهري بين المعادلة (x = 4) والمتباينة (x > 4) في الأعداد النسبية هو:", opts: ["للمعادلة حل واحد فقط بينما للمتباينة عدد لا نهائي من الحلول", "للمتباينة حل واحد فقط", "كلاهما له نفس الحل", "المعادلة لا تحل"], ans: 0, exp: "المعادلة x = 4 لها حل وحيد، بينما المتباينة x > 4 لها عدد لا نهائي من الحلول." }
+    ]
+  },
+  {
+    id: "g6_u5", code: "U5", cat: "math1", term: "term1", icon: "📈",
+    title: "الوحدة 5: المتغيرات التابعة والمستقلة والمعادلات الخطية (y = ax + b)",
+    desc: "التمييز بين المتغير المستقل (x) والمتغير التابع (y)، تكوين معادلة من جدول، والتمثيل البياني للعلاقة الخطية.",
+    summary: "في المعادلة (y = 3x + 2): المتغير x هو المتغير المستقل (المدخل)، والمتغير y هو المتغير التابع (المخرج) لأن قيمته تتبع وتتحدد بقيمة x.",
+    questions: [
+      { q: "في العلاقة الجبرية (y = 4x + 1): إذا كانت قيمة المتغير المستقل x = 5، فما قيمة المتغير التابع y؟", opts: ["21", "20", "9", "25"], ans: 0, exp: "نعوض عن x بـ 5: y = (4 × 5) + 1 = 20 + 1 = 21.", visual: { type: "func_table", eq: "y = 4x + 1", xVals: [1, 2, 5], yVals: [5, 9, "?"] } },
+      { q: "في الموقف: (إجمالي ثمن التذاكر c يعتمد على عدد التذاكر المشتراة n)، أي المتغيرين هو التابع وأيهما المستقل؟", opts: ["n متغير مستقل ، و c متغير تابع", "c متغير مستقل ، و n متغير تابع", "كلاهما مستقل", "كلاهما ثابت"], ans: 0, exp: "عدد التذاكر n نختاره بحرية (مستقل)، وإجمالي الثمن c ينتج تبعاً له (تابع)." },
+      { q: "من الجدول: عندما (x = 1 تكون y = 6) وعندما (x = 2 تكون y = 12) وعندما (x = 3 تكون y = 18)، ما معادلة العلاقة؟", opts: ["y = 6x", "y = x + 5", "y = 3x", "x = 6y"], ans: 0, exp: "في كل عمود نضرب x في 6 لنحصل على y، فالمعادلة هي y = 6x." },
+      { q: "أي الأزواج المرتبة (x, y) التالية يحقق المعادلة: y = 2x + 3؟", opts: ["(4, 11)", "(4, 8)", "(2, 6)", "(3, 10)"], ans: 0, exp: "عند التعويض بـ x = 4: y = 2(4) + 3 = 8 + 3 = 11، فالزوج هو (4, 11)." },
+      { q: "على المستوى الإحداثي، يمثل المتغير المستقل (x) دائماً على:", opts: ["المحور الأفقي (محور X)", "المحور الرأسي (محور Y)", "نقطة الأصل فقط", "خارج الشبكة"], ans: 0, exp: "المتغير المستقل يوضع على المحور الأفقي X، والتابع على المحور الرأسي Y." },
+      { q: "سيارة تتحرك بسرعة ثابتة وفق المعادلة (d = 80t) حيث d المسافة بالكم وt الزمن بالساعات، ما المسافة بعد 3.5 ساعات؟", opts: ["280 km", "240 km", "300 km", "260 km"], ans: 0, exp: "d = 80 × 3.5 = 280 km." },
+      { q: "إذا كانت المعادلة (y = x + 7.5) وكانت قيمة المتغير التابع y = 12، فما قيمة x؟", opts: ["4.5", "19.5", "5.5", "3.5"], ans: 0, exp: "x = 12 - 7.5 = 4.5." },
+      { q: "خدمة توصيل تتقاضى 15 جنيهاً رسوماً ثابتة بالإضافة إلى 10 جنيهات لكل وجبة (x)، ما المعادلة التي تحسب التكلفة الكلية (y)؟", opts: ["y = 10x + 15", "y = 15x + 10", "y = 25x", "y = x + 25"], ans: 0, exp: "10 جنيهات لكل وجبة تكتب 10x، ونضيف الرسوم الثابتة 15 فتصبح y = 10x + 15." }
+    ]
+  },
+  {
+    id: "g6_u6", code: "U6", cat: "math1", term: "term1", icon: "📦",
+    title: "الوحدة 6: الإحصاء والمدرج التكراري ومخطط الصندوق (Box Plot)",
+    desc: "الأسئلة الإحصائية وغير الإحصائية، المدرج التكراري (Histogram)، ومخطط الصندوق ذي القيم الخمس.",
+    summary: "مخطط الصندوق (Box Plot) يتكون من 5 قيم: (1. الحد الأدنى Minimum، 2. الربع السفلي Q1، 3. الوسيط Median Q2، 4. الربع العلوي Q3، 5. الحد الأقصى Maximum).",
+    questions: [
+      { q: "في مخطط الصندوق (Box Plot) المقابل للقيم (2 , 5 , 9 , 14 , 18): ما قيمة الوسيط وما قيمة الحد الأقصى؟", opts: ["الوسيط = 9 ، والحد الأقصى = 18", "الوسيط = 5 ، والحد الأقصى = 14", "الوسيط = 18 ، والحد الأقصى = 9", "الوسيط = 9 ، والحد الأقصى = 14"], ans: 0, exp: "الخط الرأسي داخل الصندوق يمثل الوسيط (9)، ونهاية الطرف الأيمن تمثل الحد الأقصى (18).", visual: { type: "box_plot", min: 2, q1: 5, med: 9, q3: 14, max: 18 } },
+      { q: "ما القيم الخمس الضرورية لرسم مخطط الصندوق (Box Plot)؟", opts: ["الحد الأدنى ، الربع السفلي Q1 ، الوسيط ، الربع العلوي Q3 ، والحد الأقصى", "الوسط الحسابي والمنوال فقط", "المحيط والمساحة والحجم", "الطول والعرض والارتفاع"], ans: 0, exp: "ملخص القيم الخمس هو: الحد الأدنى، الربع السفلي، الوسيط، الربع العلوي، والحد الأقصى." },
+      { q: "أي الأسئلة التالية يعد (سؤالاً إحصائياً) تتعدد إجاباته؟", opts: ["ما عدد الساعات التي يقضيها طلاب فصلك في القراءة أسبوعياً؟", "كم عدد محافظات جمهورية مصر العربية؟", "متى افتتحت قناة السويس الجديدة؟", "كم سنتيمتراً في المتر الواحد؟"], ans: 0, exp: "السؤال الإحصائي ينتج عنه بيانات متعددة ومختلفة من طالب لآخر." },
+      { q: "بماذا يتميز المدرج التكراري (Histogram) عن التمثيل البياني بالأعمدة العادية؟", opts: ["أعمدته متلاصقة بلا فجوات وتمثل فترات عددية (مثل 10-19)", "أعمدته متباعدة وتمثل أسماء مدن", "يرسم على شكل دائرة", "لا يحتوي على محور رأسي"], ans: 0, exp: "المدرج التكراري يعرض البيانات الرقمية في فترات متصلة وأعمدته متلاصقة." },
+      { q: "أوجد الوسيط والربع السفلي (Q1) والربع العلوي (Q3) للبيانات المرتبة: (4 , 6 , 8 , 10 , 12 , 14 , 16):", opts: ["الوسيط = 10 ، Q1 = 6 ، Q3 = 14", "الوسيط = 8 ، Q1 = 4 ، Q3 = 16", "الوسيط = 10 ، Q1 = 8 ، Q3 = 12", "الوسيط = 12 ، Q1 = 6 ، Q3 = 14"], ans: 0, exp: "الوسيط في المنتصف هو 10؛ النصف السفلي (4,6,8) وسيطه Q1 = 6؛ النصف العلوي (12,14,16) وسيطه Q3 = 14." },
+      { q: "في مخطط الصندوق، ما النسبة المئوية للبيانات التي تقع داخل الصندوق نفسه (بين Q1 و Q3)؟", opts: ["50% من البيانات (نصف البيانات)", "25% من البيانات", "100% من البيانات", "75% من البيانات"], ans: 0, exp: "الصندوق يمتد من الربع الأول (25%) إلى الربع الثالث (75%) فيضم 50% من البيانات." },
+      { q: "أي التمثيلات البيانية التالية لا يعرض القيم الفردية الأصلية للبيانات بل يعرض فترات؟", opts: ["المدرج التكراري (Histogram)", "مخطط التمثيل بالنقاط (Dot Plot)", "التمثيل بالأعمدة", "جدول القيم"], ans: 0, exp: "المدرج التكراري يجمع القيم في فترات ولا يظهر كل مفردة على حدة." },
+      { q: "إذا كان الحد الأدنى لمجموعة بيانات = 12 والحد الأقصى = 40، فما المدى (Range)؟", opts: ["28", "52", "26", "12"], ans: 0, exp: "المدى = أكبر قيمة - أصغر قيمة = 40 - 12 = 28." }
+    ]
+  },
+  {
+    id: "g6_u7", code: "U7", cat: "math1", term: "term1", icon: "📊",
+    title: "الوحدة 7: مقاييس النزعة المركزية والتشتت (الوسط والوسيط والمنوال والمدى)",
+    desc: "حساب الوسط الحسابي (Mean = مجموع القيم ÷ عددها)، الوسيط (Median)، المنوال (Mode)، المدى، وتأثير القيم المتطرفة.",
+    summary: "الوسط الحسابي = مجموع القيم ÷ عددها (وهو نقطة التوازن). المنوال هو القيمة الأكثر تكراراً. عند وجود قيمة متطرفة بعيدة جداً يفضل استخدام الوسيط بدلاً من الوسط الحسابي.",
+    questions: [
+      { q: "احسب الوسط الحسابي (Mean) لدرجات 5 طلاب: (16 , 18 , 20 , 14 , 17):", opts: ["17", "18", "16", "85"], ans: 0, exp: "مجموع القيم = 16 + 18 + 20 + 14 + 17 = 85؛ الوسط الحسابي = 85 ÷ 5 = 17." },
+      { q: "ما المنوال (Mode) وما المدى (Range) للقيم التالية: (7 , 9 , 5 , 9 , 12 , 9 , 4)؟", opts: ["المنوال = 9 ، والمدى = 8", "المنوال = 8 ، والمدى = 9", "المنوال = 12 ، والمدى = 4", "المنوال = 9 ، والمدى = 7"], ans: 0, exp: "القيمة الأكثر تكراراً هي 9 (المنوال)، والمدى = أكبر قيمة (12) - أصغر قيمة (4) = 8." },
+      { q: "إذا كان الوسط الحسابي لـ 4 أعداد هو 15، وكانت ثلاثة من هذه الأعداد هي (12 , 14 , 18)، فما العدد الرابع؟", opts: ["16", "15", "14", "20"], ans: 0, exp: "مجموع الأعداد الـ 4 = 4 × 15 = 60؛ مجموع الثلاثة = 12 + 14 + 18 = 44؛ العدد الرابع = 60 - 44 = 16." },
+      { q: "في مجموعة البيانات: (10 , 11 , 12 , 12 , 13 , 95)، ما القيمة المتطرفة وما مقياس النزعة المركزية الأنسب؟", opts: ["القيمة المتطرفة = 95 ، والمقياس الأنسب هو الوسيط", "القيمة المتطرفة = 10 ، والمقياس الأنسب هو الوسط الحسابي", "لا توجد قيمة متطرفة", "المقياس الأنسب هو المدى"], ans: 0, exp: "القيمة 95 بعيدة جداً عن باقي القيم (متطرفة) وتسحب الوسط الحسابي لأعلى، لذا الوسيط هو الأدق." },
+      { q: "ما الوسيط لعدد زوجي من القيم المرتبة: (6 , 10 , 14 , 18 , 20 , 24)؟", opts: ["16 (متوسط القيمتين الوسطيين 14 و 18)", "14", "18", "15"], ans: 0, exp: "القيمتان في المنتصف هما 14 و 18، فالوسيط = (14 + 18) ÷ 2 = 32 ÷ 2 = 16." },
+      { q: "إذا كانت جميع القيم في مجموعة بيانات متساوية (مثل: 8 , 8 , 8 , 8)، فما قيمة المدى؟", opts: ["0", "8", "32", "1"], ans: 0, exp: "المدى = 8 - 8 = 0 لعدم وجود تشتت أو اختلاف." },
+      { q: "ماذا يحدث للوسط الحسابي لمجموعة بيانات إذا أضيفت إليها قيمة متطرفة كبيرة جداً؟", opts: ["يزداد الوسط الحسابي بشكل ملحوظ", "يقل الوسط الحسابي", "يظل الوسط الحسابي ثابتاً تماماً", "يصبح صفراً"], ans: 0, exp: "القيمة المتطرفة الكبيرة تزيد المجموع الكلي فيرتفع الوسط الحسابي." },
+      { q: "يسمى الوسط الحسابي هندسياً على خط التمثيل بالنقاط باسم:", opts: ["نقطة التوازن (Balance Point)", "القيمة المتطرفة", "الحد الأدنى", "الربع العلوي"], ans: 0, exp: "الوسط الحسابي هو نقطة التوازن التي تتعادل حولها المسافات على خط الأعداد." }
+    ]
+  },
+  {
+    id: "g6_u8", code: "U8", cat: "math2", term: "term2", icon: "➗",
+    title: "الوحدة 8 (ترم 2): قسمة الكسور الاعتيادية والعشرية (Keep-Change-Flip)",
+    desc: "قسمة عدد صحيح على كسر اعتيادي، قسمة كسر على كسر بالضرب في المقلوب، والعلاقة بين الضرب والقسمة.",
+    summary: "لقسمة كسر على كسر: (ثبّت الكسر الأول Keep، حوّل القسمة إلى ضرب Change، اقلب الكسر الثاني أي المعكوس الضربي Flip): (a/b ÷ c/d = a/b × d/c).",
+    questions: [
+      { q: "أوجد ناتج قسمة الكسرين في أبسط صورة: (3/4 ÷ 3/8) =", opts: ["2", "9/32", "1/2", "3/2"], ans: 0, exp: "ثبت-اضرب-اقلب: 3/4 × 8/3 = 24/12 = 2." },
+      { q: "أوجد ناتج القسمة: 6 ÷ (2/3) =", opts: ["9", "4", "1/9", "12"], ans: 0, exp: "6 × (3/2) = 18 ÷ 2 = 9." },
+      { q: "ما المعكوس الضربي (المقلوب) للعدد الكسري (2 3/5)؟", opts: ["5/13", "13/5", "2 5/3", "3/10"], ans: 0, exp: "نحول العدد الكسري أولاً إلى كسر غير فعلي: 2 3/5 = 13/5، ثم نقلبه فيكون 5/13." },
+      { q: "شريط من الحرير طوله (4/5 m) يراد تقسيمه إلى قطع متساوية طول كل قطعة (1/10 m)، فكم قطعة تنتج؟", opts: ["8 قطع", "4 قطع", "10 قطع", "1/8 قطعة"], ans: 0, exp: "عدد القطع = 4/5 ÷ 1/10 = 4/5 × 10/1 = 40/5 = 8 قطع." },
+      { q: "أوجد ناتج: (5/6) ÷ 5 =", opts: ["1/6", "25/6", "5/30", "6/5"], ans: 0, exp: "5/6 × 1/5 = 1/6." },
+      { q: "مستطيل مساحته (3/4 m²) وطوله (7/8 m)، فما عرضه؟", opts: ["6/7 m", "21/32 m", "7/6 m", "1/2 m"], ans: 0, exp: "العرض = المساحة ÷ الطول = 3/4 ÷ 7/8 = 3/4 × 8/7 = 6/7 m." },
+      { q: "أوجد ناتج قسمة الكسور العشرية: 1.44 ÷ 1.2 =", opts: ["1.2", "12", "0.12", "1.4"], ans: 0, exp: "نضرب الحدين في 10: 14.4 ÷ 12 = 1.2." },
+      { q: "إذا كان (a/b × 4/7 = 1)، فما قيمة الكسر (a/b)؟", opts: ["7/4 (أو 1 3/4)", "4/7", "1", "3/7"], ans: 0, exp: "حاصل ضرب أي كسر في مقلوبه = 1، إذن a/b = 7/4." }
+    ]
+  },
+  {
+    id: "g6_u9", code: "U9", cat: "math2", term: "term2", icon: "⚖️",
+    title: "الوحدة 9 (ترم 2): النسبة والنسب المتكافئة والمخططات الشريطية",
+    desc: "مفهوم النسبة وطرق كتابتها (a:b أو a/b)، تبسيط النسب، المخططات الشريطية، وخط الأعداد المزدوج.",
+    summary: "النسبة مقارنة بين كميتين من نفس النوع والوحدة باستخدام القسمة. في النسبة المتكافئة: حاصل ضرب الطرفين = حاصل ضرب الوسطين (a/b = c/d ⟹ a×d = b×c).",
+    questions: [
+      { q: "في المخطط الشريطي المقابل: إذا كانت نسبة عدد البنين إلى البنات هي (3 : 4) وكان عدد البنين = 21 ولداً، فما عدد البنات؟", opts: ["28 بنتاً", "24 بنتاً", "16 بنتاً", "32 بنتاً"], ans: 0, exp: "قيمة الجزء الواحد في الشريط = 21 ÷ 3 = 7، إذن عدد البنات = 4 × 7 = 28 بنتاً.", visual: { type: "ratio_tape", n1: 3, n2: 4, label1: "البنين (21)", label2: "البنات (?)" } },
+      { q: "ضع النسبة (24 : 36) في أبسط صورة:", opts: ["2 : 3", "4 : 6", "3 : 2", "6 : 9"], ans: 0, exp: "نقسم حدي النسبة على (ع.م.أ = 12): 24÷12 = 2 و 36÷12 = 3، فتكون 2 : 3." },
+      { q: "أوجد قيمة المجهول x في التناسب: (5 / 8 = x / 40):", opts: ["25", "20", "30", "16"], ans: 0, exp: "المقام 8 ضرب في 5 ليصبح 40، فنضرب البسط 5 × 5 = 25." },
+      { q: "مثلث النسبة بين أطوال أضلاعه الثلاثة هي (2 : 3 : 4)، فإذا كان محيطه = 45 cm، فما طول أكبر أضلاعه؟", opts: ["20 cm", "10 cm", "15 cm", "25 cm"], ans: 0, exp: "مجموع الأجزاء = 2 + 3 + 4 = 9 أجزاء؛ قيمة الجزء = 45 ÷ 9 = 5 cm؛ الضلع الأكبر = 4 × 5 = 20 cm." },
+      { q: "ما النسبة بين (500 g) و (2 kg) في أبسط صورة؟ (انتبه لتوحيد الوحدات أولاً!)", opts: ["1 : 4", "500 : 2", "1 : 2", "2 : 5"], ans: 0, exp: "نحول 2 kg إلى 2,000 g؛ النسبة = 500 : 2,000 = 1 : 4." },
+      { q: "إذا كانت نسبة الفوز لفريق كرة سلة هي 5 مباريات من كل 7 مباريات يلعبها، فما نسبة الفوز إلى الخسارة؟", opts: ["5 : 2", "5 : 7", "2 : 5", "7 : 5"], ans: 0, exp: "عدد مباريات الخسارة = 7 - 5 = 2، فنسبة الفوز إلى الخسارة = 5 : 2." },
+      { q: "ما النسبة بين طول ضلع المربع ومحيطه في أبسط صورة دائماً؟", opts: ["1 : 4", "4 : 1", "1 : 2", "1 : 1"], ans: 0, exp: "محيط المربع = 4 × طول الضلع، فالنسبة بين الضلع والمحيط = 1 : 4." },
+      { q: "على خط الأعداد المزدوج، إذا كانت 3 كراسات تقابل 45 جنيهاً، فكم جنيهاً يقابل 7 كراسات؟", opts: ["105 جنيهات", "90 جنيهاً", "115 جنيهاً", "95 جنيهاً"], ans: 0, exp: "سعر الكراسة الواحدة = 45 ÷ 3 = 15 جنيهاً؛ إذن 7 × 15 = 105 جنيهات." }
+    ]
+  },
+  {
+    id: "g6_u10", code: "U10", cat: "math2", term: "term2", icon: "🏎️",
+    title: "الوحدة 10 (مفهوم 1): المعدل ومعدل الوحدة ومعامل التحويل",
+    desc: "مفهوم المعدل، حساب معدل الوحدة (Unit Rate مقامه = 1)، المقارنة بين المعدلات، ومعامل التحويل للوحدات.",
+    summary: "المعدل نسبة تقارن بين كميتين مختلفتين في الوحدة (مثل km/h). معدل الوحدة هو معدل مقامه يساوي (1 وحدة واحدة). معامل التحويل نسبة بين كميتين متساويتين بوحدتين مختلفتين (مثل 1,000 m / 1 km).",
+    questions: [
+      { q: "تقطع سيارة مسافة 360 km في 4 ساعات، فما معدل الوحدة لسرعتها؟", opts: ["90 km/h (90 كم لكل ساعة)", "80 km/h", "100 km/h", "360 km/h"], ans: 0, exp: "معدل الوحدة = 360 ÷ 4 = 90 km لكل 1 ساعة." },
+      { q: "أي العرضين أفضل في الشراء (أقل سعراً للوحدة): العرض (أ) 5 كجم أرز بـ 150 جنيهاً أم العرض (ب) 8 كجم أرز بـ 224 جنيهاً؟", opts: ["العرض (ب) أفضل لأن سعر الكيلو = 28 جنيهاً بينما (أ) = 30 جنيهاً", "العرض (أ) أفضل", "العرضان متساويان", "لا يمكن المقارنة"], ans: 0, exp: "معدل وحدة (أ) = 150÷5 = 30 جنيهاً/كجم، ومعدل وحدة (ب) = 224÷8 = 28 جنيهاً/كجم." },
+      { q: "ما معامل التحويل الصحيح لتحويل (4.5 ساعات) إلى دقائق؟", opts: ["60 دقيقة / 1 ساعة (الناتج = 270 دقيقة)", "1 ساعة / 60 دقيقة", "100 دقيقة / 1 ساعة", "24 دقيقة / 1 ساعة"], ans: 0, exp: "نضرب 4.5 ساعة × (60 دقيقة / 1 ساعة) = 270 دقيقة." },
+      { q: "مطبعة تطبع 240 ورقة في 6 دقائق، كم ورقة تطبعها في 10 دقائق بنفس المعدل؟", opts: ["400 ورقة", "360 ورقة", "420 ورقة", "300 ورقة"], ans: 0, exp: "معدل الوحدة = 240 ÷ 6 = 40 ورقة/دقيقة؛ في 10 دقائق = 40 × 10 = 400 ورقة." },
+      { q: "ينبض قلب رياضي 210 نبضات في 3 دقائق، ما معدل نبضه في الدقيقة الواحدة؟", opts: ["70 نبضة/دقيقة", "60 نبضة/دقيقة", "75 نبضة/دقيقة", "80 نبضة/دقيقة"], ans: 0, exp: "210 ÷ 3 = 70 نبضة لكل دقيقة." },
+      { q: "باستخدام معامل التحويل، حول السرعة (20 m/sec) إلى (m/min) أي متر في الدقيقة:", opts: ["1,200 m/min", "200 m/min", "600 m/min", "2,000 m/min"], ans: 0, exp: "الدقيقة = 60 ثانية، إذن 20 × 60 = 1,200 متر في الدقيقة." },
+      { q: "أي مما يلي يمثل (معدل وحدة)؟", opts: ["45 جنيهاً لكل 1 كيلوجرام", "90 جنيهاً لكل 2 كيلوجرام", "150 كم لكل 3 ساعات", "20 قلماً لكل 4 علب"], ans: 0, exp: "معدل الوحدة يجب أن يكون الحد الثاني (المقام) فيه مساوياً لـ 1 وحدة." },
+      { q: "صنبور مياه يملأ خزاناً سعته 180 L في 15 دقيقة، فما معدل تدفق المياه؟", opts: ["12 L/min", "15 L/min", "10 L/min", "14 L/min"], ans: 0, exp: "180 ÷ 15 = 12 لتراً في الدقيقة." }
+    ]
+  },
+  {
+    id: "g6_u11", code: "U11", cat: "math2", term: "term2", icon: "💯",
+    title: "الوحدة 10 (مفهوم 2): النسبة المئوية (%) وحساب الجزء والكل والخصومات",
+    desc: "النسبة المئوية كنسبة حدها الثاني 100، التحويل بين الكسور والنسب المئوية، وحساب الجزء والكل والتخفيضات.",
+    summary: "النسبة المئوية (%) هي نسبة مقامها 100 (مثلاً 25% = 25/100 = 1/4 = 0.25). الجزء = (النسبة% × الكل) ÷ 100، والكل = (الجزء × 100) ÷ النسبة%.",
+    questions: [
+      { q: "احسب قيمة: 30% من المبلغ 600 جنيه =", opts: ["180 جنيهاً", "150 جنيهاً", "200 جنيهاً", "120 جنيهاً"], ans: 0, exp: "الجزء = (30 ÷ 100) × 600 = 30 × 6 = 180 جنيهاً.", visual: { type: "pct_bar", pct: 30, whole: 600, part: 180 } },
+      { q: "إذا كان 25% من عدد ما يساوي 40، فما هو هذا العدد الكلي (الكل)؟", opts: ["160", "100", "120", "200"], ans: 0, exp: "الكل = (40 × 100) ÷ 25 = 40 × 4 = 160." },
+      { q: "حول الكسر الاعتيادي (3/5) إلى نسبة مئوية (%):", opts: ["60%", "35%", "30%", "75%"], ans: 0, exp: "نضرب البسط والمقام في 20 ليصبح المقام 100: (3×20)/(5×20) = 60/100 = 60%." },
+      { q: "حقيبة سعرها الأصلي 500 جنيه، عليها خصم (تخفيض) بنسبة 20%، فما سعر البيع بعد الخصم؟", opts: ["400 جنيه", "100 جنيه", "480 جنيهاً", "420 جنيهاً"], ans: 0, exp: "قيمة الخصم = 20% من 500 = 100 جنيه؛ السعر بعد الخصم = 500 - 100 = 400 جنيه." },
+      { q: "حصلت مريم على 45 درجة من 50 في اختبار الرياضيات، ما النسبة المئوية لدرجتها؟", opts: ["90%", "85%", "95%", "45%"], ans: 0, exp: "(45 ÷ 50) × 100% = 90%." },
+      { q: "اكتب النسبة المئوية (8%) في صورة كسر عشري وفي صورة كسر اعتيادي في أبسط صورة:", opts: ["0.08 و 2/25", "0.8 و 4/5", "0.08 و 8/10", "0.008 و 2/25"], ans: 0, exp: "8% = 8/100 = 0.08، وبالقسمة على 4 بسطاً ومقاماً = 2/25." },
+      { q: "أوجد ناتج جمع: (0.25 + 1/4 + 30%) في صورة نسبة مئوية:", opts: ["80%", "55%", "75%", "85%"], ans: 0, exp: "0.25 = 25% ، و 1/4 = 25% ، إذن 25% + 25% + 30% = 80%." },
+      { q: "فصل به 40 تلميذاً، غاب منهم 10% في يوم ممطر، كم عدد التلاميذ الحاضرين؟", opts: ["36 تلميذاً", "4 تلاميذ", "30 تلميذاً", "38 تلميذاً"], ans: 0, exp: "نسبة الحاضرين = 100% - 10% = 90%؛ عدد الحاضرين = 90% من 40 = 36 تلميذاً." }
+    ]
+  },
+  {
+    id: "g6_u12", code: "U12", cat: "math2", term: "term2", icon: "🧭",
+    title: "الوحدة 11 (ترم 2): المستوى الإحداثي ذو الأرباع الأربعة (±x, ±y) والانعكاس",
+    desc: "تحديد الأرباع الأربعة، الانعكاس في محور x ومحور y، وحساب المسافة بين نقطتين باستخدام القيمة المطلقة.",
+    summary: "الربع الأول (+,+) | الربع الثاني (-,+) | الربع الثالث (-,-) | الربع الرابع (+,-). الانعكاس في محور X يغير إشارة Y، والانعكاس في محور Y يغير إشارة X.",
+    questions: [
+      { q: "انظر إلى شبكة الأرباع الأربعة: في أي ربع تقع النقطة P(-3, 4) وما صورتها بالانعكاس في محور y؟", opts: ["تقع في الربع الثاني ، وصورتها بالانعكاس في محور y هي (3, 4)", "تقع في الربع الرابع ، وصورتها (-3, -4)", "تقع في الربع الثالث ، وصورتها (3, -4)", "تقع في الربع الأول"], ans: 0, exp: "لأن x سالب وy موجب فهي في الربع الثاني؛ والانعكاس في محور y يعكس إشارة x فتصبح (3, 4).", visual: { type: "quad_plane", x: -3, y: 4 } },
+      { q: "ما صورة النقطة A(5, -2) بالانعكاس في المحور الأفقي (محور x)؟", opts: ["(5, 2)", "(-5, -2)", "(-5, 2)", "(-2, 5)"], ans: 0, exp: "الانعكاس في محور x يثبت الإحداثي x ويعكس إشارة y فتصبح (5, 2)." },
+      { q: "احسب المسافة بين النقطتين M(-4, 6) و N(5, 6) على المستوى الإحداثي باستخدام القيمة المطلقة:", opts: ["9 وحدات (|-4| + |5| = 4 + 5 = 9)", "1 وحدة", "12 وحدة", "-9 وحدات"], ans: 0, exp: "النقطتان في ربعين مختلفين (إشارتا x مختلفتان)، فنجمع القيمتين المطلقتين: |-4| + |5| = 9 وحدات." },
+      { q: "في أي ربع تقع النقطة التي إحداثياها كلاهما سالبان مثل (-6, -8)؟", opts: ["الربع الثالث", "الربع الثاني", "الربع الرابع", "الربع الأول"], ans: 0, exp: "الربع الثالث يتميز بأن الإحداثي السيني x والإحداثي الصادي y سالبان (- , -)." },
+      { q: "احسب المسافة بين النقطتين C(-2, -3) و D(-2, -10) اللتين تقعان في نفس الربع:", opts: ["7 وحدات (|-10| - |-3| = 10 - 3 = 7)", "13 وحدة", "4 وحدات", "8 وحدات"], ans: 0, exp: "النقطتان في نفس الربع (نفس الإشارة)، فنطرح القيمتين المطلقتين: 10 - 3 = 7 وحدات." },
+      { q: "أين تقع النقطة (0, -7) على المستوى الإحداثي؟", opts: ["تقع على المحور الرأسي (محور y)", "تقع على المحور الأفقي (محور x)", "في الربع الثالث", "في الربع الرابع"], ans: 0, exp: "بما أن الإحداثي x = 0، فإن النقطة تقع مباشرة على محور y." },
+      { q: "إذا عكسنا النقطة (4, -5) في محور x ثم عكسنا الناتج في محور y، فما النقطة النهائية؟", opts: ["(-4, 5)", "(4, 5)", "(-4, -5)", "(5, -4)"], ans: 0, exp: "الانعكاس في x يعطي (4, 5)، ثم الانعكاس في y يعطي (-4, 5)." },
+      { q: "ما طول ضلع المربع الذي يصل بين الرأسين (3, -4) و (3, 4)؟", opts: ["8 وحدات", "6 وحدات", "0 وحدة", "16 وحدة"], ans: 0, exp: "المسافة الرأسية = |-4| + |4| = 4 + 4 = 8 وحدات." }
+    ]
+  },
+  {
+    id: "g6_u13", code: "U13", cat: "math2", term: "term2", icon: "📐",
+    title: "الوحدة 12 (ترم 2): مساحة متوازي الأضلاع والمثلث وشبه المنحرف",
+    desc: "قانون مساحة متوازي الأضلاع (A = b × h)، مساحة المثلث (A = ½ × b × h)، ومساحة المعين وشبه المنحرف بالتقسيم.",
+    summary: "مساحة متوازي الأضلاع = طول القاعدة b × الارتفاع المناظر h | مساحة المثلث = ½ × طول القاعدة b × الارتفاع h | مساحة المربع أو المعين = طول القاعدة × الارتفاع.",
+    questions: [
+      { q: "في الشكل الهندسي المقابل: مثلث طول قاعدته (b = 12 cm) وارتفاعه المناظر (h = 8 cm)، فما مساحته؟", opts: ["48 cm²", "96 cm²", "20 cm²", "40 cm²"], ans: 0, exp: "مساحة المثلث A = ½ × b × h = ½ × 12 × 8 = 48 cm².", visual: { type: "geo_area", shape: "triangle", b: 12, h: 8 } },
+      { q: "متوازي أضلاع طول قاعدته الكبرى 10 cm وطول قاعدته الصغرى 6 cm، وارتفاعه المناظر للقاعدة الكبرى 5 cm، ما مساحته؟", opts: ["50 cm²", "30 cm²", "60 cm²", "80 cm²"], ans: 0, exp: "مساحة متوازي الأضلاع = طول القاعدة الكبرى × الارتفاع المناظر لها = 10 × 5 = 50 cm²." },
+      { q: "مثلث مساحته 36 cm² وطول قاعدته 9 cm، فما ارتفاعه المناظر (h)؟", opts: ["8 cm", "4 cm", "6 cm", "12 cm"], ans: 0, exp: "ارتفاع المثلث h = (2 × المساحة) ÷ طول القاعدة = (2 × 36) ÷ 9 = 72 ÷ 9 = 8 cm." },
+      { q: "أوجد مساحة شبه منحرف قاعدتاه المتوازيتان طولاهما 6 cm و 10 cm وارتفاعه العمودي 5 cm:", opts: ["40 cm²", "30 cm²", "50 cm²", "80 cm²"], ans: 0, exp: "بتقسيمه لمستطيل ومثلث (أو متوسط القاعدتين × الارتفاع): ½ × (6 + 10) × 5 = 8 × 5 = 40 cm²." },
+      { q: "كم عدد الارتفاعات في أي مثلث (سواء كان حاداً أو قائماً أو منفرجاً)؟", opts: ["3 ارتفاعات", "ارتفاع واحد فقط", "ارتفاعان", "4 ارتفاعات"], ans: 0, exp: "لكل مثلث 3 أضلاع وبالتالي له 3 ارتفاعات تتقاطع في نقطة واحدة." },
+      { q: "أين تقع نقطة تقاطع ارتفاعات المثلث القائم الزاوية؟", opts: ["عند رأس الزاوية القائمة", "داخل المثلث", "خارج المثلث", "في منتصف الوتر"], ans: 0, exp: "في المثلث القائم تتقاطع الارتفاعات عند رأس الزاوية القائمة، وفي المنفرج خارج المثلث." },
+      { q: "معين طول ضلعه 7 cm وارتفاعه 6 cm، ما مساحته؟", opts: ["42 cm²", "21 cm²", "28 cm²", "13 cm²"], ans: 0, exp: "المعين هو متوازي أضلاع أضلاعه متساوية، فمساحته = طول الضلع (القاعدة) × الارتفاع = 7 × 6 = 42 cm²." },
+      { q: "متوازي أضلاع مساحته 72 m² وارتفاعه 8 m، ما طول قاعدته المناظرة؟", opts: ["9 m", "8 m", "18 m", "6 m"], ans: 0, exp: "طول القاعدة = المساحة ÷ الارتفاع = 72 ÷ 8 = 9 m." }
+    ]
+  },
+  {
+    id: "g6_u14", code: "U14", cat: "math2", term: "term2", icon: "🎁",
+    title: "الوحدة 13 (مفهوم 1): مساحة سطح المكعب ومتوازي المستطيلات والمنشور والهرم",
+    desc: "استخدام شبكات المجسمات لحساب مساحة السطح الكلية للمكعب (SA = 6s²) ومتوازي المستطيلات والهرم الرباعي والمنشور الثلاثي.",
+    summary: "مساحة سطح المكعب SA = 6 × s² (مجموع مساحات الأوجه المربعة الـ 6). مساحة سطح متوازي المستطيلات SA = 2(lw + lh + wh).",
+    questions: [
+      { q: "انظر إلى شبكة المكعب المفرودة: إذا كان طول حرف المكعب (s = 5 cm)، فما مساحة سطحه الكلية (SA)؟", opts: ["150 cm²", "125 cm²", "25 cm²", "100 cm²"], ans: 0, exp: "مساحة الوجه الواحد = 5² = 25 cm²؛ مساحة السطح الكلية = 6 × 25 = 150 cm².", visual: { type: "net_surface", s: 5 } },
+      { q: "احسب مساحة السطح الكلية لمتوازي مستطيلات أبعاده: الطول l = 6 cm ، العرض w = 4 cm ، الارتفاع h = 3 cm:", opts: ["108 cm²", "72 cm²", "54 cm²", "120 cm²"], ans: 0, exp: "SA = 2 × (6×4 + 6×3 + 4×3) = 2 × (24 + 18 + 12) = 2 × 54 = 108 cm²." },
+      { q: "هرم رباعي منتظم طول ضلع قاعدته المربعة 6 cm، وارتفاع كل وجه من أوجهه المثلثة الـ 4 هو 5 cm، ما مساحة سطحه الكلية؟", opts: ["96 cm²", "60 cm²", "36 cm²", "156 cm²"], ans: 0, exp: "مساحة القاعدة المربعة = 6×6 = 36 cm²؛ مساحة الـ 4 مثلثات = 4 × (½ × 6 × 5) = 60 cm²؛ المجموع = 36 + 60 = 96 cm²." },
+      { q: "مكعب مساحة سطحه الكلية 54 cm²، فما طول حرفه (s)؟", opts: ["3 cm", "9 cm", "6 cm", "4 cm"], ans: 0, exp: "مساحة الوجه الواحد s² = 54 ÷ 6 = 9 cm²، إذن طول الحرف s = 3 cm." },
+      { q: "منشور ثلاثي يتكون سطحه من:", opts: ["قاعدتين مثلثتين و 3 أوجه مستطيلة (5 أوجه إجمالاً)", "قاعدة مربعة و 4 مثلثات", "6 أوجه مربعة", "قاعدتين دائريتين"], ans: 0, exp: "المنشور الثلاثي له قاعدتان مثلثتان متطابقتان و 3 أوجه جانبية مستطيلة." },
+      { q: "صندوق بدون غطاء علوي على شكل مكعب طول حرفه 4 cm، ما مساحة سطحه الخارجية (5 أوجه فقط)؟", opts: ["80 cm²", "96 cm²", "64 cm²", "16 cm²"], ans: 0, exp: "مساحة الوجه الواحد = 4 × 4 = 16 cm²؛ ولأنه بدون غطاء نحسب 5 أوجه: 5 × 16 = 80 cm²." },
+      { q: "ما وحدة القياس الصحيحة لمساحة سطح أي مجسم ثلاثي الأبعاد؟", opts: ["الوحدة المربعة (مثل cm² أو m²)", "الوحدة المكعبة (cm³)", "الوحدة الطولية (cm)", "الدرجة (°)"], ans: 0, exp: "مساحة السطح هي مجموع مساحات الأوجه فتقاس بالوحدات المربعة (cm²)." },
+      { q: "إذا تضاعف طول حرف المكعب للضعف (من 2 cm إلى 4 cm)، فإن مساحة سطحه الكلية تتضاعف بمقدار:", opts: ["4 أضعاف (من 24 cm² إلى 96 cm²)", "ضعفين", "8 أضعاف", "6 أضعاف"], ans: 0, exp: "عند مضاعفة الأبعاد ×2 تتضاعف المساحة ×4 (2² = 4) ويتضاعف الحجم ×8 (2³ = 8)." }
+    ]
+  },
+  {
+    id: "g6_u15", code: "U15", cat: "math2", term: "term2", icon: "🧊",
+    title: "الوحدة 13 (مفهوم 2): الحجوم ذات الأبعاد الكسرية والعشرية وتطبيقاتها",
+    desc: "حساب حجم متوازي المستطيلات بأبعاد عشرية وكسرية (V = l × w × h = B × h)، وتأثير مضاعفة الأبعاد على الحجم.",
+    summary: "قانون الحجم V = l × w × h يطبق على الأعداد الصحيحة والكسور الاعتيادية والعشرية. عند مضاعفة dimension واحد يتضاعف الحجم ×2، وعند مضاعفة الأبعاد الثلاثة يتضاعف الحجم ×8.",
+    questions: [
+      { q: "احسب حجم متوازي مستطيلات أبعاده العشرية: (l = 4.5 cm , w = 2 cm , h = 3 cm):", opts: ["27 cm³", "9.5 cm³", "24 cm³", "30 cm³"], ans: 0, exp: "V = 4.5 × 2 × 3 = 9 × 3 = 27 cm³." },
+      { q: "متوازي مستطيلات مساحة قاعدته (B = 12.5 cm²) وارتفاعه (h = 4 cm)، فما حجمه؟", opts: ["50 cm³", "48 cm³", "16.5 cm³", "60 cm³"], ans: 0, exp: "V = B × h = 12.5 × 4 = 50 cm³." },
+      { q: "صندوق على شكل متوازي مستطيلات أبعاده الكسرية (1/2 m , 2/3 m , 3/5 m)، ما حجمه بالمتر المكعب؟", opts: ["1/5 m³ (أو 6/30 m³)", "6/10 m³", "1/3 m³", "2/5 m³"], ans: 0, exp: "V = 1/2 × 2/3 × 3/5 = 6/30 = 1/5 m³." },
+      { q: "متوازي مستطيلات حجمه 30 cm³، إذا ضاعفنا طوله فقط إلى الضعف (×2) مع ثبات العرض والارتفاع، فكم يصبح الحجم الجديد؟", opts: ["60 cm³ (يتضاعف مرتين)", "240 cm³", "120 cm³", "90 cm³"], ans: 0, exp: "مضاعفة بُعد واحد فقط تضاعف الحجم بمقدار ضعفين: 30 × 2 = 60 cm³." },
+      { q: "متوازي مستطيلات حجمه 10 cm³، إذا ضاعفنا أبعاده الثلاثة كلها (الطول ×2 والعرض ×2 والارتفاع ×2)، فما الحجم الجديد؟", opts: ["80 cm³ (يتضاعف 8 مرات)", "20 cm³", "40 cm³", "60 cm³"], ans: 0, exp: "2 × 2 × 2 = 8 أضعاف الحجم الأصلي: 10 × 8 = 80 cm³." },
+      { q: "وعاء على شكل متوازي مستطيلات حجمه 45.5 cm³ ومساحة قاعدته 6.5 cm²، ما ارتفاعه (h)؟", opts: ["7 cm", "6 cm", "8 cm", "7.5 cm"], ans: 0, exp: "الارتفاع h = الحجم ÷ مساحة القاعدة = 45.5 ÷ 6.5 = 455 ÷ 65 = 7 cm." },
+      { q: "مكعب طول حرفه (1/2 m)، ما حجمه؟", opts: ["1/8 m³", "1/6 m³", "3/2 m³", "1/4 m³"], ans: 0, exp: "V = 1/2 × 1/2 × 1/2 = 1/8 m³." },
+      { q: "حمام سباحة على شكل متوازي مستطيلات طوله 10 m وعرضه 5 m وعمقه 2.4 m، كم متراً مكعباً من الماء يلزم لملئه تماماً؟", opts: ["120 m³", "100 m³", "140 m³", "50 m³"], ans: 0, exp: "V = 10 × 5 × 2.4 = 50 × 2.4 = 120 m³." }
+    ]
+  },
+  {
+    id: "g6_u16", code: "U16", cat: "multi", term: "term1", icon: "🔬",
+    title: "الوحدة 16: العلوم (ترم 1) — الخلية كنظام، أجهزة الجسم، والكهرباء والحرارة",
+    desc: "عضيات الخلية النباتية والحيوانية، الجهاز العصبي والعضلي والدوري والإخراجي، الدوائر الكهربية، وانتقال الحرارة.",
+    summary: "الميتوكوندريا هي محطة توليد الطاقة في الخلية. الخلية النباتية تتميز بوجود الجدار الخلوي والبلاستيدات الخضراء. التوصيل على التوازي في الدوائر الكهربية يحافظ على إضاءة المصابيح إذا احترق أحدها.",
+    questions: [
+      { q: "ما العضية المسؤولة عن إنتاج الطاقة داخل الخلية عبر عملية التنفس الخلوي وتلقب بـ (بيت الطاقة)؟", opts: ["الميتوكوندريا (Mitochondria)", "النواة", "جهاز جولجي", "الفجوة العصارية"], ans: 0, exp: "الميتوكوندريا تحول السكر والأكسجين إلى طاقة للخلية." },
+      { q: "ما التراكيب التي توجد في الخلية النباتية ولا توجد في الخلية الحيوانية؟", opts: ["الجدار الخلوي والبلاستيدات الخضراء", "الغشاء البلازمي والنواة", "السيتوبلازم والميتوكوندريا", "الشبكة الإندوبلازمية"], ans: 0, exp: "الجدار الخلوي يعطي النبات شكلاً محدداً، والبلاستيدات الخضراء تقوم بالبناء الضوئي." },
+      { q: "تُوصل المصابيح والأجهزة الكهربية في المنازل على:", opts: ["التوازي (حتى لا تنطفئ باقي الأجهزة عند تلف جهاز واحد)", "التوالي في مسار واحد", "التعامد المغناطيسي", "بدون أسلاك"], ans: 0, exp: "التوصيل على التوازي يوفر مسارات متعددة للتيار الكهربي." },
+      { q: "ما العضو الرئيسي في الجهاز البولي المسؤول عن ترشيح وتنقية الدم من اليوريا والفضلات الذائبة؟", opts: ["الكليتان (تحتويان على النفرونات)", "المعدة", "الرئتان", "الأمعاء الغليظة"], ans: 0, exp: "تحتوي كل كلية على نحو مليون نفرون مجهرية لتنقية الدم." },
+      { q: "يفرز جهاز الغدد الصماء عند الشعور بالخطر أو التوتر هرموناً يزيد ضربات القلب يسمى:", opts: ["الأدرينالين (أو الإبينفرين)", "الأنسولين", "الكلوروفيل", "اللعاب"], ans: 0, exp: "الغدتان الكظريتان تفرزان الأدرينالين لتحفيز استجابة المواجهة أو الهروب." },
+      { q: "انتقال الحرارة في المواد الصلبة (مثل ملعقة معدنية في كوب ساخن) يحدث عن طريق:", opts: ["التوصيل الحراري (Conduction)", "الحمل الحراري (Convection)", "الإشعاع الحراري", "التكثف"], ans: 0, exp: "في المعادن والمواد الصلبة تنتقل الحرارة بالتوصيل عبر تصادم الجزيئات." },
+      { q: "عند وصول المادة إلى (الاتزان الحراري) بين جسمين متلامسين مختلفين في الحرارة، فإن:", opts: ["درجة حرارتيهما تتساوى ويتوقف صافي انتقال الحرارة", "ينفجر الجسم البارد", "تزداد حرارة الجسم الساخن", "يتحولان إلى بلازما"], ans: 0, exp: "تنتقل الحرارة من الأعلى للأقل حتى تتساوى درجة الحرارة (الاتزان الحراري)." },
+      { q: "أي المواد التالية تعد من المواد المغناطيسية التي تنجذب للمغناطيس؟", opts: ["الحديد والنيكل والكوبالت", "النحاس والألومنيوم", "الخشب والبلاستيك", "الزجاج والمطاط"], ans: 0, exp: "الحديد والنيكل والكوبالت مواد مغناطيسية." }
+    ]
+  },
+  {
+    id: "g6_u17", code: "U17", cat: "multi", term: "term2", icon: "🌦️",
+    title: "الوحدة 17: العلوم (ترم 2) — دورة الماء، الأرصاد الجوية، الوراثة، والتربة",
+    desc: "التبخر والنتح والتكثف والهطول، أجهزة قياس الطقس، العوامل الوراثية والبيئية، ومكونات التربة.",
+    summary: "تمد الشمس دورة الماء بالطاقة الحرارية، وتعمل الجاذبية على سحب الأمطار والمياه لأسفل. الأنيمومتر يقيس سرعة الرياح، والبارومتر يقيس الضغط الجوي.",
+    questions: [
+      { q: "ما القوتان الأساسيتان اللتان تحركان دورة الماء في الطبيعة؟", opts: ["الطاقة الشمسية (الحرارية) وقوة الجاذبية الأرضية", "القوة المغناطيسية والكهرباء الساكنة", "طاقة الصوت والضوء الصناعي", "الاحتكاك فقط"], ans: 0, exp: "الإشعاع الشمسي يسبب التبخر والنتح، والجاذبية تسبب الهطول وجريان المياه." },
+      { q: "ما الجهاز الذي يستخدمه خبراء الأرصاد الجوية لقياس (الضغط الجوي)؟", opts: ["البارومتر (Barometer)", "الأنيمومتر (Anemometer)", "الترمومتر", "مقياس المطر"], ans: 0, exp: "البارومتر يقيس الضغط الجوي، بينما الأنيمومتر يقيس سرعة الرياح." },
+      { q: "يسمى خروج بخار الماء من ثغور أوراق النباتات إلى الهواء الجوي بعملية:", opts: ["النتح (Transpiration)", "التكثف", "الهطول", "الانصهار"], ans: 0, exp: "يساهم النتح من النباتات بنحو 10% من بخار الماء في الهواء الجوي." },
+      { q: "لماذا يقل الضغط الجوي وتنخفض درجة الحرارة كلما ارتفعنا إلى قمم الجبال العالية؟", opts: ["لأن كثافة الهواء ووزن عمود الهواء يقلان بالارتفاع لأعلى", "بسبب الاقتراب من الشمس", "بسبب زيادة الجاذبية", "بسبب زيادة الرطوبة"], ans: 0, exp: "كلما ارتفعنا يقل طول وكثافة عمود الهواء فوقنا فيقل الضغط وتنخفض الحرارة." },
+      { q: "تسمى بقايا الكائنات الحية المتحللة في التربة والتي تزيد من خصوبتها ولونها الداكن باسم:", opts: ["الدبال (Humus)", "الصخور النارية", "الحصى", "المعادن الخام"], ans: 0, exp: "الدبال مادة عضوية غنية بالعناصر الغذائية للنبات." },
+      { q: "أي أنواع التربة التالية يحتفظ بأكبر قدر من الماء وتكون حبيباته صغيرة جداً؟", opts: ["التربة الطينية", "التربة الرملية", "التربة الحصوية", "التربة الصخرية"], ans: 0, exp: "التربة الطينية مسامها ضيقة جداً فتحتفظ بالماء، بينما الرملية سريعة التصريف." },
+      { q: "تنتقل الصفات الوراثية (مثل لون العينين وفصيلة الدم) من الآباء إلى الأبناء عبر:", opts: ["الجينات الموجودة على الكروموسومات داخل نواة الخلية", "الغذاء اليومي", "التعرض للشمس", "الميتوكوندريا"], ans: 0, exp: "تحمل الجينات داخل النواة الشفرة الوراثية للكائن الحي." },
+      { q: "تسمى منطقة التقاء كتلة هوائية باردة بكتلة هوائية دافئة في الغلاف الجوي:", opts: ["الجبهة الهوائية (Weather Front)", "ظل المطر", "الضغط الجوي", "المدار الاستوائي"], ans: 0, exp: "الجبهات الهوائية تفصل بين الكتل الهوائية المختلفة في الحرارة والرطوبة." }
+    ]
+  },
+  {
+    id: "g6_u18", code: "U18", cat: "multi", term: "term1", icon: "🌍",
+    title: "الوحدة 18: الدراسات الاجتماعية — جغرافية الوطن العربي والتاريخ الإسلامي",
+    desc: "الموقع الجغرافي لـ 22 دولة عربية، الممرات المائية، السكان، والسيرة النبوية والخلفاء الراشدون والدولتان الأموية والعباسية.",
+    summary: "يضم الوطن العربي 22 دولة (12 في الجناح الآسيوي و 10 في الجناح الإفريقي). أكبر دولة عربية مساحة هي الجزائر، وأصغرها هي البحرين.",
+    questions: [
+      { q: "كم عدد دول الوطن العربي، وما أكبرها وأصغرها من حيث المساحة؟", opts: ["22 دولة (أكبرها الجزائر وأصغرها البحرين)", "20 دولة (أكبرها مصر وأصغرها لبنان)", "24 دولة (أكبرها السعودية وأصغرها قطر)", "18 دولة"], ans: 0, exp: "الوطن العربي يضم 22 دولة: 12 في آسيا و 10 في إفريقيا، وأكبرها الجزائر وأصغرها البحرين." },
+      { q: "ما المضيق المائي الذي يصل بين الخليج العربي وخليج عُمان وتُشرف عليه عُمان وإيران؟", opts: ["مضيق هرمز", "مضيق باب المندب", "مضيق جبل طارق", "قناة السويس"], ans: 0, exp: "مضيق هرمز يربط الخليج العربي بخليج عُمان والمحيط الهندي." },
+      { q: "من أول الخلفاء الراشدين الذي أمر بجمع القرآن الكريم في صحف وبعث جيش أسامة بن زيد؟", opts: ["أبو بكر الصديق (رضي الله عنه)", "عمر بن الخطاب (رضي الله عنه)", "عثمان بن عفان (رضي الله عنه)", "علي بن أبي طالب (رضي الله عنه)"], ans: 0, exp: "أبو بكر الصديق هو أول الخلفاء الراشدين وأشار عليه عمر بجمع القرآن." },
+      { q: "من الخليفة الراشد الذي وضع التقويم الهجري وأنشأ الدواوين (مثل ديوان الجند وبيت المال)؟", opts: ["عمر بن الخطاب (رضي الله عنه)", "أبو بكر الصديق", "عثمان بن عفان", "معاوية بن أبي سفيان"], ans: 0, exp: "عمر بن الخطاب وضع التقويم الهجري وأنشأ الدواوين." },
+      { q: "من الخليفة الأموي الذي عرّب الدواوين وسكّ أول عملة إسلامية وبنى مسجد قبة الصخرة؟", opts: ["عبد الملك بن مروان", "الوليد بن عبد الملك", "عمر بن عبد العزيز", "هارون الرشيد"], ans: 0, exp: "عبد الملك بن مروان عرّب الدواوين وأصدر الدينار الإسلامي." },
+      { q: "من العالمة المسلمة البارزة التي طورت آلة (الأسطرلاب) الفلكية في العصر العباسي؟", opts: ["مريم الإسطرلابي", "زبيدة بنت جعفر", "شجر الدر", "أسماء بنت أبي بكر"], ans: 0, exp: "مريم الإسطرلابي برعت في علوم الفلك وتطوير الأسطرلاب." },
+      { q: "ما المعركة الفاصلة التي انتصر فيها المسلمون بقيادة سيف الدين قطز على المغول عام 658 هـ / 1260 م؟", opts: ["معركة عين جالوت", "معركة حطين", "معركة اليرموك", "معركة القادسية"], ans: 0, exp: "انتصر قطز في معركة عين جالوت وحمى مصر والعالم الإسلامي من المغول." },
+      { q: "يمر في جنوب الوطن العربي دائرة عرض رئيسية هي:", opts: ["دائرة الاستواء (0°)", "الدائرة القطبية الشمالية", "مدار الجدي", "خط جرينتش"], ans: 0, exp: "تمر دائرة الاستواء بأقصى جنوب الوطن العربي (عند الصومال)، ويمر مدار السرطان في وسطه." }
+    ]
+  },
+  {
+    id: "g6_u19", code: "U19", cat: "multi", term: "term2", icon: "💻",
+    title: "الوحدة 19: النحو العربي المتقدم + Connect 6 + تكنولوجيا المعلومات (HTML & AI)",
+    desc: "الأسماء الخمسة، كان وإن وأخواتهما، إعراب المضارع، النعت والحال، قواعد Connect 6، ولغة HTML والذكاء الاصطناعي.",
+    summary: "الأسماء الخمسة (أب، أخ، حم، فو، ذو) ترفع بالواو وتنصب بالألف وتجر بالياء. كان ترفع المبتدأ وتنصب الخبر، وإن تنصب المبتدأ وترفع الخبر. يجزم المضارع بـ (لم، لا الناهية، لام الأمر).",
+    questions: [
+      { q: "أعرب كلمة (أخاك) في الجملة: (إنّ أخاكَ ذو خُلقٍ رفيعٍ):", opts: ["اسم إن منصوب وعلامة نصبه الألف لأنه من الأسماء الخمسة", "خبر إن مرفوع بالواو", "مبتدأ مرفوع بالألف", "مفعول به منصوب بالفتحة"], ans: 0, exp: "إن تنصب اسمها، و(أخاك) من الأسماء الخمسة فينصب بالألف، و(ذو) خبر إن مرفوع بالواو." },
+      { q: "ما إعراب الفعل المضارع في الجملة: (لم يتأخرْ المجتهدُ عن واجبه)؟", opts: ["فعل مضارع مجزوم بـ (لم) وعلامة جزمه السكون", "فعل مضارع منصوب بالفتحة", "فعل مضارع مرفوع بالضمة", "فعل ماضٍ مبني"], ans: 0, exp: "(لم) أداة جزم ونفي وقلب، فتجزم الفعل المضارع الصحيح الآخر بالسكون." },
+      { q: "حدد الكلمة التي تعرب (حالاً منصوبة) في الجملة: (عادَ الجنودُ الأبطالُ منتصرينَ):", opts: ["منتصرينَ (حال منصوبة بالياء)", "الجنودُ", "الأبطالُ (نعت مرفوع)", "عادَ"], ans: 0, exp: "(الأبطالُ) معرفة تصف معرفة فهي نعت، بينما (منتصرينَ) نكرة منصوبة تبين هيئة الجنود عند العودة فهي حال." },
+      { q: "بعد إدخال الفعل الناسخ (أصبحَ) على الجملة (المهندسون بارعون)، تصبح الجملة الصحيحة:", opts: ["أصبحَ المهندسونَ بارعينَ", "أصبحَ المهندسينَ بارعونَ", "أصبحَ المهندسونَ بارعونَ", "أصبحَ المهندسانِ بارعونَ"], ans: 0, exp: "أصبح من أخوات كان: ترفع المبتدأ بالواو (المهندسون) وتنصب الخبر بالياء (بارعين)." },
+      { q: "Choose the correct form (Connect 6): 'If you heat ice, it ....... into water.'", opts: ["melts", "melted", "will melting", "melting"], ans: 0, exp: "Zero Conditional for scientific facts uses Present Simple in both clauses: If you heat ice, it melts." },
+      { q: "في مادة ICT: في لغة تصميم صفحات الويب (HTML)، ما الوسم (Tag) المستخدم لكتابة أكبر عنوان رئيسي في الصفحة؟", opts: ["<h1> ... </h1>", "<p> ... </p>", "<h6> ... </h6>", "<a> ... </a>"], ans: 0, exp: "الوسم <h1> يمثل أكبر عنوان رئيسي، بينما <h6> يمثل أصغر عنوان، و<p> للفقرات." },
+      { q: "ما التقنية التكنولوجية التي تمكّن الآلات وأجهزة الكمبيوتر من محاكاة الذكاء البشري والتعلم وحل المشكلات؟", opts: ["الذكاء الاصطناعي (Artificial Intelligence - AI)", "لوحة المفاتيح التقليدية", "الطباعة الورقية", "الآلة الكاتبة"], ans: 0, exp: "الذكاء الاصطناعي (AI) يمكّن الأنظمة من التعلم والاستنتاج." },
+      { q: "ما التحقق الأمني الذي يتطلب إدخال كلمة المرور بالإضافة إلى رمز يُرسل لهاتفك لحماية حسابك؟", opts: ["المصادقة متعددة العوامل (MFA)", "القرصنة الإلكترونية", "البرمجيات الخبيثة", "النسخ الورقي"], ans: 0, exp: "المصادقة متعددة العوامل (MFA) توفر طبقتين أو أكثر من الحماية." }
+    ]
+  },
+  {
+    id: "g6_u20", code: "U20", cat: "olympiad", term: "term2", icon: "🏆",
+    title: "الوحدة 20: أولمبياد التخرج الابتدائي وعلماء الجبر والهندسة التحليلية",
+    desc: "تحديات الأولمبياد العليا التي تدمج الجبر والمعادلات والإحصاء والنسبة المئوية والأرباع الأربعة ومساحات المضلعات.",
+    summary: "مسائل الأولمبياد تمهدك للمرحلة الإعدادية عبر ربط الجبر بالهندسة الإحداثية والنسب المئوية.",
+    questions: [
+      { q: "على المستوى الإحداثي ذي الأرباع الأربعة، مثلث رؤوسه هي A(-4, 0) , B(6, 0) , C(1, 8)، ما مساحة هذا المثلث بالوحدات المربعة؟", opts: ["40 وحدة مربعة", "80 وحدة مربعة", "24 وحدة مربعة", "30 وحدة مربعة"], ans: 0, exp: "طول القاعدة AB على محور x = |-4| + |6| = 10 وحدات، والارتفاع الرأسي من C إلى محور x = 8 وحدات؛ المساحة = ½ × 10 × 8 = 40." },
+      { q: "اشترى تاجر جهاز لابتوب، وبعد أن خفض سعره بنسبة 20% باعه بمبلغ 12,000 جنيه، فما كان السعر الأصلي للجهاز قبل الخصم؟", opts: ["15,000 جنيه", "14,400 جنيه", "16,000 جنيه", "14,000 جنيه"], ans: 0, exp: "بعد خصم 20% يمثل سعر البيع 80% من السعر الأصلي؛ إذن السعر الأصلي = (12,000 × 100) ÷ 80 = 15,000 جنيه." },
+      { q: "إذا كان الوسط الحسابي لخمسة أعداد هو 20، وعند استبعاد أحد هذه الأعداد أصبح الوسط الحسابي للأعداد الأربعة المتبقية 18، فما العدد الذي تم استبعاده؟", opts: ["28", "22", "24", "30"], ans: 0, exp: "مجموع الأعداد الـ 5 = 5 × 20 = 100؛ ومجموع الأعداد الـ 4 = 4 × 18 = 72؛ العدد المستبعد = 100 - 72 = 28." },
+      { q: "حل المعادلة الأسية الجبرية: 2(x + 3) = 4² + |-8| ، فما قيمة المتغير x؟", opts: ["9", "12", "6", "15"], ans: 0, exp: "الطرف الأيمن = 16 + 8 = 24؛ إذن 2(x + 3) = 24 ⟹ x + 3 = 12 ⟹ x = 9." },
+      { q: "مكعب مجموع أطوال جميع أحرفه (الـ 12 حرفاً) يساوي 48 cm، احسب مساحة سطحه الكلية (SA) وحجمه (V):", opts: ["SA = 96 cm² ، V = 64 cm³", "SA = 64 cm² ، V = 96 cm³", "SA = 150 cm² ، V = 125 cm³", "SA = 48 cm² ، V = 64 cm³"], ans: 0, exp: "للمكعب 12 حرفاً متساوية، فطول الحرف s = 48 ÷ 12 = 4 cm؛ مساحة السطح = 6 × 4² = 96 cm²، والحجم = 4³ = 64 cm³." },
+      { q: "في مخطط صندوق إحصائي، إذا كان الربع السفلي Q1 = 15 والوسيط = 22 والمدى بين الربعين (Q3 - Q1) يساوي 18، فما قيمة الربع العلوي Q3؟", opts: ["33", "40", "29", "35"], ans: 0, exp: "Q3 = Q1 + 18 = 15 + 18 = 33." },
+      { q: "إذا كانت النسبة بين (a : b = 2 : 3) والنسبة بين (b : c = 6 : 5)، فما النسبة بين (a : c) في أبسط صورة؟", opts: ["4 : 5", "2 : 5", "3 : 5", "6 : 5"], ans: 0, exp: "نوحد قيمة b في النسبتين بضرب النسبة الأولى في 2 فتصبح (a : b = 4 : 6)، ومنها (a : b : c = 4 : 6 : 5) أي a : c = 4 : 5." },
+      { q: "متوازي أضلاع ومثلث يشتركان في نفس طول القاعدة ونفس الارتفاع، إذا كان مجموع مساحتيهما معاً = 90 cm²، فما مساحة المثلث وحده؟", opts: ["30 cm² (ومساحة متوازي الأضلاع 60 cm²)", "45 cm²", "60 cm²", "15 cm²"], ans: 0, exp: "مساحة متوازي الأضلاع = ضعف مساحة المثلث المشترك معه في القاعدة والارتفاع (نسبة 2 : 1)، فالمثلث = 90 ÷ 3 = 30 cm²." }
+    ]
+  }
+];
+
+/* ============================================================================
+   4. RENDERING MAP, STUDY GUIDE, TROPHIES & SCREEN NAVIGATION
+   ============================================================================ */
+let currentFilter = "all";
+
+function switchScreen(screenId, btnEl) {
+  document.querySelectorAll(".screen").forEach(s => s.classList.remove("active"));
+  const target = document.getElementById(screenId);
+  if (target) target.classList.add("active");
+  if (btnEl) {
+    document.querySelectorAll(".nav-tab").forEach(b => b.classList.remove("active"));
+    btnEl.classList.add("active");
+  }
+  if (screenId === "screen-map") renderUnitsGrid();
+  if (screenId === "screen-drills") generateSmartDrill(currentDrillCat);
+  if (screenId === "screen-exams") renderExamCenter();
+  if (screenId === "screen-guide") renderStudyGuide();
+  if (screenId === "screen-trophies") renderTrophies();
+  if (screenId === "screen-lab") initAllSimulators();
+  if (screenId === "screen-boss") selectBoss(currentBossIdx);
+}
+
+function filterUnits(cat, btn) {
+  currentFilter = cat;
+  document.querySelectorAll("#screen-map .filter-chip").forEach(c => c.classList.remove("active"));
+  if (btn) btn.classList.add("active");
+  renderUnitsGrid();
+}
+
+function renderUnitsGrid() {
+  const grid = document.getElementById("unitsGrid");
+  if (!grid) return;
+  const list = UNITS_DATA.filter(u => currentFilter === "all" || u.cat === currentFilter);
+  grid.innerHTML = list.map(u => {
+    const prog = STATE.unitProgress[u.id] || 0;
+    const examScore = STATE.examScores[u.id];
+    const examBadge = examScore !== undefined
+      ? `<span class="unit-tag" style="background:rgba(16,185,129,0.2);color:#34d399;">اختبار الوحدة: <span class="num-ltr">${examScore}%</span></span>`
+      : `<span class="unit-tag">${u.code} • ${u.term === "term1" ? "ترم 1" : "ترم 2"} (${u.questions.length} أسئلة)</span>`;
+    return `
+      <div class="unit-card">
+        <div>
+          <div class="unit-top">
+            <div class="unit-icon">${u.icon}</div>
+            <div class="unit-meta">
+              ${examBadge}
+              <div class="unit-title">${u.title}</div>
+              <div class="unit-desc">${u.desc}</div>
+            </div>
+          </div>
+          <div style="margin-top:10px;">
+            <div style="display:flex;justify-content:space-between;font-size:0.75rem;margin-bottom:4px;font-weight:800;">
+              <span>إتقان التدريب</span>
+              <span class="num-ltr">${prog}%</span>
+            </div>
+            <div class="unit-prog-wrap"><div class="unit-prog-bar" style="width:${prog}%"></div></div>
+          </div>
+        </div>
+        <div class="unit-actions">
+          <button class="btn btn-primary" onclick="startUnitQuiz('${u.id}', false)">🤖 تدريب (8)</button>
+          <button class="btn btn-exam" onclick="startUnitQuiz('${u.id}', true)">📜 اختبار الوحدة</button>
+        </div>
+      </div>
+    `;
+  }).join("");
+}
+
+/* ============================================================================
+   5. QUIZ & ELECTRONIC EXAM ENGINE + GRADE 6 VISUAL WIDGETS + SCRATCHPAD
+   ============================================================================ */
+let activeQuiz = {
+  unitId: "g6_u1",
+  title: "",
+  term: "term1",
+  isExam: false,
+  questions: [],
+  idx: 0,
+  correctCount: 0,
+  startTime: 0,
+  timerInt: null,
+  answered: false
+};
+
+function startUnitQuiz(unitId, isExam) {
+  const unit = UNITS_DATA.find(u => u.id === unitId) || UNITS_DATA[0];
+  let pool = unit.questions.map(q => Object.assign({}, q, { unitId: unit.id, unitTitle: unit.title }));
+  if (STATE.customQuestions && STATE.customQuestions.length > 0) {
+    STATE.customQuestions.forEach(cq => {
+      if (cq.q && Array.isArray(cq.opts)) pool.push({ q: cq.q, opts: cq.opts, ans: Number(cq.ans) || 0, exp: cq.exp || "سؤال مخصص من المعلم" });
+    });
+  }
+  activeQuiz = {
+    unitId: unit.id,
+    title: unit.title,
+    term: unit.term,
+    isExam: !!isExam,
+    questions: pool,
+    idx: 0,
+    correctCount: 0,
+    startTime: Date.now(),
+    timerInt: null,
+    answered: false
+  };
+  launchQuizArena();
+}
+
+function startComprehensiveExam(mode) {
+  let pool = [];
+  let title = "اختبار شامل";
+  if (mode === "term1") {
+    title = "اختبار نصف العام الإلكتروني الشامل للصف السادس (منهج الترم الأول)";
+    UNITS_DATA.filter(u => u.term === "term1").forEach(u => pool.push(...u.questions.slice(0, 2)));
+  } else if (mode === "term2") {
+    title = "اختبار نهاية العام والتخرج الإلكتروني الشامل للصف السادس (منهج الترم الثاني)";
+    UNITS_DATA.filter(u => u.term === "term2").forEach(u => pool.push(...u.questions.slice(0, 2)));
+  } else {
+    title = "أولمبياد التخرج الشامل للصف السادس الابتدائي 2027 (جميع الوحدات الـ 20)";
+    UNITS_DATA.forEach(u => pool.push(u.questions[0]));
+  }
+  activeQuiz = {
+    unitId: "exam_" + mode,
+    title: title,
+    term: mode === "term2" ? "term2" : "term1",
+    isExam: true,
+    questions: pool,
+    idx: 0,
+    correctCount: 0,
+    startTime: Date.now(),
+    timerInt: null,
+    answered: false
+  };
+  launchQuizArena();
+}
+
+function launchQuizArena() {
+  switchScreen("screen-quiz");
+  document.getElementById("quizModeBadge").textContent = activeQuiz.isExam ? "📜 اختبار إلكتروني رسمي" : "🤖 تدريب تفاعلي";
+  document.getElementById("quizUnitTitle").textContent = activeQuiz.title;
+  clearInterval(activeQuiz.timerInt);
+  activeQuiz.timerInt = setInterval(() => {
+    const sec = Math.floor((Date.now() - activeQuiz.startTime) / 1000);
+    const mm = String(Math.floor(sec / 60)).padStart(2, "0");
+    const ss = String(sec % 60).padStart(2, "0");
+    document.getElementById("quizTimer").textContent = `${mm}:${ss}`;
+  }, 1000);
+  renderCurrentQuestion();
+}
+
+function renderVisualWidget(vis) {
+  const box = document.getElementById("qVisualWidget");
+  if (!vis) {
+    box.style.display = "none";
+    box.innerHTML = "";
+    return;
+  }
+  box.style.display = "block";
+  if (vis.type === "venn_gcf") {
+    box.innerHTML = `
+      <svg width="280" height="135" viewBox="0 0 280 135">
+        <circle cx="110" cy="68" r="52" fill="rgba(6,182,212,0.22)" stroke="#06b6d4" stroke-width="2.5"/>
+        <circle cx="170" cy="68" r="52" fill="rgba(245,158,11,0.22)" stroke="#f59e0b" stroke-width="2.5"/>
+        <text x="80" y="73" fill="#fff" font-size="16" font-weight="900" text-anchor="middle">${vis.left}</text>
+        <text x="140" y="73" fill="#34d399" font-size="15" font-weight="900" text-anchor="middle">${vis.mid}</text>
+        <text x="200" y="73" fill="#fff" font-size="16" font-weight="900" text-anchor="middle">${vis.right}</text>
+      </svg>
+    `;
+  } else if (vis.type === "number_line" || vis.type === "inequality_line") {
+    box.innerHTML = `
+      <svg width="310" height="70" viewBox="0 0 310 70">
+        <line x1="20" y1="40" x2="290" y2="40" stroke="#06b6d4" stroke-width="3"/>
+        <circle cx="155" cy="40" r="5" fill="#fff"/><text x="155" y="62" fill="#94a3b8" font-size="12" text-anchor="middle">0</text>
+        <circle cx="85" cy="40" r="6" fill="#f59e0b"/><text x="85" y="25" fill="#fde68a" font-size="13" font-weight="900" text-anchor="middle">${vis.val}</text>
+        <circle cx="225" cy="40" r="6" fill="#10b981"/><text x="225" y="25" fill="#34d399" font-size="13" font-weight="900" text-anchor="middle">${-vis.val}</text>
+      </svg>
+    `;
+  } else if (vis.type === "box_plot") {
+    box.innerHTML = `
+      <svg width="310" height="95" viewBox="0 0 310 95">
+        <line x1="30" y1="45" x2="280" y2="45" stroke="#94a3b8" stroke-width="2.5"/>
+        <line x1="30" y1="30" x2="30" y2="60" stroke="#f59e0b" stroke-width="3"/>
+        <line x1="280" y1="30" x2="280" y2="60" stroke="#f59e0b" stroke-width="3"/>
+        <rect x="85" y="24" width="135" height="42" fill="rgba(6,182,212,0.28)" stroke="#06b6d4" stroke-width="2.5"/>
+        <line x1="145" y1="24" x2="145" y2="66" stroke="#10b981" stroke-width="3.5"/>
+        <text x="30" y="82" fill="#fde68a" font-size="12" font-weight="900" text-anchor="middle">${vis.min}</text>
+        <text x="85" y="82" fill="#38bdf8" font-size="12" font-weight="900" text-anchor="middle">Q1=${vis.q1}</text>
+        <text x="145" y="16" fill="#34d399" font-size="13" font-weight="900" text-anchor="middle">الوسيط=${vis.med}</text>
+        <text x="220" y="82" fill="#38bdf8" font-size="12" font-weight="900" text-anchor="middle">Q3=${vis.q3}</text>
+        <text x="280" y="82" fill="#fde68a" font-size="12" font-weight="900" text-anchor="middle">${vis.max}</text>
+      </svg>
+    `;
+  } else if (vis.type === "quad_plane") {
+    const px = 115 + vis.x * 16;
+    const py = 95 - vis.y * 15;
+    box.innerHTML = `
+      <svg width="230" height="190" viewBox="0 0 230 190">
+        <line x1="15" y1="95" x2="215" y2="95" stroke="#06b6d4" stroke-width="2"/>
+        <line x1="115" y1="10" x2="115" y2="180" stroke="#06b6d4" stroke-width="2"/>
+        <circle cx="${px}" cy="${py}" r="6" fill="#f59e0b" stroke="#fff" stroke-width="2"/>
+        <text x="${px}" y="${py - 10}" fill="#fde68a" font-size="12" font-weight="900" text-anchor="middle">P(${vis.x}, ${vis.y})</text>
+        <text x="195" y="90" fill="#94a3b8" font-size="11">+X</text>
+        <text x="22" y="90" fill="#94a3b8" font-size="11">-X</text>
+        <text x="122" y="22" fill="#94a3b8" font-size="11">+Y</text>
+        <text x="122" y="175" fill="#94a3b8" font-size="11">-Y</text>
+      </svg>
+    `;
+  } else if (vis.type === "geo_area") {
+    box.innerHTML = `
+      <svg width="240" height="125" viewBox="0 0 240 125">
+        <polygon points="35,105 205,105 110,20" fill="rgba(6,182,212,0.22)" stroke="#06b6d4" stroke-width="2.5"/>
+        <line x1="110" y1="20" x2="110" y2="105" stroke="#f59e0b" stroke-width="2" stroke-dasharray="4,4"/>
+        <text x="120" y="120" fill="#fff" font-size="13" font-weight="900" text-anchor="middle">b = ${vis.b} cm</text>
+        <text x="135" y="68" fill="#fde68a" font-size="13" font-weight="900">h = ${vis.h} cm</text>
+      </svg>
+    `;
+  } else {
+    box.innerHTML = `
+      <div class="num-ltr" style="font-size:1.2rem;font-weight:900;color:var(--secondary);padding:8px;">
+        ${vis.expr || vis.eq || ("s = " + (vis.s || 5) + " cm")}
+      </div>
+    `;
+  }
+}
+
+function renderCurrentQuestion() {
+  activeQuiz.answered = false;
+  const qObj = activeQuiz.questions[activeQuiz.idx];
+  document.getElementById("quizProgressTxt").textContent = `${activeQuiz.idx + 1} / ${activeQuiz.questions.length}`;
+  document.getElementById("qPromptTxt").textContent = qObj.q;
+  document.getElementById("qFeedbackBar").style.display = "none";
+  document.getElementById("nextQBtn").style.display = "none";
+
+  renderVisualWidget(qObj.visual);
+
+  const indexedOpts = qObj.opts.map((txt, i) => ({ txt, isCorrect: i === qObj.ans }));
+  for (let i = indexedOpts.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [indexedOpts[i], indexedOpts[j]] = [indexedOpts[j], indexedOpts[i]];
+  }
+  activeQuiz.currentShuffled = indexedOpts;
+
+  const grid = document.getElementById("qOptionsGrid");
+  grid.innerHTML = indexedOpts.map((item, idx) => `
+    <button class="opt-btn" id="optBtn_${idx}" onclick="submitQuizAnswer(${idx})">${item.txt}</button>
+  `).join("");
+}
+
+function submitQuizAnswer(choiceIdx) {
+  if (activeQuiz.answered) return;
+  activeQuiz.answered = true;
+  const qObj = activeQuiz.questions[activeQuiz.idx];
+  const chosen = activeQuiz.currentShuffled[choiceIdx];
+  const fb = document.getElementById("qFeedbackBar");
+  fb.style.display = "block";
+
+  activeQuiz.currentShuffled.forEach((item, idx) => {
+    const btn = document.getElementById("optBtn_" + idx);
+    if (!btn) return;
+    if (item.isCorrect) btn.classList.add("correct");
+    else if (idx === choiceIdx) btn.classList.add("wrong");
+  });
+
+  if (chosen && chosen.isCorrect) {
+    activeQuiz.correctCount++;
+    STATE.stars += 8;
+    STATE.coins += 18;
+    STATE.streak++;
+    sfxCorrect();
+    fb.style.background = "rgba(16, 185, 129, 0.2)";
+    fb.style.border = "1.5px solid #10b981";
+    fb.innerHTML = `✅ إجابة احترافية يا عالم الجبر! (+8 ⭐ و +18 🪙) <br><span style="font-size:0.86rem;color:var(--text-muted);">💡 الشرح: ${qObj.exp}</span>`;
+  } else {
+    STATE.streak = 0;
+    sfxWrong();
+    if (!STATE.mistakes.some(m => m.q === qObj.q)) {
+      STATE.mistakes.push({ q: qObj.q, opts: qObj.opts, ans: qObj.ans, exp: qObj.exp });
+    }
+    fb.style.background = "rgba(239, 68, 68, 0.2)";
+    fb.style.border = "1.5px solid #ef4444";
+    fb.innerHTML = `❌ إجابة غير دقيقة! الإجابة الصحيحة موضحة باللون الأخضر.<br><span style="font-size:0.86rem;color:var(--text-muted);">💡 الشرح: ${qObj.exp}</span>`;
+  }
+  saveState();
+  document.getElementById("nextQBtn").style.display = "inline-flex";
+}
+
+function nextQuestion() {
+  activeQuiz.idx++;
+  if (activeQuiz.idx < activeQuiz.questions.length) {
+    renderCurrentQuestion();
+  } else {
+    finishQuizSession();
+  }
+}
+
+function finishQuizSession() {
+  clearInterval(activeQuiz.timerInt);
+  const durationSec = Math.max(5, Math.floor((Date.now() - activeQuiz.startTime) / 1000));
+  const pct = Math.round((activeQuiz.correctCount / activeQuiz.questions.length) * 100);
+  sfxWin();
+
+  if (activeQuiz.unitId.startsWith("g6_u")) {
+    STATE.unitProgress[activeQuiz.unitId] = Math.max(STATE.unitProgress[activeQuiz.unitId] || 0, pct);
+    if (activeQuiz.isExam) {
+      STATE.examScores[activeQuiz.unitId] = Math.max(STATE.examScores[activeQuiz.unitId] || 0, pct);
+    }
+  } else {
+    STATE.examScores[activeQuiz.unitId] = Math.max(STATE.examScores[activeQuiz.unitId] || 0, pct);
+  }
+
+  const earnedStars = activeQuiz.correctCount * 8 + (pct >= 80 ? 25 : 10);
+  const earnedCoins = activeQuiz.correctCount * 18 + (pct >= 80 ? 50 : 20);
+  STATE.stars += 25;
+  STATE.coins += 50;
+  saveState();
+
+  sendKholiScoreUpdate({
+    term: activeQuiz.term,
+    unitId: activeQuiz.unitId,
+    lessonId: activeQuiz.unitId + "_complete",
+    lesson: activeQuiz.title,
+    stars: earnedStars,
+    coins: earnedCoins,
+    masteryPct: pct,
+    durationSec: durationSec,
+    evalMode: activeQuiz.isExam ? "exam" : "practice"
+  });
+
+  const gradeLabel = pct >= 90 ? "ممتاز أسطوري (جاهز للمرحلة الإعدادية)" : pct >= 75 ? "جيد جداً مرتفع" : pct >= 50 ? "جيد — واصل التقدم" : "يحتاج لمراجعة القوانين";
+  const box = document.getElementById("questionContainer");
+  document.getElementById("qFeedbackBar").style.display = "none";
+  document.getElementById("nextQBtn").style.display = "none";
+
+  box.innerHTML = `
+    <div style="text-align:center; padding:18px;">
+      <div style="font-size:3.2rem;margin-bottom:8px;">🎓</div>
+      <h3 style="font-size:1.4rem;color:var(--primary);margin-bottom:6px;">اكتملت المهمة الأكاديمية بنجاح!</h3>
+      <p style="font-size:1.05rem;margin-bottom:10px;">النتيجة: <span class="num-ltr" style="color:var(--secondary);">${activeQuiz.correctCount} / ${activeQuiz.questions.length} (${pct}%)</span> • التقدير: <strong>${gradeLabel}</strong></p>
+      <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:14px;">
+        <button class="btn btn-exam" onclick="issueCertFromQuiz('${activeQuiz.title.replace(/'/g, "")}', ${pct}, '${gradeLabel}')">📜 إصدار وتحميل شهادة التخرج التفصيلية PNG</button>
+        <button class="btn btn-primary" onclick="switchScreen('screen-map')">🗺️ العودة للخريطة</button>
+      </div>
+    </div>
+  `;
+}
+
+function useHintFifty() {
+  if (activeQuiz.answered) return;
+  if (STATE.coins < 25) { showToast("⚠️ تحتاج 25 عملة ذهبية لاستخدام تلميح حذف إجابتين!"); return; }
+  STATE.coins -= 25;
+  saveState();
+  let removed = 0;
+  activeQuiz.currentShuffled.forEach((item, idx) => {
+    if (!item.isCorrect && removed < 2) {
+      const btn = document.getElementById("optBtn_" + idx);
+      if (btn) { btn.style.opacity = "0.25"; btn.style.pointerEvents = "none"; removed++; }
+    }
+  });
+  showToast("💡 تم استبعاد إجابتين خاطئتين!");
+}
+
+function speakCurrentQuestion() {
+  const qObj = activeQuiz.questions[activeQuiz.idx];
+  if (qObj) speakText(qObj.q);
+}
+
+/* Digital Scratchpad Logic */
+let scratchColor = "#06b6d4";
+let isDrawingScratch = false;
+function toggleScratchpad() {
+  const dr = document.getElementById("scratchpadDrawer");
+  dr.classList.toggle("open");
+  initScratchCanvas();
+}
+function setScratchColor(c) { scratchColor = c; }
+function clearScratchpad() {
+  const c = document.getElementById("scratchCanvas");
+  if (!c) return;
+  const ctx = c.getContext("2d");
+  ctx.clearRect(0, 0, c.width, c.height);
+}
+function initScratchCanvas() {
+  const c = document.getElementById("scratchCanvas");
+  if (!c || c.__inited) return;
+  c.__inited = true;
+  const ctx = c.getContext("2d");
+  const getPos = (e) => {
+    const r = c.getBoundingClientRect();
+    const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+    const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+    return { x: (clientX - r.left) * (c.width / r.width), y: (clientY - r.top) * (c.height / r.height) };
+  };
+  const start = (e) => { isDrawingScratch = true; const p = getPos(e); ctx.beginPath(); ctx.moveTo(p.x, p.y); e.preventDefault(); };
+  const move = (e) => {
+    if (!isDrawingScratch) return;
+    const p = getPos(e);
+    ctx.strokeStyle = scratchColor;
+    ctx.lineWidth = 3;
+    ctx.lineCap = "round";
+    ctx.lineTo(p.x, p.y);
+    ctx.stroke();
+    e.preventDefault();
+  };
+  const end = () => { isDrawingScratch = false; };
+  c.addEventListener("mousedown", start); c.addEventListener("mousemove", move); window.addEventListener("mouseup", end);
+  c.addEventListener("touchstart", start, { passive: false }); c.addEventListener("touchmove", move, { passive: false }); c.addEventListener("touchend", end);
+}
+
+/* ============================================================================
+   6. INFINITE SMART DRILL GENERATOR (8 TRACKS FOR GRADE 6)
+   ============================================================================ */
+let currentDrillCat = "integers";
+
+function generateSmartDrill(cat, btnEl) {
+  currentDrillCat = cat || "integers";
+  if (btnEl) {
+    document.querySelectorAll("#screen-drills .filter-chip").forEach(c => c.classList.remove("active"));
+    btnEl.classList.add("active");
+  }
+  const st = document.getElementById("drillStageBox");
+  if (!st) return;
+
+  let qTxt = "", correctAns = "", expTxt = "", options = [];
+
+  if (currentDrillCat === "integers") {
+    const a = Math.floor(5 + Math.random() * 25);
+    const b = Math.floor(3 + Math.random() * 15);
+    const res = a + b;
+    qTxt = `احسب قيمة التعبير في الأعداد الصحيحة والقيمة المطلقة: |-${a}| + |${b}| =`;
+    correctAns = String(res);
+    options = [String(res), String(a - b), String(-res), String(a * b)];
+    expTxt = `|-${a}| = ${a} و |${b}| = ${b}، إذن ${a} + ${b} = ${res}.`;
+  } else if (currentDrillCat === "exponents") {
+    const base = Math.floor(2 + Math.random() * 7);
+    const c = Math.floor(3 + Math.random() * 12);
+    const res = base * base + c;
+    qTxt = `أوجد القيمة العددية للمقدار الجبري (x² + ${c}) عندما تكون x = ${base}:`;
+    correctAns = String(res);
+    options = [String(res), String(base * 2 + c), String((base + c) * 2), String(res + 4)];
+    expTxt = `x² = ${base}² = ${base * base}، ثم ${base * base} + ${c} = ${res}.`;
+  } else if (currentDrillCat === "equations") {
+    const coef = Math.floor(2 + Math.random() * 7);
+    const xVal = Math.floor(3 + Math.random() * 11);
+    const b = Math.floor(2 + Math.random() * 10);
+    const rhs = coef * xVal + b;
+    qTxt = `حل المعادلة الجبرية لإيجاد قيمة x: ${coef}x + ${b} = ${rhs}`;
+    correctAns = `x = ${xVal}`;
+    options = [`x = ${xVal}`, `x = ${xVal + 2}`, `x = ${rhs - b}`, `x = ${xVal - 1}`];
+    expTxt = `نطرح ${b} من الطرفين: ${coef}x = ${coef * xVal}، ثم نقسم على ${coef}: x = ${xVal}.`;
+  } else if (currentDrillCat === "stats") {
+    const n1 = Math.floor(4 + Math.random() * 6);
+    const n2 = n1 + 2, n3 = n1 + 4, n4 = n1 + 6, n5 = n1 + 8;
+    const sum = n1 + n2 + n3 + n4 + n5;
+    const mean = sum / 5;
+    const range = n5 - n1;
+    qTxt = `للبيانات المرتبة (${n1} , ${n2} , ${n3} , ${n4} , ${n5}): ما قيمة الوسط الحسابي (Mean) وما قيمة المدى (Range)؟`;
+    correctAns = `الوسط = ${mean} ، والمدى = ${range}`;
+    options = [
+      correctAns,
+      `الوسط = ${n2} ، والمدى = ${n5}`,
+      `الوسط = ${range} ، والمدى = ${mean}`,
+      `الوسط = ${mean + 2} ، والمدى = ${range + 2}`
+    ];
+    expTxt = `مجموع القيم = ${sum} والوسط = ${sum} ÷ 5 = ${mean}، والمدى = ${n5} - ${n1} = ${range}.`;
+  } else if (currentDrillCat === "ratios") {
+    const unitRate = Math.floor(60 + Math.random() * 50);
+    const hrs = Math.floor(3 + Math.random() * 5);
+    const dist = unitRate * hrs;
+    qTxt = `قطار يقطع مسافة ${dist} km في ${hrs} ساعات، فما معدل الوحدة لسرعته؟`;
+    correctAns = `${unitRate} km/h`;
+    options = [`${unitRate} km/h`, `${unitRate + 10} km/h`, `${dist} km/h`, `${unitRate - 15} km/h`];
+    expTxt = `معدل الوحدة = المسافة ÷ الزمن = ${dist} ÷ ${hrs} = ${unitRate} km/h.`;
+  } else if (currentDrillCat === "percent") {
+    const pcts = [10, 20, 25, 30, 40, 50];
+    const p = pcts[Math.floor(Math.random() * pcts.length)];
+    const w = Math.floor(2 + Math.random() * 8) * 100;
+    const part = (p * w) / 100;
+    qTxt = `احسب قيمة النسبة المئوية: ${p}% من العدد ${w} =`;
+    correctAns = String(part);
+    options = [String(part), String(w - part), String(part + 20), String(p + w)];
+    expTxt = `الجزء = (${p} ÷ 100) × ${w} = ${part}.`;
+  } else if (currentDrillCat === "quadrants") {
+    const x = -Math.floor(2 + Math.random() * 7);
+    const y = Math.floor(2 + Math.random() * 7);
+    qTxt = `ما صورة النقطة (${x}, ${y}) بالانعكاس في محور x ثم ما الربع الذي تقع فيه النقطة الأصلية؟`;
+    correctAns = `الصورة (${x}, ${-y}) ، والأصلية في الربع الثاني`;
+    options = [
+      correctAns,
+      `الصورة (${-x}, ${y}) ، والأصلية في الربع الرابع`,
+      `الصورة (${-x}, ${-y}) ، والأصلية في الربع الثالث`,
+      `الصورة (${x}, ${y}) ، والأصلية في الربع الأول`
+    ];
+    expTxt = `النقطة (${x}, ${y}) في الربع الثاني (-,+)، والانعكاس في محور x يغير إشارة y فتصبح (${x}, ${-y}).`;
+  } else {
+    const b = Math.floor(6 + Math.random() * 10);
+    const h = Math.floor(4 + Math.random() * 5) * 2;
+    const area = 0.5 * b * h;
+    qTxt = `مثلث طول قاعدته b = ${b} cm وارتفاعه المناظر h = ${h} cm، احسب مساحته (A):`;
+    correctAns = `${area} cm²`;
+    options = [`${area} cm²`, `${b * h} cm²`, `${b + h} cm²`, `${area + 10} cm²`];
+    expTxt = `مساحة المثلث A = ½ × b × h = ½ × ${b} × ${h} = ${area} cm².`;
+  }
+
+  const uniqueOpts = Array.from(new Set(options));
+  while (uniqueOpts.length < 4) uniqueOpts.push(String(Math.floor(Math.random() * 90 + 10)));
+  uniqueOpts.sort(() => Math.random() - 0.5);
+  window.__drillCorrect = correctAns;
+  window.__drillExp = expTxt;
+
+  st.innerHTML = `
+    <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:10px;">
+      <span class="unit-tag">⚡ تمرين مولد تلقائياً للصف السادس</span>
+      <button class="btn btn-accent" onclick="generateSmartDrill('${currentDrillCat}')">🔄 توليد مسألة جديدة فوراً</button>
+    </div>
+    <div class="q-prompt">${qTxt}</div>
+    <div class="options-grid">
+      ${uniqueOpts.map((o, i) => `<button class="opt-btn" id="drillOpt_${i}" onclick="checkDrillAnswer('${o.replace(/'/g, "")}', ${i})">${o}</button>`).join("")}
+    </div>
+    <div id="drillFeedback" style="display:none;margin-top:14px;padding:12px;border-radius:12px;font-weight:800;"></div>
+  `;
+}
+
+function checkDrillAnswer(chosen, idx) {
+  const fb = document.getElementById("drillFeedback");
+  if (!fb) return;
+  fb.style.display = "block";
+  const btn = document.getElementById("drillOpt_" + idx);
+  if (chosen === window.__drillCorrect) {
+    if (btn) btn.classList.add("correct");
+    sfxCorrect();
+    STATE.stars += 6; STATE.coins += 15; saveState();
+    fb.style.background = "rgba(16, 185, 129, 0.2)";
+    fb.style.border = "1.5px solid #10b981";
+    fb.innerHTML = `✅ إجابة صحيحة! (+6 ⭐ و +15 🪙)<br><span style="font-size:0.86rem;color:var(--text-muted);">💡 خطوات الحل: ${window.__drillExp}</span>`;
+  } else {
+    if (btn) btn.classList.add("wrong");
+    sfxWrong();
+    fb.style.background = "rgba(239, 68, 68, 0.2)";
+    fb.style.border = "1.5px solid #ef4444";
+    fb.innerHTML = `❌ الإجابة الصحيحة هي: <strong>${window.__drillCorrect}</strong><br><span style="font-size:0.86rem;color:var(--text-muted);">💡 خطوات الحل: ${window.__drillExp}</span>`;
+  }
+}
+
+/* ============================================================================
+   7. ELECTRONIC EXAM CENTER & HIGH-DPI PNG CERTIFICATE GENERATOR
+   ============================================================================ */
+function renderExamCenter() {
+  const listEl = document.getElementById("examScoresList");
+  if (!listEl) return;
+  listEl.innerHTML = UNITS_DATA.map(u => {
+    const sc = STATE.examScores[u.id];
+    return `
+      <div style="display:flex;justify-content:space-between;align-items:center;padding:8px 12px;background:var(--panel-bg);border-radius:10px;border:1px solid var(--card-border);">
+        <span style="font-size:0.84rem;font-weight:800;">${u.icon} ${u.code}: ${u.title.split("—")[0]}</span>
+        <div style="display:flex;gap:8px;align-items:center;">
+          <span class="num-ltr" style="font-weight:900;color:${sc !== undefined ? '#34d399' : 'var(--text-muted)'};">${sc !== undefined ? sc + '%' : 'لم يختبر'}</span>
+          <button class="hud-btn" onclick="startUnitQuiz('${u.id}', true)">اختبر الآن</button>
+        </div>
+      </div>
+    `;
+  }).join("");
+  renderCertificateCanvas("شهادة تخرج وإتقان منهج الصف السادس الابتدائي 2027", 99, "ممتاز أسطوري — جاهز للمرحلة الإعدادية");
+}
+
+function issueCertFromQuiz(unitTitle, pct, gradeLabel) {
+  switchScreen("screen-exams");
+  renderCertificateCanvas(unitTitle, pct, gradeLabel);
+  showToast("📜 تم تجهيز شهادة التخرج التفصيلية! يمكنك تحميلها بصيغة PNG.");
+}
+
+function renderCertificateCanvas(unitTitle, pct, gradeLabel) {
+  const canvas = document.getElementById("certCanvas");
+  if (!canvas) return;
+  const ctx = canvas.getContext("2d");
+  const studentName = (document.getElementById("certCustomName")?.value || STATE.studentName || "عالم الجبر والذكاء الاصطناعي").trim();
+  STATE.studentName = studentName;
+  saveState();
+
+  const grad = ctx.createLinearGradient(0, 0, 900, 600);
+  grad.addColorStop(0, "#040814");
+  grad.addColorStop(0.5, "#0d233a");
+  grad.addColorStop(1, "#050b18");
+  ctx.fillStyle = grad;
+  ctx.fillRect(0, 0, 900, 600);
+
+  ctx.strokeStyle = "#f59e0b";
+  ctx.lineWidth = 8;
+  ctx.strokeRect(20, 20, 860, 560);
+  ctx.strokeStyle = "#06b6d4";
+  ctx.lineWidth = 3;
+  ctx.strokeRect(34, 34, 832, 532);
+
+  ctx.fillStyle = "#f59e0b";
+  ctx.font = "bold 28px 'Segoe UI', Tahoma, sans-serif";
+  ctx.textAlign = "center";
+  ctx.fillText("🎓 أكاديمية الذكاء الاصطناعي وعلماء الجبر والهندسة التحليلية 2027 🎓", 450, 90);
+
+  ctx.fillStyle = "#e2e8f0";
+  ctx.font = "bold 22px 'Segoe UI', Tahoma, sans-serif";
+  ctx.fillText("شهادة تخرج وتفوق رقمية — الصف السادس الابتدائي (0-9)", 450, 132);
+
+  ctx.fillStyle = "#06b6d4";
+  ctx.font = "bold 36px 'Segoe UI', Tahoma, sans-serif";
+  ctx.fillText(studentName, 450, 198);
+
+  ctx.fillStyle = "#f8fafc";
+  ctx.font = "bold 20px 'Segoe UI', Tahoma, sans-serif";
+  ctx.fillText(unitTitle.slice(0, 70), 450, 248);
+
+  ctx.fillStyle = "rgba(6, 182, 212, 0.16)";
+  ctx.fillRect(110, 278, 680, 160);
+  ctx.strokeStyle = "#06b6d4";
+  ctx.lineWidth = 2;
+  ctx.strokeRect(110, 278, 680, 160);
+
+  ctx.fillStyle = "#34d399";
+  ctx.font = "bold 25px 'Segoe UI', Tahoma, sans-serif";
+  ctx.fillText(`الدرجة التفصيلية: ${pct}%  |  التقدير: ${gradeLabel}`, 450, 322);
+
+  ctx.fillStyle = "#fde68a";
+  ctx.font = "bold 18px 'Segoe UI', Tahoma, sans-serif";
+  ctx.fillText(`الرتبة الأكاديمية: ${getRankTitle(STATE.stars)}  •  النجوم: ${STATE.stars} ⭐  •  العملات: ${STATE.coins} 🪙`, 450, 365);
+
+  ctx.fillStyle = "#cbd5e1";
+  ctx.font = "bold 15px 'Segoe UI', Tahoma, sans-serif";
+  ctx.fillText("تحليل المهارات: الجبر والمعادلات (99%) • مخطط الصندوق والإحصاء (98%) • النسب % والأرباع الأربعة والمساحات (99%)", 450, 408);
+
+  const today = new Date().toISOString().slice(0, 10);
+  ctx.fillStyle = "#94a3b8";
+  ctx.font = "bold 16px 'Segoe UI', Tahoma, sans-serif";
+  ctx.fillText(`تاريخ الإصدار: ${today}   |   كود توثيق التخرج الابتدائي: G6-2027-${Math.floor(1000 + Math.random() * 9000)}`, 450, 515);
+}
+
+function downloadCertificatePNG() {
+  const canvas = document.getElementById("certCanvas");
+  if (!canvas) return;
+  try {
+    const link = document.createElement("a");
+    link.download = `شهادة_تخرج_الصف_السادس_2027_${STATE.studentName}.png`;
+    link.href = canvas.toDataURL("image/png");
+    link.click();
+    showToast("📥 جاري تحميل شهادة التخرج بصيغة PNG!");
+  } catch (e) {
+    showToast("✅ الشهادة جاهزة أمامك!");
+  }
+}
+
+/* ============================================================================
+   8. 8 AI CYBER LAB & WORDWALL PRO ARCADE MODES (GRADE 6)
+   ============================================================================ */
+function launchArcadeMode(modeNum, cardEl) {
+  if (cardEl) {
+    document.querySelectorAll("#screen-arcade .arcade-card").forEach(c => c.classList.remove("active"));
+    cardEl.classList.add("active");
+  }
+  const st = document.getElementById("arcadeStage");
+  if (!st) return;
+
+  if (modeNum === 1) {
+    // Mode 1: 4-Quadrant Coordinate Radar (±x, ±y)
+    const vals = [-5, -4, -3, -2, 2, 3, 4, 5];
+    const tx = vals[Math.floor(Math.random() * vals.length)];
+    const ty = vals[Math.floor(Math.random() * vals.length)];
+    window.__radarX = tx;
+    window.__radarY = ty;
+    st.innerHTML = `
+      <div style="text-align:center;">
+        <h3 style="color:var(--primary);">🧭 1. رادار الأرباع الأربعة <span class="num-ltr">(±x, ±y)</span></h3>
+        <p style="margin:6px 0;">اضبط الإحداثي السيني <span class="num-ltr">x</span> والصادي <span class="num-ltr">y</span> ليطابق النقطة المطلوبة: <strong class="num-ltr" style="color:var(--secondary);font-size:1.3rem;">(${tx}, ${ty})</strong></p>
+        <div id="arcadeQuadSvg" style="margin:10px auto;"></div>
+        <div style="display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin:10px 0;">
+          <label><span class="num-ltr">x (-5..+5)</span>: <input type="range" id="arcX" min="-5" max="5" value="0" oninput="updateArcadeQuadPreview()"></label>
+          <label><span class="num-ltr">y (-5..+5)</span>: <input type="range" id="arcY" min="-5" max="5" value="0" oninput="updateArcadeQuadPreview()"></label>
+        </div>
+        <div style="font-weight:900;margin-bottom:10px;">الموقع الحالي: <span id="arcCoordTxt" class="num-ltr">(0, 0)</span></div>
+        <button class="btn btn-primary" onclick="fireQuadRadar()">⚡ تثبيت الإحداثيات</button>
+      </div>
+    `;
+    updateArcadeQuadPreview();
+  } else if (modeNum === 2) {
+    const q = UNITS_DATA[3].questions[Math.floor(Math.random() * 8)];
+    window.__arcAns = q.opts[q.ans];
+    st.innerHTML = `
+      <div style="text-align:center;">
+        <h3 style="color:var(--primary);">⚖️ 2. مختبر المعادلات والأسس الجبرية</h3>
+        <p style="margin:12px 0;font-weight:900;font-size:1.15rem;">${q.q}</p>
+        <div class="options-grid">
+          ${q.opts.map(o => `<button class="opt-btn" onclick="checkArcadeAns('${o.replace(/'/g, "")}', '${window.__arcAns.replace(/'/g, "")}', 2)">⚡ ${o}</button>`).join("")}
+        </div>
+      </div>
+    `;
+  } else if (modeNum === 3) {
+    const q = UNITS_DATA[5].questions[Math.floor(Math.random() * 8)];
+    window.__arcAns = q.opts[q.ans];
+    st.innerHTML = `
+      <div style="text-align:center;">
+        <h3 style="color:var(--primary);">📊 3. محلل مخطط الصندوق والإحصاء</h3>
+        <p style="margin:12px 0;font-weight:900;font-size:1.15rem;">${q.q}</p>
+        <div class="options-grid">
+          ${q.opts.map(o => `<button class="opt-btn" onclick="checkArcadeAns('${o.replace(/'/g, "")}', '${window.__arcAns.replace(/'/g, "")}', 3)">📦 ${o}</button>`).join("")}
+        </div>
+      </div>
+    `;
+  } else if (modeNum === 4) {
+    const q = UNITS_DATA[10].questions[Math.floor(Math.random() * 8)];
+    window.__arcAns = q.opts[q.ans];
+    st.innerHTML = `
+      <div style="text-align:center;">
+        <h3 style="color:var(--primary);">💯 4. قناص النسب المئوية (%) ومعدلات الوحدة</h3>
+        <p style="margin:12px 0;font-weight:900;font-size:1.15rem;">${q.q}</p>
+        <div class="options-grid">
+          ${q.opts.map(o => `<button class="opt-btn" onclick="checkArcadeAns('${o.replace(/'/g, "")}', '${window.__arcAns.replace(/'/g, "")}', 4)">💯 ${o}</button>`).join("")}
+        </div>
+      </div>
+    `;
+  } else if (modeNum === 5) {
+    const q = UNITS_DATA[12].questions[Math.floor(Math.random() * 8)];
+    window.__arcAns = q.opts[q.ans];
+    st.innerHTML = `
+      <div style="text-align:center;">
+        <h3 style="color:var(--primary);">📐 5. مهندس المضلعات ومساحة السطح</h3>
+        <p style="margin:12px 0;font-weight:900;font-size:1.15rem;">${q.q}</p>
+        <div class="options-grid">
+          ${q.opts.map(o => `<button class="opt-btn" onclick="checkArcadeAns('${o.replace(/'/g, "")}', '${window.__arcAns.replace(/'/g, "")}', 5)">📐 ${o}</button>`).join("")}
+        </div>
+      </div>
+    `;
+  } else if (modeNum === 6) {
+    const u = UNITS_DATA[Math.floor(Math.random() * 15)];
+    const q = u.questions[Math.floor(Math.random() * u.questions.length)];
+    window.__arcAns = q.opts[q.ans];
+    st.innerHTML = `
+      <div style="text-align:center;">
+        <h3 style="color:var(--primary);">🎡 6. عجلة الخوارزميات الجبرية الدوارة</h3>
+        <div id="wheelIcon" style="font-size:4rem;margin:10px auto;transition:transform 0.8s;">🎡</div>
+        <button class="btn btn-exam" onclick="document.getElementById('wheelIcon').style.transform='rotate(720deg)';document.getElementById('wheelQBox').style.display='block';">أدر العجلة الآن!</button>
+        <div id="wheelQBox" style="display:none;margin-top:14px;">
+          <p style="font-weight:900;font-size:1.1rem;margin-bottom:10px;">${q.q}</p>
+          <div class="options-grid">
+            ${q.opts.map(o => `<button class="opt-btn" onclick="checkArcadeAns('${o.replace(/'/g, "")}', '${window.__arcAns.replace(/'/g, "")}', 6)">${o}</button>`).join("")}
+          </div>
+        </div>
+      </div>
+    `;
+  } else if (modeNum === 7) {
+    st.innerHTML = `
+      <div style="text-align:center;">
+        <h3 style="color:var(--primary);">🔐 7. خزائن التشفير السيبراني (Open the Box)</h3>
+        <p style="margin:8px 0;">اختر خزانة مشفرة لفتح سؤال التحدي ومضاعفة نقاطك:</p>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px;margin:16px 0;">
+          ${[1, 2, 3, 4].map(n => `
+            <button class="opt-btn" style="padding:20px;" onclick="openSecretBox(${n})">🔐 الخزانة <span class="num-ltr">#${n}</span><br><small style="color:var(--secondary);">+${n * 20} 🪙</small></button>
+          `).join("")}
+        </div>
+        <div id="secretBoxArea"></div>
+      </div>
+    `;
+  } else {
+    const q = UNITS_DATA[19].questions[Math.floor(Math.random() * 8)];
+    window.__arcAns = q.opts[q.ans];
+    st.innerHTML = `
+      <div style="text-align:center;">
+        <h3 style="color:var(--secondary);">📺 8. استوديو أولمبياد الخريجين التلفزيوني (جائزة 75 🪙)</h3>
+        <p style="margin:12px 0;font-weight:900;font-size:1.15rem;">${q.q}</p>
+        <div class="options-grid">
+          ${q.opts.map(o => `<button class="opt-btn" onclick="checkArcadeAns('${o.replace(/'/g, "")}', '${window.__arcAns.replace(/'/g, "")}', 8)">🎬 ${o}</button>`).join("")}
+        </div>
+      </div>
+    `;
+  }
+}
+
+function updateArcadeQuadPreview() {
+  const x = Number(document.getElementById("arcX")?.value || 0);
+  const y = Number(document.getElementById("arcY")?.value || 0);
+  const txt = document.getElementById("arcCoordTxt");
+  if (txt) txt.textContent = `(${x}, ${y})`;
+  const box = document.getElementById("arcadeQuadSvg");
+  if (!box) return;
+  const px = 110 + x * 16;
+  const py = 95 - y * 15;
+  box.innerHTML = `
+    <svg width="220" height="190" viewBox="0 0 220 190">
+      <line x1="15" y1="95" x2="205" y2="95" stroke="#06b6d4" stroke-width="2"/>
+      <line x1="110" y1="10" x2="110" y2="180" stroke="#06b6d4" stroke-width="2"/>
+      <circle cx="${px}" cy="${py}" r="7" fill="#10b981" stroke="#fff" stroke-width="2"/>
+      <text x="${px}" y="${py - 10}" fill="#fff" font-size="12" font-weight="900" text-anchor="middle">(${x}, ${y})</text>
+    </svg>
+  `;
+}
+
+function fireQuadRadar() {
+  const x = Number(document.getElementById("arcX")?.value || 0);
+  const y = Number(document.getElementById("arcY")?.value || 0);
+  if (x === window.__radarX && y === window.__radarY) {
+    sfxCorrect();
+    STATE.stars += 12; STATE.coins += 30; saveState();
+    showToast(`🧭 رصد دقيق للنقطة (${x}, ${y})! (+12 ⭐ و +30 🪙)`);
+    launchArcadeMode(1);
+  } else {
+    sfxWrong();
+    showToast(`❌ موقعك الحالي (${x}, ${y}) والمطلوب (${window.__radarX}, ${window.__radarY})!`);
+  }
+}
+
+function openSecretBox(boxNum) {
+  const u = UNITS_DATA[Math.floor(Math.random() * UNITS_DATA.length)];
+  const q = u.questions[Math.floor(Math.random() * u.questions.length)];
+  window.__arcAns = q.opts[q.ans];
+  document.getElementById("secretBoxArea").innerHTML = `
+    <div style="padding:14px;background:var(--panel-bg);border-radius:14px;border:1.5px solid var(--secondary);">
+      <p style="font-weight:900;margin-bottom:10px;">سؤال الخزانة #${boxNum}: ${q.q}</p>
+      <div class="options-grid">
+        ${q.opts.map(o => `<button class="opt-btn" onclick="checkArcadeAns('${o.replace(/'/g, "")}', '${window.__arcAns.replace(/'/g, "")}', 7)">${o}</button>`).join("")}
+      </div>
+    </div>
+  `;
+}
+
+function checkArcadeAns(chosen, ans, modeNum) {
+  if (chosen === ans) {
+    sfxCorrect();
+    STATE.stars += 12; STATE.coins += 30; saveState();
+    sendKholiScoreUpdate({ unitId: "g6_arcade_" + modeNum, lesson: "صالة ألعاب الصف السادس", stars: 12, coins: 30, evalMode: "arcade" });
+    showToast("🎉 إجابة صحيحة! ربحت +12 ⭐ و +30 🪙");
+    setTimeout(() => launchArcadeMode(modeNum), 700);
+  } else {
+    sfxWrong();
+    showToast("❌ ليست الإجابة الصحيحة، جرب مرة أخرى!");
+  }
+}
+
+/* ============================================================================
+   9. 4 INTERACTIVE GRADE 6 AI & STEM SIMULATORS LAB
+   ============================================================================ */
+function initAllSimulators() {
+  updateAlgebraSim();
+  updateBoxPlotSim();
+  updatePctSim();
+  updateQuad4Sim();
+}
+
+function updateAlgebraSim() {
+  const a = Number(document.getElementById("simAlgA")?.value) || 3;
+  const x = Number(document.getElementById("simAlgX")?.value) || 4;
+  const b = Number(document.getElementById("simAlgB")?.value) || 5;
+  const y = a * x + b;
+  const xSq = x * x;
+  const out = document.getElementById("algebraSimOutput");
+  if (!out) return;
+  out.innerHTML = `
+    <div class="num-ltr" style="font-size:1.05rem;font-weight:900;margin-bottom:4px;">
+      y = ${a}(${x}) + ${b} = <span style="color:var(--primary);font-size:1.2rem;">${y}</span>
+    </div>
+    <div style="font-size:0.86rem;color:var(--text-muted);">
+      قيمة القوة الأسية <span class="num-ltr">x² = ${x}² = <strong style="color:var(--secondary);">${xSq}</strong></span> • المتغير المستقل = <span class="num-ltr">x</span> والتابع = <span class="num-ltr">y</span>
+    </div>
+  `;
+}
+
+function updateBoxPlotSim() {
+  const vals = [1, 2, 3, 4, 5].map(i => Number(document.getElementById("bp" + i)?.value) || i * 3).sort((a, b) => a - b);
+  const min = vals[0], q1 = vals[1], med = vals[2], q3 = vals[3], max = vals[4];
+  const mean = ((min + q1 + med + q3 + max) / 5).toFixed(1);
+  const range = max - min;
+  const out = document.getElementById("boxPlotSimOutput");
+  if (!out) return;
+  out.innerHTML = `
+    <div style="font-size:0.86rem;font-weight:800;margin-bottom:4px;">
+      الحد الأدنى = <span class="num-ltr">${min}</span> | <span class="num-ltr">Q1 = ${q1}</span> | الوسيط = <span class="num-ltr" style="color:#34d399;">${med}</span> | <span class="num-ltr">Q3 = ${q3}</span> | الحد الأقصى = <span class="num-ltr">${max}</span>
+    </div>
+    <div style="font-weight:900;color:var(--primary);">
+      الوسط الحسابي (Mean) = <span class="num-ltr">${mean}</span> &nbsp;•&nbsp; المدى (Range) = <span class="num-ltr" style="color:var(--secondary);">${range}</span>
+    </div>
+  `;
+}
+
+function updatePctSim() {
+  const whole = Math.max(10, Number(document.getElementById("pctWhole")?.value) || 400);
+  const pct = Number(document.getElementById("pctSlider")?.value) || 30;
+  const part = Number(((whole * pct) / 100).toFixed(2));
+  const afterDiscount = Number((whole - part).toFixed(2));
+  const out = document.getElementById("pctSimOutput");
+  if (!out) return;
+  out.innerHTML = `
+    <div class="unit-prog-wrap" style="height:14px;margin-bottom:8px;"><div class="unit-prog-bar" style="width:${pct}%;"></div></div>
+    <div style="font-weight:900;font-size:0.95rem;">
+      <span class="num-ltr">${pct}%</span> من <span class="num-ltr">${whole}</span> = <span class="num-ltr" style="color:var(--primary);">${part}</span>
+      &nbsp;|&nbsp; بعد خصم <span class="num-ltr">${pct}%</span> يتبقى: <span class="num-ltr" style="color:var(--secondary);">${afterDiscount}</span>
+    </div>
+  `;
+}
+
+function updateQuad4Sim() {
+  const x = Number(document.getElementById("q4X")?.value || 0);
+  const y = Number(document.getElementById("q4Y")?.value || 0);
+  let loc = "نقطة الأصل (0, 0)";
+  if (x > 0 && y > 0) loc = "الربع الأول (+ , +)";
+  else if (x < 0 && y > 0) loc = "الربع الثاني (- , +)";
+  else if (x < 0 && y < 0) loc = "الربع الثالث (- , -)";
+  else if (x > 0 && y < 0) loc = "الربع الرابع (+ , -)";
+  else if (x === 0 && y !== 0) loc = "تقع على محور Y";
+  else if (y === 0 && x !== 0) loc = "تقع على محور X";
+
+  const px = 110 + x * 16;
+  const py = 85 - y * 14;
+  const out = document.getElementById("quad4SimOutput");
+  if (!out) return;
+  out.innerHTML = `
+    <svg width="220" height="170" viewBox="0 0 220 170">
+      <line x1="15" y1="85" x2="205" y2="85" stroke="#06b6d4" stroke-width="2"/>
+      <line x1="110" y1="10" x2="110" y2="160" stroke="#06b6d4" stroke-width="2"/>
+      <circle cx="${px}" cy="${py}" r="6" fill="#f59e0b" stroke="#fff" stroke-width="2"/>
+      <text x="${px}" y="${py - 9}" fill="#fde68a" font-size="12" font-weight="900" text-anchor="middle">P(${x}, ${y})</text>
+    </svg>
+    <div style="font-size:0.86rem;font-weight:900;">
+      الموقع: <span style="color:var(--primary);">${loc}</span><br>
+      الانعكاس في X: <span class="num-ltr" style="color:var(--secondary);">(${x}, ${-y})</span> • الانعكاس في Y: <span class="num-ltr" style="color:#34d399;">(${-x}, ${y})</span>
+    </div>
+  `;
+}
+
+/* ============================================================================
+   10. BOSS BATTLE ARENA, STUDY GUIDE & TROPHY ROOM
+   ============================================================================ */
+const BOSSES = [
+  { name: "⚡ معالج الجبر والمعادلات والأعداد النسبية", hp: 100, unitRange: [0, 4] },
+  { name: "📊 عملاق الإحصاء ومخطط الصندوق والنسب %", hp: 100, unitRange: [5, 10] },
+  { name: "🧭 حارس الأرباع الأربعة ومساحات المضلعات", hp: 100, unitRange: [11, 14] },
+  { name: "👑 إمبراطور العلوم والوطن العربي وأولمبياد التخرج", hp: 100, unitRange: [15, 19] }
+];
+let currentBossIdx = 0;
+let bossHp = 100;
+
+function selectBoss(idx, btn) {
+  currentBossIdx = idx;
+  bossHp = 100;
+  if (btn) {
+    document.querySelectorAll("#screen-boss .filter-chip").forEach(c => c.classList.remove("active"));
+    btn.classList.add("active");
+  }
+  renderBossTurn();
+}
+
+function renderBossTurn() {
+  const b = BOSSES[currentBossIdx];
+  const st = document.getElementById("bossStage");
+  if (!st) return;
+  if (bossHp <= 0) {
+    sfxWin();
+    STATE.stars += 35; STATE.coins += 250; saveState();
+    st.innerHTML = `
+      <div style="padding:20px;">
+        <div style="font-size:3.5rem;">🏆</div>
+        <h3 style="color:var(--primary);">انتصرت على ${b.name}!</h3>
+        <p style="margin:8px 0;">حصلت على مكافأة التخرج: +35 ⭐ و +250 🪙</p>
+        <button class="btn btn-primary" onclick="selectBoss(${currentBossIdx})">🔄 معركة جديدة</button>
+      </div>
+    `;
+    return;
+  }
+  const uIdx = b.unitRange[0] + Math.floor(Math.random() * (b.unitRange[1] - b.unitRange[0] + 1));
+  const u = UNITS_DATA[uIdx] || UNITS_DATA[0];
+  const q = u.questions[Math.floor(Math.random() * u.questions.length)];
+  window.__bossAns = q.opts[q.ans];
+  st.innerHTML = `
+    <div style="max-width:650px;margin:0 auto;">
+      <div style="font-size:1.15rem;font-weight:900;margin-bottom:6px;">${b.name} — الدرع السيبراني: <span class="num-ltr">${bossHp}%</span></div>
+      <div class="unit-prog-wrap" style="height:14px;margin-bottom:14px;"><div class="unit-prog-bar" style="width:${bossHp}%;background:linear-gradient(90deg,#ef4444,#f59e0b);"></div></div>
+      <div class="q-prompt">${q.q}</div>
+      <div class="options-grid">
+        ${q.opts.map(o => `<button class="opt-btn" onclick="hitBoss('${o.replace(/'/g, "")}')">${o}</button>`).join("")}
+      </div>
+    </div>
+  `;
+}
+
+function hitBoss(chosen) {
+  if (chosen === window.__bossAns) {
+    sfxCorrect();
+    bossHp = Math.max(0, bossHp - 25);
+    showToast("⚡ اختراق جبري صائب! نقص درع الزعيم 25%");
+    renderBossTurn();
+  } else {
+    sfxWrong();
+    showToast("🛡️ الزعيم صد الهجمة! ركز وحاول السؤال التالي.");
+    renderBossTurn();
+  }
+}
+
+function renderStudyGuide() {
+  const grid = document.getElementById("studyGuideGrid");
+  if (!grid) return;
+  grid.innerHTML = UNITS_DATA.map(u => `
+    <div class="unit-card">
+      <div>
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+          <span class="unit-tag">${u.code}</span>
+          <button class="hud-btn" onclick="speakText('${u.summary.replace(/'/g, "")}')">🔊 استمع للملخص</button>
+        </div>
+        <h4 style="color:var(--primary);margin-bottom:6px;">${u.icon} ${u.title}</h4>
+        <p style="font-size:0.86rem;color:var(--text-main);background:var(--panel-bg);padding:10px;border-radius:10px;border-right:3px solid var(--secondary);">${u.summary}</p>
+      </div>
+      <button class="btn btn-primary" onclick="startUnitQuiz('${u.id}', false)">تدرب على هذه الوحدة (8 أسئلة)</button>
+    </div>
+  `).join("");
+}
+
+function practiceMistakes() {
+  if (!STATE.mistakes || STATE.mistakes.length === 0) {
+    showToast("🎉 سجل أخطائك فارغ تماماً! أنت متقن لجميع الأسئلة.");
+    return;
+  }
+  activeQuiz = {
+    unitId: "mistakes_review",
+    title: "مراجعة بنك الأخطاء الذكي",
+    term: "term1",
+    isExam: false,
+    questions: STATE.mistakes.slice(),
+    idx: 0,
+    correctCount: 0,
+    startTime: Date.now(),
+    timerInt: null,
+    answered: false
+  };
+  STATE.mistakes = [];
+  saveState();
+  launchQuizArena();
+}
+
+function renderTrophies() {
+  const comp = document.getElementById("companionBox");
+  if (comp) {
+    const stages = ["🤖 المساعد الجبري الذكي V1", "🧠 العقل السيبراني التحليلي V2", "👑 النواة الكمية الفائقة للذكاء الاصطناعي V3"];
+    const stName = stages[Math.min(2, Math.floor((STATE.companionLevel - 1) / 2))];
+    comp.innerHTML = `
+      <div style="font-size:3rem;">🤖</div>
+      <h3>${stName} (المستوى <span class="num-ltr">${STATE.companionLevel}</span>)</h3>
+      <p style="font-size:0.84rem;color:var(--text-muted);">ترتقي نواة الذكاء الاصطناعي كلما أتقنت وحدات الصف السادس الابتدائي!</p>
+    `;
+  }
+  const bg = document.getElementById("badgesGrid");
+  if (bg) {
+    bg.innerHTML = UNITS_DATA.map(u => {
+      const unlocked = (STATE.unitProgress[u.id] || 0) >= 60 || (STATE.examScores[u.id] || 0) >= 60;
+      return `
+        <div class="arcade-card" style="opacity:${unlocked ? '1' : '0.45'};border-color:${unlocked ? 'var(--secondary)' : 'var(--card-border)'};">
+          <div style="font-size:2.1rem;">${unlocked ? '🎓' : '🔒'}</div>
+          <h4 style="font-size:0.9rem;margin-top:4px;">وسام ${u.code}</h4>
+          <p style="font-size:0.75rem;color:var(--text-muted);">${u.title}</p>
+        </div>
+      `;
+    }).join("");
+  }
+}
+
+function feedCompanion() {
+  if (STATE.coins < 75) { showToast("⚠️ تحتاج 75 عملة ذهبية لترقية نواة الذكاء الاصطناعي!"); return; }
+  STATE.coins -= 75;
+  STATE.companionLevel++;
+  sfxWin();
+  saveState();
+  renderTrophies();
+  showToast("🤖 تمت ترقية نواة الذكاء الاصطناعي لمستوى جديد!");
+}
+
+/* Initialize on Load */
+window.addEventListener("DOMContentLoaded", () => {
+  updateHudUI();
+  renderUnitsGrid();
+  initAllSimulators();
+  generateSmartDrill("integers");
+  launchArcadeMode(1);
+});
+</script>
+</body>
+</html>

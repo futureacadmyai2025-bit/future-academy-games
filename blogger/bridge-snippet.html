@@ -1,0 +1,64 @@
+<!--
+  جسر منصة الألعاب — أكاديمية المستقبل بقوص
+  طريقة الاستخدام:
+  1) انشر مجلد games-platform على أي استضافة ثابتة (GitHub Pages / Netlify / دومين الأكاديمية).
+  2) غيّر قيمة PLATFORM_URL بالرابط الكامل للمنصة المنشورة.
+  3) في Blogger افتح صفحة «ألعاب تعليمية» > عرض HTML، واحذف كود البوابة القديم كاملًا
+     (الذي كان يدور في حلقة مغلقة)، ثم الصق هذا الكود مكانه وانشر.
+  لا تضمّن المنصة داخل iframe داخل Blogger: افتحها كنافذة كاملة حتى تعمل الألعاب والذاكرة المحلية بكاملها.
+-->
+<div id="faGamesBridge" dir="rtl" style="font-family:'Cairo',Tahoma,sans-serif;max-width:1080px;margin:16px auto;color:#10283F">
+  <style>
+    #faGamesBridge *{box-sizing:border-box}
+    #faGamesBridge .fb-hero{background:linear-gradient(135deg,#0E2C4E,#18558F);color:#fff;border-radius:22px;padding:28px 22px;text-align:center;position:relative;overflow:hidden}
+    #faGamesBridge .fb-hero::after{content:"✦ 📚 ✦ 🎲 ✦";position:absolute;inset-inline-end:18px;bottom:12px;color:rgba(242,193,78,.7);letter-spacing:6px;font-size:14px}
+    #faGamesBridge .fb-crest{font-size:52px}
+    #faGamesBridge .fb-hero h2{margin:6px 0 6px;font-size:26px;font-weight:900}
+    #faGamesBridge .fb-hero p{margin:0 auto;color:#BFDCF7;font-weight:700;font-size:14px;max-width:650px;line-height:1.9}
+    #faGamesBridge .fb-cta{display:inline-block;margin-top:18px;background:linear-gradient(135deg,#F2C14E,#E8A81C);color:#241A00;font-weight:900;font-size:18px;padding:14px 34px;border-radius:16px;text-decoration:none;border:0;cursor:pointer;min-height:56px}
+    #faGamesBridge .fb-cta:hover{filter:brightness(1.07)}
+    #faGamesBridge .fb-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px;margin-top:16px}
+    #faGamesBridge .fb-card{background:#fff;border:1px solid #D5E1EE;border-inline-start:7px solid var(--w);border-radius:16px;padding:16px;box-shadow:0 8px 22px rgba(18,58,99,.08)}
+    #faGamesBridge .fb-card .ic{font-size:30px}
+    #faGamesBridge .fb-card h3{margin:6px 0 4px;font-size:16px;color:#123A63}
+    #faGamesBridge .fb-card p{margin:0;font-size:12.5px;color:#5A7186;font-weight:700;line-height:1.8}
+    #faGamesBridge .fb-note{margin-top:14px;background:#F4F8FC;border:1.5px dashed #C9971C;border-radius:14px;padding:12px 16px;font-size:13px;font-weight:800;color:#5A7186}
+    #faGamesBridge .fb-credit{text-align:center;margin-top:12px;font-size:12.5px;color:#5A7186;font-weight:800}
+  </style>
+
+  <div class="fb-hero">
+    <div class="fb-crest">🎓</div>
+    <h2>🎮 منصة العوالم التعليمية للألعاب</h2>
+    <p>رياضيات المنهج المطور وعربية وإنجليزي وعلوم ودراسات اجتماعية ومهارات ذهنية وحياتية —
+       ثمانية عوالم لكل طالب من الصف الأول حتى السادس الابتدائي، بنجوم وشهادات إتقان لكل درس.</p>
+    <button type="button" class="fb-cta" id="faOpenPlatform">🚀 ادخل المنصة الآن — ملء الشاشة</button>
+  </div>
+
+  <div class="fb-grid">
+    <div class="fb-card" style="--w:#0284C7"><div class="ic">🧮</div><h3>الرياضيات المدرسية</h3><p>منهج الصفوف 1–6 بالترمين + مغامرات تفاعلية لكل صف وشهادة إتقان لكل درس.</p></div>
+    <div class="fb-card" style="--w:#0F766E"><div class="ic">📖</div><h3>اللغة العربية</h3><p>قراءة وإملاء ونحو مبسط من الحروف الأولى حتى إعراب الصف السادس.</p></div>
+    <div class="fb-card" style="--w:#DB2777"><div class="ic">🔤</div><h3>اللغة الإنجليزية</h3><p>مفردات وتراكيب جمل بمطابقة الصورة والكلمة والمعنى (Connect / Connect Plus).</p></div>
+    <div class="fb-card" style="--w:#4F46E5"><div class="ic">🔬</div><h3>العلوم</h3><p>مادة وطاقة وكائنات حية، من ملاحظة الصفوف الأولى إلى مفاهيم الصف السادس.</p></div>
+    <div class="fb-card" style="--w:#92400E"><div class="ic">🗺️</div><h3>الدراسات الاجتماعية</h3><p>وطني مصر تاريخًا وجغرافيا ومواطنة عبر الصفوف الابتدائية كلها.</p></div>
+    <div class="fb-card" style="--w:#7C3AED"><div class="ic">🧠</div><h3>المهارات العليا</h3><p>10 مسارات أولمبياد: ميزان ومنطق وأنماط وألغاز هندسية بأربعة مستويات.</p></div>
+    <div class="fb-card" style="--w:#D97706"><div class="ic">⛩️</div><h3>السوروبان والفيدا</h3><p>عدّاد ياباني تفاعلي وحيل حساب ذهني سريعة وتحديات سرعة بالثواني.</p></div>
+    <div class="fb-card" style="--w:#059669"><div class="ic">🌱</div><h3>اكتشف والمهارات الحياتية</h3><p>12 تطبيقًا لبناء الثقة والتعاون وإدارة المشاعر والوقت والسلامة الرقمية.</p></div>
+  </div>
+
+  <div class="fb-note">💡 نصيحة للطلاب: بعد فتح المنصة يمكنك تثبيتها على الموبايل (إضافة إلى الشاشة الرئيسية) من قائمة المتصفح،
+    وستعمل بعد أول زيارة دون اتصال بالإنترنت أيضًا. تقدّمك محفوظ باسمك ورقمك السري على جهازك، ويُزامَن مع جدول الأكاديمية عند توفر النت.</div>
+
+  <div class="fb-credit">فكرة وإعداد: أ / حسن الخولي — أكاديمية المستقبل بقوص</div>
+
+  <script>
+    // 🔧 غيّر الرابط التالي فقط إلى رابط منصة الألعاب بعد نشرها:
+    var FA_PLATFORM_URL = "https://PUT-YOUR-PLATFORM-URL-HERE.example/";
+    document.getElementById("faOpenPlatform").addEventListener("click", function () {
+      if (FA_PLATFORM_URL.indexOf("PUT-YOUR-PLATFORM-URL-HERE") !== -1) {
+        alert("لم يُضبط رابط المنصة بعد في كود الجسر (FA_PLATFORM_URL).");
+        return;
+      }
+      window.open(FA_PLATFORM_URL, "_blank", "noopener");
+    });
+  </script>
+</div>

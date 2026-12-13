@@ -1,0 +1,16 @@
+{
+  "name": "منصة العوالم التعليمية — أكاديمية المستقبل بقوص",
+  "short_name": "عوالم المستقبل",
+  "description": "ألعاب تعليمية للمرحلة الابتدائية: رياضيات وعربية وإنجليزي وعلوم ودراسات ومهارات ذهنية وحياتية.",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": ".",
+  "scope": ".",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#E9EFF6",
+  "theme_color": "#123A63",
+  "icons": [
+    { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ]
+}

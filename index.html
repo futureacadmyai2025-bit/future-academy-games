@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>منصة العوالم التعليمية — أكاديمية المستقبل بقوص</title>
+<meta name="description" content="منصة ألعاب تعليمية متكاملة للمرحلة الابتدائية: رياضيات وعربية وإنجليزي وعلوم ودراسات ومهارات ذهنية وحياتية — أكاديمية المستقبل بقوص.">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#123a63">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/app.css">
+</head>
+<body data-theme="day">
+
+<!-- ============ بوابة دخول الطالب ============ -->
+<section id="gateScreen" class="gate-screen">
+  <div class="gate-card">
+    <div class="gate-brand">
+      <div class="gate-crest" aria-hidden="true">🎓</div>
+      <h1>منصة العوالم التعليمية</h1>
+      <p class="gate-academy">أكاديمية المستقبل بقوص — 2027</p>
+      <p class="gate-tag">رياضيات • لغة عربية • لغة إنجليزية • علوم • دراسات • مهارات ذهنية وحياتية</p>
+    </div>
+
+    <div class="gate-tabs" role="tablist" aria-label="طريقة الدخول">
+      <button type="button" id="gateTabExisting" class="gate-tab active">طالبٌ مسجّل</button>
+      <button type="button" id="gateTabNew" class="gate-tab">طالب جديد</button>
+    </div>
+
+    <label class="fld-label" for="gateGrade">الصف الدراسي</label>
+    <select id="gateGrade" class="fld"></select>
+
+    <label class="fld-label" for="gateName">اسم الطالب</label>
+    <input id="gateName" class="fld" type="text" autocomplete="name" placeholder="اكتب اسمك الكامل">
+    <div id="gateSuggestions" class="suggestions" hidden></div>
+
+    <label class="fld-label" for="gatePin">الرقم السري (4 أرقام)</label>
+    <input id="gatePin" class="fld pin-input" type="password" inputmode="numeric" maxlength="4" placeholder="••••"
+      aria-describedby="gatePinHint">
+    <p id="gatePinHint" class="fld-hint"></p>
+
+    <div id="gateAvatarWrap" hidden>
+      <span class="fld-label">اختر صورتك الرمزية</span>
+      <div id="gateAvatars" class="avatar-row"></div>
+    </div>
+
+    <p id="gateError" class="form-error" role="alert" hidden></p>
+
+    <button type="button" id="gateEnterBtn" class="btn btn-primary btn-block">🚀 ادخل إلى العوالم التعليمية</button>
+
+    <div id="resumeBanner" class="resume-banner" hidden>
+      <div>▶️ <strong>أكمل من حيث توقفت:</strong></div>
+      <div id="resumeBannerText" class="resume-text"></div>
+      <button type="button" id="resumeGoBtn" class="btn btn-gold btn-sm">أكمل الآن</button>
+    </div>
+
+    <button type="button" id="gateTeacherBtn" class="gate-teacher">🔐 دخول المعلم (لوحة التحكم)</button>
+  </div>
+</section>
+
+<!-- ============ هيكل التطبيق ============ -->
+<div id="appShell" class="app-shell" hidden>
+  <header class="topbar">
+    <div class="topbar-brand">
+      <span class="brand-badge" aria-hidden="true">🎓</span>
+      <div>
+        <div class="brand-title">أكاديمية المستقبل</div>
+        <div class="brand-sub">منصة العوالم التعليمية 2027</div>
+      </div>
+    </div>
+    <div class="topbar-student" id="studentPill"></div>
+    <nav class="topbar-actions" aria-label="أدوات سريعة">
+      <button type="button" id="btnLeader" class="icon-btn" title="لوحة الشرف">🏆</button>
+      <button type="button" id="btnProfile" class="icon-btn" title="تقريري وشهادتي">📋</button>
+      <button type="button" id="btnSound" class="icon-btn" title="الصوت">🔊</button>
+      <button type="button" id="btnMotion" class="icon-btn" title="تقليل الحركة">🍃</button>
+      <button type="button" id="btnTheme" class="icon-btn" title="الوضع الليلي / النهاري">🌙</button>
+      <button type="button" id="btnTutor" class="icon-btn tutor-btn" title="اسأل المعلم الذكي">💬</button>
+      <button type="button" id="btnAdmin" class="icon-btn" title="لوحة المعلم">⚙️</button>
+      <button type="button" id="btnLogout" class="icon-btn" title="تسجيل الخروج">🚪</button>
+    </nav>
+  </header>
+
+  <div id="syncBadge" class="sync-badge" hidden></div>
+
+  <nav id="worldRibbon" class="world-ribbon" aria-label="عوالم المنصة"></nav>
+
+  <main class="main-wrap">
+    <!-- البوابة الرئيسية -->
+    <section id="view-hub" class="view" hidden></section>
+
+    <!-- عالم مدرسي (رياضيات / مواد) -->
+    <section id="view-subject" class="view" hidden>
+      <div id="subjectHead"></div>
+      <div id="subjectControls" class="controls-bar"></div>
+      <div id="subjectModes" class="mode-row" hidden></div>
+      <div id="unitsArea"></div>
+      <div id="lessonsArea"></div>
+      <div id="playerArea" class="player-area" hidden></div>
+    </section>
+
+    <!-- المهارات العليا -->
+    <section id="view-higher" class="view" hidden></section>
+
+    <!-- الحساب الذهني -->
+    <section id="view-mental" class="view" hidden></section>
+
+    <!-- اكتشف والمهارات الحياتية -->
+    <section id="view-discover" class="view" hidden></section>
+
+    <!-- لوحة الشرف -->
+    <section id="view-leaderboard" class="view" hidden></section>
+
+    <!-- ملف الطالب والتقرير -->
+    <section id="view-profile" class="view" hidden></section>
+
+    <!-- لوحة المعلم -->
+    <section id="view-admin" class="view" hidden></section>
+  </main>
+
+  <footer class="app-footer">
+    <span>© أكاديمية المستقبل بقوص — منصة العوالم التعليمية</span>
+    <span id="footerSyncState" class="footer-sync"></span>
+  </footer>
+</div>
+
+<!-- ============ النوافذ المنبثقة ============ -->
+<div id="pinModal" class="modal-backdrop" hidden>
+  <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="pinModalTitle">
+    <h2 id="pinModalTitle">🔐 منطقة المعلم</h2>
+    <p id="pinModalText" class="modal-text"></p>
+    <label class="fld-label" for="pinInput">الرقم السري للمعلم</label>
+    <input id="pinInput" class="fld pin-input" type="password" inputmode="numeric" maxlength="8" placeholder="••••">
+    <p id="pinError" class="form-error" role="alert" hidden></p>
+    <div class="modal-actions">
+      <button type="button" id="pinCancelBtn" class="btn btn-ghost">إلغاء</button>
+      <button type="button" id="pinOkBtn" class="btn btn-primary">فتح لوحة المعلم</button>
+    </div>
+  </div>
+</div>
+
+<div id="certModal" class="modal-backdrop" hidden>
+  <div class="modal-card cert-card" role="dialog" aria-modal="true" aria-labelledby="certTitle">
+    <div id="certBody"></div>
+    <div class="modal-actions">
+      <button type="button" id="certCloseBtn" class="btn btn-ghost">إغلاق</button>
+      <button type="button" id="certPrintBtn" class="btn btn-gold">🖨️ طباعة الشهادة</button>
+    </div>
+  </div>
+</div>
+
+<aside id="tutorDrawer" class="tutor-drawer" hidden aria-label="المعلم الذكي">
+  <div class="tutor-head">
+    <strong>💬 اسأل المعلم الذكي</strong>
+    <button type="button" id="tutorCloseBtn" class="icon-btn" aria-label="إغلاق">✕</button>
+  </div>
+  <div id="tutorMessages" class="tutor-messages"></div>
+  <form id="tutorForm" class="tutor-form">
+    <input id="tutorInput" class="fld" type="text" placeholder="اكتب سؤالك… مثال: اشرح لي السؤال" autocomplete="off">
+    <button type="submit" class="btn btn-primary">أرسل</button>
+  </form>
+  <p class="tutor-note" id="tutorNote"></p>
+</aside>
+
+<div id="toastBox" class="toast-box" aria-live="polite"></div>
+<div id="printArea" class="print-area"></div>
+
+<script src="assets/js/config.js"></script>
+<script src="assets/js/data/data-math.js"></script>
+<script src="assets/js/data/data-math-completion.js"></script>
+<script src="assets/js/data/data-subjects.js"></script>
+<script src="assets/js/data/data-higher.js"></script>
+<script src="assets/js/data/data-discover.js"></script>
+<script src="assets/js/data/bank-arabic.js"></script>
+<script src="assets/js/data/bank-english.js"></script>
+<script src="assets/js/data/bank-science.js"></script>
+<script src="assets/js/data/bank-social.js"></script>
+<script src="assets/js/data/bank-math.js"></script>
+<script src="assets/js/data/data-lifeskills.js"></script>
+<script src="assets/js/data/data-activities.js"></script>
+<script src="assets/js/app.js"></script>
+</body>
+</html>

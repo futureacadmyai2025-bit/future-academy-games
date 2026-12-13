@@ -1,0 +1,2279 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="deep-cosmos">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>محطة رواد الفضاء ومختبرات الهندسة والخوارزميات 2027 — الصف 5 الابتدائي</title>
+<style>
+:root, [data-theme="deep-cosmos"] {
+  --bg-main: #050816;
+  --bg-grad: radial-gradient(circle at 20% 15%, #111c44 0%, #050816 60%, #02040a 100%);
+  --card-bg: rgba(15, 23, 56, 0.92);
+  --card-border: rgba(56, 189, 248, 0.38);
+  --primary: #38bdf8;
+  --primary-dark: #0284c7;
+  --secondary: #f59e0b;
+  --accent: #a855f7;
+  --danger: #ef4444;
+  --success: #22c55e;
+  --text-main: #f8fafc;
+  --text-muted: #94a3b8;
+  --panel-bg: rgba(9, 14, 36, 0.92);
+  --shadow: 0 12px 32px rgba(0, 0, 0, 0.55);
+}
+[data-theme="quantum-violet"] {
+  --bg-main: #0f0722;
+  --bg-grad: radial-gradient(circle at 20% 20%, #2e1065 0%, #0f0722 60%, #070312 100%);
+  --card-bg: rgba(32, 15, 68, 0.92);
+  --card-border: rgba(168, 85, 247, 0.42);
+  --primary: #a855f7;
+  --primary-dark: #7e22ce;
+  --secondary: #10b981;
+  --accent: #38bdf8;
+  --text-main: #f5f3ff;
+  --text-muted: #cbd5e1;
+  --panel-bg: rgba(18, 9, 41, 0.92);
+}
+[data-theme="solar-amber"] {
+  --bg-main: #181006;
+  --bg-grad: radial-gradient(circle at 20% 20%, #3f270c 0%, #181006 60%, #0a0602 100%);
+  --card-bg: rgba(41, 26, 10, 0.92);
+  --card-border: rgba(245, 158, 11, 0.45);
+  --primary: #f59e0b;
+  --primary-dark: #d97706;
+  --secondary: #06b6d4;
+  --accent: #22c55e;
+  --text-main: #fef3c7;
+  --text-muted: #fde68a;
+  --panel-bg: rgba(25, 16, 6, 0.92);
+}
+[data-theme="daylight-station"] {
+  --bg-main: #f0f9ff;
+  --bg-grad: linear-gradient(135deg, #e0f2fe 0%, #f3e8ff 55%, #fef3c7 100%);
+  --card-bg: rgba(255, 255, 255, 0.96);
+  --card-border: rgba(2, 132, 199, 0.35);
+  --primary: #0284c7;
+  --primary-dark: #0369a1;
+  --secondary: #d97706;
+  --accent: #7e22ce;
+  --text-main: #0f172a;
+  --text-muted: #475569;
+  --panel-bg: rgba(241, 245, 249, 0.95);
+  --shadow: 0 10px 25px rgba(15, 23, 42, 0.1);
+}
+* { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, system-ui, -apple-system, sans-serif; }
+body {
+  background: var(--bg-grad);
+  background-color: var(--bg-main);
+  color: var(--text-main);
+  min-height: 100vh;
+  overflow-x: hidden;
+  padding-bottom: 92px;
+  line-height: 1.5;
+}
+body.reduced-motion * { animation: none !important; transition: none !important; }
+.num-ltr { direction: ltr; display: inline-block; unicode-bidi: embed; font-weight: 800; }
+
+/* Header HUD */
+.hud-header {
+  position: sticky; top: 0; z-index: 100;
+  background: var(--panel-bg);
+  backdrop-filter: blur(12px);
+  border-bottom: 2px solid var(--card-border);
+  padding: 10px 16px;
+  display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px;
+  box-shadow: var(--shadow);
+}
+.brand-box { display: flex; align-items: center; gap: 10px; }
+.avatar-orb {
+  width: 48px; height: 48px; border-radius: 14px;
+  background: linear-gradient(135deg, var(--primary), var(--accent));
+  display: flex; align-items: center; justify-content: center;
+  font-size: 26px; cursor: pointer;
+  box-shadow: 0 4px 12px rgba(56, 189, 248, 0.4);
+  border: 2px solid #fff;
+}
+.brand-txt h1 { font-size: 1.03rem; font-weight: 900; color: var(--primary); }
+.brand-txt p { font-size: 0.78rem; color: var(--text-muted); font-weight: 700; }
+
+.hud-stats { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.stat-pill {
+  background: var(--card-bg);
+  border: 1.5px solid var(--card-border);
+  padding: 5px 11px; border-radius: 999px;
+  display: flex; align-items: center; gap: 5px;
+  font-size: 0.85rem; font-weight: 800;
+}
+.rank-badge {
+  background: linear-gradient(135deg, var(--accent), var(--primary-dark));
+  color: #fff; padding: 5px 12px; border-radius: 999px;
+  font-size: 0.8rem; font-weight: 900;
+}
+.hud-btn {
+  background: var(--card-bg); color: var(--text-main);
+  border: 1.5px solid var(--card-border);
+  padding: 6px 11px; border-radius: 10px;
+  cursor: pointer; font-weight: 800; font-size: 0.82rem;
+  transition: transform 0.15s, border-color 0.15s;
+}
+.hud-btn:hover { transform: translateY(-2px); border-color: var(--primary); }
+
+/* Container & Screens */
+.app-container { max-width: 1240px; margin: 16px auto; padding: 0 14px; }
+.screen { display: none; animation: fadeIn 0.25s ease; }
+.screen.active { display: block; }
+@keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+
+/* Bottom Navigation */
+.bottom-nav {
+  position: fixed; bottom: 0; left: 0; right: 0; z-index: 100;
+  background: var(--panel-bg);
+  backdrop-filter: blur(14px);
+  border-top: 2px solid var(--card-border);
+  display: flex; justify-content: center; gap: 5px; padding: 8px 8px;
+  overflow-x: auto;
+}
+.nav-tab {
+  flex: 1; max-width: 140px; min-width: 78px;
+  background: var(--card-bg); color: var(--text-muted);
+  border: 1.5px solid transparent; border-radius: 12px;
+  padding: 6px 5px; cursor: pointer;
+  display: flex; flex-direction: column; align-items: center; gap: 2px;
+  font-size: 0.72rem; font-weight: 800; transition: all 0.2s;
+}
+.nav-tab .ico { font-size: 1.2rem; }
+.nav-tab.active {
+  color: var(--text-main);
+  border-color: var(--primary);
+  background: linear-gradient(180deg, rgba(56,189,248,0.22), var(--card-bg));
+  transform: translateY(-3px);
+}
+
+/* Hero Banner */
+.hero-banner {
+  background: linear-gradient(135deg, rgba(56,189,248,0.2), rgba(168,85,247,0.18), rgba(245,158,11,0.14));
+  border: 2px solid var(--card-border);
+  border-radius: 20px; padding: 18px 20px; margin-bottom: 16px;
+  display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 14px;
+  box-shadow: var(--shadow);
+}
+.hero-info h2 { font-size: 1.3rem; font-weight: 900; color: var(--primary); margin-bottom: 4px; }
+.hero-info p { font-size: 0.88rem; color: var(--text-muted); max-width: 700px; }
+.filter-bar { display: flex; gap: 7px; flex-wrap: wrap; margin-bottom: 14px; }
+.filter-chip {
+  background: var(--card-bg); color: var(--text-muted);
+  border: 1.5px solid var(--card-border);
+  padding: 7px 14px; border-radius: 999px;
+  cursor: pointer; font-weight: 800; font-size: 0.82rem;
+}
+.filter-chip.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+
+/* Units Grid */
+.units-grid {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 14px;
+}
+.unit-card {
+  background: var(--card-bg);
+  border: 2px solid var(--card-border);
+  border-radius: 18px; padding: 16px;
+  display: flex; flex-direction: column; justify-content: space-between; gap: 12px;
+  box-shadow: var(--shadow); transition: transform 0.2s, border-color 0.2s;
+}
+.unit-card:hover { transform: translateY(-4px); border-color: var(--primary); }
+.unit-top { display: flex; align-items: flex-start; gap: 12px; }
+.unit-icon {
+  width: 52px; height: 52px; border-radius: 14px; flex-shrink: 0;
+  background: linear-gradient(135deg, rgba(56,189,248,0.25), rgba(168,85,247,0.25));
+  border: 1.5px solid var(--primary);
+  display: flex; align-items: center; justify-content: center; font-size: 1.65rem;
+}
+.unit-meta { flex: 1; }
+.unit-tag {
+  display: inline-block; font-size: 0.7rem; font-weight: 900;
+  padding: 2px 8px; border-radius: 6px; margin-bottom: 4px;
+  background: rgba(245, 158, 11, 0.2); color: var(--secondary);
+}
+.unit-title { font-size: 0.98rem; font-weight: 900; margin-bottom: 4px; }
+.unit-desc { font-size: 0.79rem; color: var(--text-muted); }
+.unit-prog-wrap { background: rgba(255,255,255,0.08); height: 8px; border-radius: 99px; overflow: hidden; }
+.unit-prog-bar { height: 100%; background: linear-gradient(90deg, var(--primary), var(--accent)); width: 0%; transition: width 0.3s; }
+.unit-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+.btn {
+  border: none; border-radius: 11px; padding: 9px 13px;
+  font-weight: 800; font-size: 0.82rem; cursor: pointer;
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  transition: transform 0.15s, opacity 0.15s;
+}
+.btn:hover { transform: translateY(-2px); }
+.btn-primary { background: linear-gradient(135deg, var(--primary), var(--primary-dark)); color: #fff; flex: 1; }
+.btn-exam { background: linear-gradient(135deg, var(--secondary), #b45309); color: #fff; flex: 1; }
+.btn-accent { background: linear-gradient(135deg, var(--accent), #6b21a8); color: #fff; }
+.btn-outline { background: transparent; color: var(--text-main); border: 1.5px solid var(--card-border); }
+
+/* Quiz & Exam Arena */
+.quiz-box {
+  background: var(--card-bg); border: 2px solid var(--card-border);
+  border-radius: 20px; padding: 20px; box-shadow: var(--shadow);
+}
+.quiz-header {
+  display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px;
+  padding-bottom: 12px; margin-bottom: 14px; border-bottom: 1.5px solid var(--card-border);
+}
+.q-prompt {
+  font-size: 1.18rem; font-weight: 900; margin: 12px 0;
+  padding: 14px; border-radius: 14px;
+  background: rgba(56, 189, 248, 0.12); border-right: 4px solid var(--primary);
+}
+.visual-widget {
+  margin: 14px 0; padding: 14px; border-radius: 16px;
+  background: var(--panel-bg); border: 1.5px solid var(--card-border);
+  text-align: center;
+}
+.options-grid {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 10px; margin-top: 14px;
+}
+.opt-btn {
+  background: var(--panel-bg); color: var(--text-main);
+  border: 2px solid var(--card-border); border-radius: 14px;
+  padding: 13px 14px; font-size: 1rem; font-weight: 800;
+  cursor: pointer; transition: all 0.15s; text-align: center;
+}
+.opt-btn:hover { border-color: var(--primary); transform: translateY(-2px); }
+.opt-btn.correct { background: rgba(34, 197, 94, 0.25); border-color: var(--success); color: #4ade80; }
+.opt-btn.wrong { background: rgba(239, 68, 68, 0.25); border-color: var(--danger); color: #f87171; }
+
+/* Digital Scratchpad inside Question */
+.scratchpad-drawer {
+  margin-top: 14px; background: var(--panel-bg);
+  border: 2px dashed var(--primary); border-radius: 14px; padding: 10px;
+  display: none;
+}
+.scratchpad-drawer.open { display: block; }
+.scratch-canvas {
+  width: 100%; height: 185px; background: #04091a;
+  border-radius: 10px; cursor: crosshair; touch-action: none;
+  border: 1px solid var(--card-border);
+}
+
+/* Visual Widgets Styling */
+.bar-model-table {
+  max-width: 440px; margin: 0 auto; border: 2px solid var(--primary); border-radius: 12px; overflow: hidden;
+}
+.bar-whole {
+  background: rgba(56, 189, 248, 0.22); padding: 10px; font-weight: 900; font-size: 1.15rem;
+  border-bottom: 2px solid var(--primary);
+}
+.bar-parts { display: grid; grid-template-columns: 1fr 1fr; }
+.bar-part { padding: 10px; font-weight: 900; font-size: 1.1rem; }
+.bar-part:first-child { border-left: 2px solid var(--primary); }
+
+.pv-table {
+  width: 100%; max-width: 680px; margin: 0 auto; border-collapse: collapse; direction: ltr;
+}
+.pv-table th, .pv-table td {
+  border: 1.5px solid var(--card-border); padding: 7px 6px; text-align: center; font-weight: 800; font-size: 0.85rem;
+}
+.pv-table th { background: rgba(56, 189, 248, 0.2); color: var(--primary); }
+.pv-highlight { background: rgba(245, 158, 11, 0.38); color: #fff; font-size: 1.05rem !important; }
+
+/* Arcade Game Cards */
+.arcade-grid {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 14px; margin-bottom: 18px;
+}
+.arcade-card {
+  background: var(--card-bg); border: 2px solid var(--card-border);
+  border-radius: 16px; padding: 16px; cursor: pointer;
+  transition: transform 0.2s, border-color 0.2s; text-align: center;
+}
+.arcade-card:hover, .arcade-card.active { transform: translateY(-4px); border-color: var(--primary); }
+.arcade-stage {
+  background: var(--card-bg); border: 2px solid var(--primary);
+  border-radius: 20px; padding: 18px; min-height: 360px; box-shadow: var(--shadow);
+}
+
+/* Lab Simulators */
+.sim-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(310px, 1fr)); gap: 16px; }
+.sim-card {
+  background: var(--card-bg); border: 2px solid var(--card-border);
+  border-radius: 18px; padding: 16px; box-shadow: var(--shadow);
+}
+.sim-card h3 { color: var(--primary); margin-bottom: 8px; font-size: 1.02rem; }
+.sim-input {
+  background: var(--panel-bg); color: var(--text-main);
+  border: 1.5px solid var(--card-border); border-radius: 9px;
+  padding: 6px 8px; font-weight: 800; width: 78px; text-align: center; direction: ltr;
+}
+
+/* Certificate Canvas Wrap */
+.cert-preview-wrap {
+  margin-top: 16px; text-align: center; background: var(--panel-bg);
+  padding: 16px; border-radius: 18px; border: 2px solid var(--secondary);
+}
+#certCanvas { max-width: 100%; height: auto; border-radius: 12px; box-shadow: var(--shadow); }
+
+/* Toast Notification */
+.toast-msg {
+  position: fixed; top: 76px; left: 50%; transform: translateX(-50%);
+  background: linear-gradient(135deg, var(--primary), var(--accent));
+  color: #fff; padding: 10px 20px; border-radius: 999px; font-weight: 900;
+  z-index: 999; display: none; box-shadow: 0 8px 25px rgba(0,0,0,0.45);
+}
+</style>
+</head>
+<body>
+
+<div id="toastMsg" class="toast-msg"></div>
+
+<!-- Top HUD -->
+<header class="hud-header">
+  <div class="brand-box">
+    <div class="avatar-orb" id="avatarOrb" onclick="cycleAvatar()" title="اضغط لتغيير شعار رائد الفضاء">🚀</div>
+    <div class="brand-txt">
+      <h1>محطة رواد الفضاء ومختبرات الهندسة والخوارزميات 2027</h1>
+      <p>الصف الخامس الابتدائي • الأرقام العربية القياسية <span class="num-ltr">(0-9)</span> • <span id="studentNameHud">قائد الفضاء المبدع</span></p>
+    </div>
+  </div>
+  <div class="hud-stats">
+    <span class="rank-badge" id="rankBadge">🛰️ ملاح فضائي ناشئ</span>
+    <div class="stat-pill">⭐ <span id="hudStars" class="num-ltr">0</span></div>
+    <div class="stat-pill">🪙 <span id="hudCoins" class="num-ltr">200</span></div>
+    <div class="stat-pill">🔥 <span id="hudStreak" class="num-ltr">0</span></div>
+    <button class="hud-btn" onclick="cycleTheme()" title="تبديل السمة اللونية">🎨 السمة</button>
+    <button class="hud-btn" id="soundBtn" onclick="toggleSound()">🔊 صوت</button>
+  </div>
+</header>
+
+<main class="app-container">
+
+  <!-- 1. MAP & 20 CURRICULUM UNITS SCREEN (160 CURATED QUESTIONS) -->
+  <section id="screen-map" class="screen active">
+    <div class="hero-banner">
+      <div class="hero-info">
+        <h2>🗺️ خريطة منهج الصف الخامس الابتدائي الشامل 2027 (20 وحدة • 160 سؤالاً متدرجاً + مولد لا نهائي)</h2>
+        <p>تغطية شاملة للكسور العشرية حتى الجزء من الألف <span class="num-ltr">(0.001)</span>، المعادلات، شجرة العوامل الأولية و<span class="num-ltr">(GCF / LCM)</span>، الضرب والقسمة المطولة، توحيد مقامات الكسور، المستوى الإحداثي <span class="num-ltr">(x, y)</span>، الحجوم <span class="num-ltr">(V = L × W × H)</span>، والقطاعات الدائرية مع العلوم والدراسات واللغات وICT.</p>
+      </div>
+      <div style="display:flex; gap:8px; flex-wrap:wrap;">
+        <button class="btn btn-accent" onclick="switchScreen('screen-drills')">⚡ مولد التمارين اللانهائي</button>
+        <button class="btn btn-exam" onclick="startComprehensiveExam('term1')">📜 اختبار نصف العام (ترم 1)</button>
+        <button class="btn btn-exam" onclick="startComprehensiveExam('term2')">📜 اختبار نهاية العام (ترم 2)</button>
+      </div>
+    </div>
+
+    <div class="filter-bar">
+      <button class="filter-chip active" onclick="filterUnits('all', this)">🌐 جميع الوحدات (20)</button>
+      <button class="filter-chip" onclick="filterUnits('math1', this)">🔢 رياضيات ترم 1 (U1-U8)</button>
+      <button class="filter-chip" onclick="filterUnits('math2', this)">📐 رياضيات ترم 2 (U9-U15)</button>
+      <button class="filter-chip" onclick="filterUnits('multi', this)">🔬 علوم ودراسات ولغات وICT (U16-U19)</button>
+      <button class="filter-chip" onclick="filterUnits('olympiad', this)">🏆 أولمبياد الفضاء (U20)</button>
+    </div>
+
+    <div id="unitsGrid" class="units-grid"></div>
+  </section>
+
+  <!-- 2. INTERACTIVE QUIZ & POST-UNIT EXAM ARENA -->
+  <section id="screen-quiz" class="screen">
+    <div class="quiz-box">
+      <div class="quiz-header">
+        <div>
+          <span class="unit-tag" id="quizModeBadge">تدريب تفاعلي</span>
+          <h2 id="quizUnitTitle" style="font-size:1.15rem; font-weight:900;">الوحدة 1</h2>
+        </div>
+        <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+          <div class="stat-pill">⏱️ <span id="quizTimer" class="num-ltr">00:00</span></div>
+          <div class="stat-pill">السؤال <span id="quizProgressTxt" class="num-ltr">1 / 8</span></div>
+          <button class="hud-btn" onclick="toggleScratchpad()">📝 مسودة الحل الرقمية</button>
+          <button class="hud-btn" onclick="speakCurrentQuestion()">🔊 قراءة السؤال</button>
+          <button class="hud-btn" onclick="switchScreen('screen-map')">🔙 الخريطة</button>
+        </div>
+      </div>
+
+      <div id="questionContainer">
+        <div class="q-prompt" id="qPromptTxt"></div>
+        <div id="qVisualWidget" class="visual-widget" style="display:none;"></div>
+        <div id="qOptionsGrid" class="options-grid"></div>
+      </div>
+
+      <!-- Built-in Digital Scratchpad for Grade 5 Calculations -->
+      <div id="scratchpadDrawer" class="scratchpad-drawer">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px; flex-wrap:wrap; gap:6px;">
+          <strong style="font-size:0.85rem; color:var(--primary);">📝 سبورة المسودة الخوارزمية (حلل العوامل الأولية أو وحد المقامات أو اضرب الكسور العشرية هنا):</strong>
+          <div style="display:flex; gap:6px;">
+            <button class="hud-btn" onclick="setScratchColor('#38bdf8')">🔵 سماوي</button>
+            <button class="hud-btn" onclick="setScratchColor('#f59e0b')">🟡 ذهبي</button>
+            <button class="hud-btn" onclick="setScratchColor('#22c55e')">🟢 أخضر</button>
+            <button class="hud-btn" onclick="clearScratchpad()">🗑️ مسح المسودة</button>
+          </div>
+        </div>
+        <canvas id="scratchCanvas" class="scratch-canvas" width="820" height="185"></canvas>
+      </div>
+
+      <div id="qFeedbackBar" style="margin-top:14px; display:none; padding:12px; border-radius:12px; font-weight:800;"></div>
+      <div style="margin-top:14px; display:flex; justify-content:space-between; align-items:center;">
+        <button class="btn btn-outline" onclick="useHintFifty()">💡 حذف إجابتين (25 🪙)</button>
+        <button class="btn btn-primary" id="nextQBtn" style="display:none; max-width:220px;" onclick="nextQuestion()">السؤال التالي ⬅️</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. INFINITE SMART DRILL GENERATOR (NEW FOR GRADE 5!) -->
+  <section id="screen-drills" class="screen">
+    <div class="hero-banner">
+      <div class="hero-info">
+        <h2>⚡ مولد التمارين الخوارزمي اللانهائي (Infinite Smart Drill Generator)</h2>
+        <p>تدرب بلا حدود! يولد المحرك الذكي أرقاماً ومسائل جديدة في كل ضغطة مع خطوات الحل التفصيلية في أهم 6 مهارات للصف الخامس الابتدائي 2027.</p>
+      </div>
+    </div>
+
+    <div class="filter-bar">
+      <button class="filter-chip active" onclick="generateSmartDrill('decimals', this)">1. 🔢 الكسور العشرية (0.001)</button>
+      <button class="filter-chip" onclick="generateSmartDrill('gcflcm', this)">2. 🌳 (ع.م.أ GCF) و(م.م.أ LCM)</button>
+      <button class="filter-chip" onclick="generateSmartDrill('pow10', this)">3. ✖️ الضرب والقسمة في قوى 10</button>
+      <button class="filter-chip" onclick="generateSmartDrill('fractions', this)">4. 🍕 جمع وطرح الكسور غير متحدة المقام</button>
+      <button class="filter-chip" onclick="generateSmartDrill('volume', this)">5. 🧊 الحجم (V = L × W × H)</button>
+      <button class="filter-chip" onclick="generateSmartDrill('coords', this)">6. 📡 المستوى الإحداثي (x, y)</button>
+    </div>
+
+    <div class="quiz-box" id="drillStageBox"></div>
+  </section>
+
+  <!-- 4. ELECTRONIC EXAM CENTER & DETAILED PNG CERTIFICATES -->
+  <section id="screen-exams" class="screen">
+    <div class="hero-banner">
+      <div class="hero-info">
+        <h2>📜 مركز الاختبارات الإلكترونية وإصدار الشهادات التفصيلية (الصف 5 - 2027)</h2>
+        <p>خض الاختبار الإلكتروني الشامل بعد كل وحدة أو اختبارات نصف ونهاية العام، واحصل على شهادة تقدير رقمية عالية الدقة <span class="num-ltr">(PNG)</span> تتضمن تحليل المهارات والدرجة التفصيلية.</p>
+      </div>
+      <div style="display:flex; gap:8px; flex-wrap:wrap;">
+        <button class="btn btn-exam" onclick="startComprehensiveExam('term1')">⚡ اختبار شامل ترم 1</button>
+        <button class="btn btn-exam" onclick="startComprehensiveExam('term2')">⚡ اختبار شامل ترم 2</button>
+        <button class="btn btn-primary" onclick="startComprehensiveExam('grand')">👑 أولمبياد الصف 5 الشامل</button>
+      </div>
+    </div>
+
+    <div class="sim-grid" style="margin-bottom:18px;">
+      <div class="sim-card">
+        <h3>📊 سجل نتائج الاختبارات الإلكترونية للوحدات الـ 20</h3>
+        <div id="examScoresList" style="max-height:290px; overflow-y:auto; display:flex; flex-direction:column; gap:8px; margin-top:10px;"></div>
+      </div>
+      <div class="sim-card">
+        <h3>🏅 تخصيص وإصدار الشهادة التفصيلية الفورية</h3>
+        <p style="font-size:0.84rem; color:var(--text-muted); margin-bottom:10px;">اكتب اسمك الثلاثي وأصدر شهادة قيادة محطة الفضاء والخوارزميات للصف الخامس فوراً:</p>
+        <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:10px;">
+          <input type="text" id="certCustomName" class="sim-input" style="width:220px; direction:rtl;" placeholder="اكتب اسم الطالب الثلاثي..." value="قائد الفضاء والخوارزميات">
+          <button class="btn btn-primary" onclick="renderCertificateCanvas('شهادة تفوق شامل في منهج الصف 5 الابتدائي 2027', 99, 'ممتاز أسطوري — قائد الهندسة والخوارزميات')">🎨 توليد الشهادة</button>
+          <button class="btn btn-exam" onclick="downloadCertificatePNG()">📥 تحميل الشهادة PNG</button>
+        </div>
+        <div class="cert-preview-wrap">
+          <canvas id="certCanvas" width="900" height="600"></canvas>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. 8 INNOVATIVE SPACE COMMAND & WORDWALL PRO ARCADE GAMES -->
+  <section id="screen-arcade" class="screen">
+    <div class="hero-banner">
+      <div class="hero-info">
+        <h2>🎮 صالة ألعاب محطة الفضاء (8 أطوار Wordwall Pro & Space Command)</h2>
+        <p>ألعاب تفاعلية مبتكرة لطلاب الصف الخامس الابتدائي (10–11 سنة) بالأرقام العربية <span class="num-ltr">(0-9)</span> لتدريب الهندسة الإحداثية والحجوم والعوامل والكسور العشرية.</p>
+      </div>
+    </div>
+
+    <div class="arcade-grid">
+      <div class="arcade-card active" onclick="launchArcadeMode(1, this)">
+        <div style="font-size:2rem;">📡</div>
+        <h4>1. رادار المستوى الإحداثي (x, y)</h4>
+        <p style="font-size:0.78rem; color:var(--text-muted);">اضبط إحداثيات المسبار الفضائي على الزوج المرتب المطلوب</p>
+      </div>
+      <div class="arcade-card" onclick="launchArcadeMode(2, this)">
+        <div style="font-size:2rem;">🌳</div>
+        <h4>2. مفاعل العوامل و(ع.م.أ / م.م.أ)</h4>
+        <p style="font-size:0.78rem; color:var(--text-muted);">اختر العامل المشترك الأكبر أو المضاعف المشترك الأصغر</p>
+      </div>
+      <div class="arcade-card" onclick="launchArcadeMode(3, this)">
+        <div style="font-size:2rem;">🧊</div>
+        <h4>3. مهندس الحجوم ثلاثية الأبعاد</h4>
+        <p style="font-size:0.78rem; color:var(--text-muted);">احسب حجم متوازي المستطيلات <span class="num-ltr">V = L × W × H</span></p>
+      </div>
+      <div class="arcade-card" onclick="launchArcadeMode(4, this)">
+        <div style="font-size:2rem;">🚀</div>
+        <h4>4. سباق الصواريخ العشرية (0.001)</h4>
+        <p style="font-size:0.78rem; color:var(--text-muted);">اختر مسار الصاروخ الصحيح في ضرب وقسمة الكسور العشرية</p>
+      </div>
+      <div class="arcade-card" onclick="launchArcadeMode(5, this)">
+        <div style="font-size:2rem;">🎡</div>
+        <h4>5. عجلة المجرة الدوارة</h4>
+        <p style="font-size:0.78rem; color:var(--text-muted);">أدر عجلة المجرة وأجب عن تحدي الكسور والمعادلات</p>
+      </div>
+      <div class="arcade-card" onclick="launchArcadeMode(6, this)">
+        <div style="font-size:2rem;">🔐</div>
+        <h4>6. كبسولات الفضاء المشفرة</h4>
+        <p style="font-size:0.78rem; color:var(--text-muted);">افتح الكبسولة السرية واكسب مضاعف العملات الذهبية</p>
+      </div>
+      <div class="arcade-card" onclick="launchArcadeMode(7, this)">
+        <div style="font-size:2rem;">🧺</div>
+        <h4>7. مصفوفة الفرز الفضائي الذكي</h4>
+        <p style="font-size:0.78rem; color:var(--text-muted);">صنف المفاهيم الرياضية والعلمية في كبسولاتها</p>
+      </div>
+      <div class="arcade-card" onclick="launchArcadeMode(8, this)">
+        <div style="font-size:2rem;">📺</div>
+        <h4>8. استوديو أولمبياد الفضاء TV</h4>
+        <p style="font-size:0.78rem; color:var(--text-muted);">مسابقة تلفزيونية كبرى لأسئلة المهارات العليا</p>
+      </div>
+    </div>
+
+    <div id="arcadeStage" class="arcade-stage"></div>
+  </section>
+
+  <!-- 6. 4 INTERACTIVE STEM & MATH SIMULATORS LAB (GRADE 5) -->
+  <section id="screen-lab" class="screen">
+    <div class="hero-banner">
+      <div class="hero-info">
+        <h2>🧮 مختبر المحاكاة الهندسي والرياضي الرباعي (Grade 5 STEM Lab)</h2>
+        <p>جرب بنفسك النماذج البصرية المقررة في منهج الصف الخامس 2027: شجرة العوامل الأولية و<span class="num-ltr">(GCF / LCM)</span>، توحيد مقامات الكسور، المستوى الإحداثي <span class="num-ltr">(x, y)</span>، وحجم متوازي المستطيلات <span class="num-ltr">V = L × W × H</span>.</p>
+      </div>
+    </div>
+
+    <div class="sim-grid">
+      <!-- Simulator 1: Prime Factorization, GCF & LCM -->
+      <div class="sim-card">
+        <h3>1. 🌳 محاكي العوامل الأولية وحساب <span class="num-ltr">(GCF ع.م.أ)</span> و<span class="num-ltr">(LCM م.م.أ)</span></h3>
+        <p style="font-size:0.8rem; color:var(--text-muted); margin-bottom:10px;">أدخل عددين ليحللهما المحاكي إلى عواملهما الأولية ويحسب <span class="num-ltr">ع.م.أ</span> و<span class="num-ltr">م.م.أ</span>:</p>
+        <div style="display:flex; gap:8px; align-items:center; justify-content:center; margin-bottom:10px;">
+          <label>العدد 1: <input type="number" id="simGcfA" class="sim-input" value="12" min="2" max="120" oninput="updateGcfLcmSim()"></label>
+          <label>العدد 2: <input type="number" id="simGcfB" class="sim-input" value="18" min="2" max="120" oninput="updateGcfLcmSim()"></label>
+        </div>
+        <div id="gcfLcmSimOutput" style="background:var(--panel-bg);padding:12px;border-radius:12px;text-align:center;"></div>
+      </div>
+
+      <!-- Simulator 2: Adding/Subtracting Unlike Fractions using LCM -->
+      <div class="sim-card">
+        <h3>2. 🍕 محاكي توحيد المقامات لجمع الكسور غير متحدة المقام</h3>
+        <p style="font-size:0.8rem; color:var(--text-muted); margin-bottom:10px;">أدخل كسرين ليريك المحاكي كيف نوحد المقامات بـ <span class="num-ltr">(م.م.أ LCM)</span> ونجمعهما:</p>
+        <div style="display:flex; gap:6px; align-items:center; justify-content:center; flex-wrap:wrap; margin-bottom:10px;" class="num-ltr">
+          <input type="number" id="frN1" class="sim-input" style="width:55px;" value="1" min="1" max="12" oninput="updateFracSim()"> /
+          <input type="number" id="frD1" class="sim-input" style="width:55px;" value="3" min="2" max="12" oninput="updateFracSim()">
+          <strong style="font-size:1.2rem;color:var(--secondary);">+</strong>
+          <input type="number" id="frN2" class="sim-input" style="width:55px;" value="1" min="1" max="12" oninput="updateFracSim()"> /
+          <input type="number" id="frD2" class="sim-input" style="width:55px;" value="4" min="2" max="12" oninput="updateFracSim()">
+        </div>
+        <div id="fracSimOutput" style="background:var(--panel-bg);padding:12px;border-radius:12px;text-align:center;"></div>
+      </div>
+
+      <!-- Simulator 3: Interactive 2D Coordinate Plane (x, y) -->
+      <div class="sim-card">
+        <h3>3. 📡 محاكي المستوى الإحداثي ثنائي الأبعاد <span class="num-ltr">(x, y)</span></h3>
+        <p style="font-size:0.8rem; color:var(--text-muted); margin-bottom:8px;">حرك الإحداثي الأفقي <span class="num-ltr">x</span> والرأسي <span class="num-ltr">y</span> لتحديد موقع النقطة <span class="num-ltr">P(x, y)</span>:</p>
+        <div style="display:flex; gap:10px; justify-content:center; margin-bottom:8px;">
+          <label>الإحداثي <span class="num-ltr">x</span>: <input type="range" id="coordX" min="0" max="10" value="6" oninput="updateCoordSim()"></label>
+          <label>الإحداثي <span class="num-ltr">y</span>: <input type="range" id="coordY" min="0" max="10" value="8" oninput="updateCoordSim()"></label>
+        </div>
+        <div id="coordSimOutput" style="text-align:center;"></div>
+      </div>
+
+      <!-- Simulator 4: 3D Rectangular Prism Volume Builder -->
+      <div class="sim-card">
+        <h3>4. 🧊 محاكي الحجم ثلاثي الأبعاد لمتوازي المستطيلات <span class="num-ltr">(V = L × W × H)</span></h3>
+        <p style="font-size:0.8rem; color:var(--text-muted); margin-bottom:8px;">غير الطول <span class="num-ltr">L</span> والعرض <span class="num-ltr">W</span> والارتفاع <span class="num-ltr">H</span> لحساب المساحة والحجم بـ <span class="num-ltr">cm³</span>:</p>
+        <div style="display:flex; gap:6px; justify-content:center; flex-wrap:wrap; margin-bottom:8px;">
+          <label>L: <input type="number" id="volL" class="sim-input" style="width:62px;" value="5" min="1" max="15" oninput="updateVolumeSim()"></label>
+          <label>W: <input type="number" id="volW" class="sim-input" style="width:62px;" value="4" min="1" max="15" oninput="updateVolumeSim()"></label>
+          <label>H: <input type="number" id="volH" class="sim-input" style="width:62px;" value="3" min="1" max="15" oninput="updateVolumeSim()"></label>
+        </div>
+        <div id="volSimOutput" style="text-align:center;"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. BOSS BATTLE ARENA -->
+  <section id="screen-boss" class="screen">
+    <div class="quiz-box" style="text-align:center;">
+      <h2 style="color:var(--secondary); font-size:1.4rem; margin-bottom:6px;">👾 ساحة معركة حراس المجرة الـ 4 (Space Boss Arena)</h2>
+      <p style="color:var(--text-muted); font-size:0.88rem; margin-bottom:14px;">اختر الحارس الفضائي وأجب عن تحدياته المتتالية لتفرغ درعه الطاقي وتكسب 200 عملة ذهبية ووسام قائد الفضاء!</p>
+      <div class="filter-bar" style="justify-content:center;">
+        <button class="filter-chip active" onclick="selectBoss(0, this)">🛸 آلي الأجزاء من الألف والعوامل</button>
+        <button class="filter-chip" onclick="selectBoss(1, this)">🌌 عملاق الكسور وتوحيد المقامات</button>
+        <button class="filter-chip" onclick="selectBoss(2, this)">📐 حارس الإحداثيات والحجوم ثلاثية الأبعاد</button>
+        <button class="filter-chip" onclick="selectBoss(3, this)">👑 إمبراطور أغلفة الأرض والأولمبياد</button>
+      </div>
+      <div id="bossStage" style="margin-top:14px;"></div>
+    </div>
+  </section>
+
+  <!-- 8. STUDY GUIDE & MISTAKES BANK -->
+  <section id="screen-guide" class="screen">
+    <div class="hero-banner">
+      <div class="hero-info">
+        <h2>📚 الموسوعة التفاعلية الملخصة وبنك الأخطاء الذكي (الصف 5)</h2>
+        <p>ملخص القوانين والمفاهيم الأساسية لجميع وحدات الصف الخامس الـ 20، مع إمكانية إعادة التدرب على الأسئلة التي أخطأت فيها سابقاً.</p>
+      </div>
+      <button class="btn btn-exam" onclick="practiceMistakes()">🔄 تدرب على بنك أخطائي (<span id="mistakesCountBadge" class="num-ltr">0</span>)</button>
+    </div>
+    <div id="studyGuideGrid" class="units-grid"></div>
+  </section>
+
+  <!-- 9. SPACE COMPANION & 20-BADGE TROPHY ROOM -->
+  <section id="screen-trophies" class="screen">
+    <div class="hero-banner">
+      <div class="hero-info">
+        <h2>🏆 قاعة الأوسمة الـ 20 والروبوت المرافق الفضائي</h2>
+        <p>طور مسبارك الآلي الذكي بالعملات الذهبية واستعرض أوسمة الإتقان التي حققتها عبر وحدات الصف الخامس الابتدائي.</p>
+      </div>
+      <button class="btn btn-primary" onclick="feedCompanion()">⚡ ترقية المسبار الآلي (60 🪙)</button>
+    </div>
+    <div id="companionBox" class="sim-card" style="margin-bottom:16px; text-align:center;"></div>
+    <div id="badgesGrid" class="arcade-grid"></div>
+  </section>
+
+</main>
+
+<!-- Bottom Navigation Bar -->
+<nav class="bottom-nav">
+  <button class="nav-tab active" onclick="switchScreen('screen-map', this)"><span class="ico">🗺️</span><span>الخريطة (20)</span></button>
+  <button class="nav-tab" onclick="switchScreen('screen-drills', this)"><span class="ico">⚡</span><span>مولد التمارين</span></button>
+  <button class="nav-tab" onclick="switchScreen('screen-exams', this)"><span class="ico">📜</span><span>الاختبارات والشهادات</span></button>
+  <button class="nav-tab" onclick="switchScreen('screen-arcade', this)"><span class="ico">🎮</span><span>صالة الألعاب (8)</span></button>
+  <button class="nav-tab" onclick="switchScreen('screen-lab', this)"><span class="ico">🧮</span><span>مختبر المحاكاة (4)</span></button>
+  <button class="nav-tab" onclick="switchScreen('screen-boss', this)"><span class="ico">👾</span><span>ساحة الزعماء</span></button>
+  <button class="nav-tab" onclick="switchScreen('screen-guide', this)"><span class="ico">📚</span><span>الموسوعة وأخطائي</span></button>
+  <button class="nav-tab" onclick="switchScreen('screen-trophies', this)"><span class="ico">🏆</span><span>الأوسمة والمسبار</span></button>
+</nav>
+
+<script>
+/* ============================================================================
+   1. PLATFORM INTEGRATION, SESSION ISOLATION & POSTMESSAGE PROTOCOL (GRADE 5)
+   ============================================================================ */
+window.__KHOLI_ACTIVE_STUDENT_ID = "guest_g5";
+window.__KHOLI_SESSION_TOKEN = window.__KHOLI_SESSION_TOKEN || ("g5_tok_" + Math.random().toString(36).slice(2));
+
+function scopedKey(base) {
+  return "kholi_g5_2027_" + (window.__KHOLI_ACTIVE_STUDENT_ID || "guest_g5") + "_" + base;
+}
+
+const DEFAULT_STATE = {
+  studentName: "قائد الفضاء والخوارزميات",
+  avatarIdx: 0,
+  themeIdx: 0,
+  stars: 0,
+  coins: 200,
+  streak: 0,
+  companionLevel: 1,
+  unitProgress: {},
+  examScores: {},
+  mistakes: [],
+  customQuestions: []
+};
+
+let STATE = loadState();
+const AVATARS = ["🚀", "👨‍🚀", "🛸", "🛰️", "🤖", "🌌", "👑"];
+const THEMES = ["deep-cosmos", "quantum-violet", "solar-amber", "daylight-station"];
+let soundEnabled = true;
+
+function loadState() {
+  try {
+    const raw = localStorage.getItem(scopedKey("state"));
+    if (raw) return Object.assign({}, DEFAULT_STATE, JSON.parse(raw));
+  } catch (e) {}
+  return JSON.parse(JSON.stringify(DEFAULT_STATE));
+}
+
+function saveState() {
+  try {
+    localStorage.setItem(scopedKey("state"), JSON.stringify(STATE));
+  } catch (e) {}
+  updateHudUI();
+}
+
+function sendKholiScoreUpdate(opts) {
+  const starsVal = Math.max(0, Math.min(500, Math.round(Number(opts.stars) || 12)));
+  const coinsVal = Math.max(0, Math.min(25000, Math.round(Number(opts.coins) || 30)));
+  const payload = {
+    type: "KHOLI_SCORE_UPDATE",
+    sessionToken: window.__KHOLI_SESSION_TOKEN,
+    eventId: "g5_ev_" + Date.now() + "_" + Math.random().toString(36).slice(2, 7),
+    grade: "الصف الخامس الابتدائي",
+    gradeKey: "g5",
+    term: opts.term || "term1",
+    unitId: opts.unitId || "g5_u1",
+    lessonId: opts.lessonId || "g5_u1_l1",
+    lesson: opts.lesson || "الكسور العشرية حتى الجزء من الألف",
+    stars: starsVal,
+    coins: coinsVal,
+    masteryPct: opts.masteryPct !== undefined ? opts.masteryPct : 96,
+    durationSec: opts.durationSec || 45,
+    evalMode: opts.evalMode || "practice"
+  };
+  try {
+    if (window.parent && window.parent !== window) {
+      window.parent.postMessage(payload, "*");
+    }
+  } catch (e) {}
+}
+
+window.addEventListener("message", function(ev) {
+  const d = ev.data;
+  if (!d || typeof d !== "object") return;
+  if (d.sessionToken) window.__KHOLI_SESSION_TOKEN = d.sessionToken;
+  if (d.type === "KHOLI_SET_STUDENT" || d.type === "KHOLI_INIT_CONTEXT") {
+    if (d.studentId) window.__KHOLI_ACTIVE_STUDENT_ID = String(d.studentId);
+    STATE = loadState();
+    if (d.studentName) STATE.studentName = d.studentName;
+    saveState();
+    renderUnitsGrid();
+  } else if (d.type === "KHOLI_START_UNIT") {
+    const idx = Number(d.unitIndex) || 0;
+    if (UNITS_DATA[idx]) startUnitQuiz(UNITS_DATA[idx].id, false);
+  } else if (d.type === "KHOLI_REDUCED_MOTION") {
+    document.body.classList.toggle("reduced-motion", !!d.reducedMotion);
+  } else if (d.type === "KHOLI_CUSTOM_QUESTIONS" && Array.isArray(d.questions)) {
+    STATE.customQuestions = d.questions;
+    saveState();
+    showToast("✅ تم استلام أسئلة المعلم المخصصة للصف الخامس!");
+  }
+});
+
+/* ============================================================================
+   2. SOUND & SPEECH ENGINE (WEB AUDIO SYNTHESIS + ARABIC TTS)
+   ============================================================================ */
+let audioCtx = null;
+function playTone(freq, dur, type = "sine") {
+  if (!soundEnabled) return;
+  try {
+    if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    const osc = audioCtx.createOscillator();
+    const gain = audioCtx.createGain();
+    osc.type = type;
+    osc.frequency.value = freq;
+    gain.gain.setValueAtTime(0.12, audioCtx.currentTime);
+    gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + dur);
+    osc.connect(gain);
+    gain.connect(audioCtx.destination);
+    osc.start();
+    osc.stop(audioCtx.currentTime + dur);
+  } catch (e) {}
+}
+function sfxCorrect() { playTone(587, 0.11, "triangle"); setTimeout(() => playTone(740, 0.13, "triangle"), 105); setTimeout(() => playTone(880, 0.2, "triangle"), 210); }
+function sfxWrong() { playTone(210, 0.2, "sawtooth"); setTimeout(() => playTone(155, 0.26, "sawtooth"), 160); }
+function sfxWin() { [587, 740, 880, 1174].forEach((f, i) => setTimeout(() => playTone(f, 0.18, "triangle"), i * 110)); }
+
+function toggleSound() {
+  soundEnabled = !soundEnabled;
+  document.getElementById("soundBtn").textContent = soundEnabled ? "🔊 صوت" : "🔇 صامت";
+}
+function speakText(txt) {
+  if (!soundEnabled || !("speechSynthesis" in window)) return;
+  try {
+    window.speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(txt);
+    u.lang = "ar-EG";
+    u.rate = 0.96;
+    window.speechSynthesis.speak(u);
+  } catch (e) {}
+}
+
+function showToast(msg) {
+  const el = document.getElementById("toastMsg");
+  el.textContent = msg;
+  el.style.display = "block";
+  clearTimeout(window.__toastTimer);
+  window.__toastTimer = setTimeout(() => { el.style.display = "none"; }, 2800);
+}
+
+function getRankTitle(stars) {
+  if (stars >= 700) return "👑 أدميرال المجرة والخوارزميات";
+  if (stars >= 450) return "🌌 قائد الهندسة الإحداثية والحجوم";
+  if (stars >= 250) return "🚀 رائد الكسور والعوامل الأولية";
+  if (stars >= 100) return "🛸 مستكشف الأجزاء من الألف";
+  return "🛰️ ملاح فضائي ناشئ";
+}
+
+function updateHudUI() {
+  document.getElementById("studentNameHud").textContent = STATE.studentName;
+  document.getElementById("avatarOrb").textContent = AVATARS[STATE.avatarIdx % AVATARS.length];
+  document.getElementById("hudStars").textContent = STATE.stars;
+  document.getElementById("hudCoins").textContent = STATE.coins;
+  document.getElementById("hudStreak").textContent = STATE.streak;
+  document.getElementById("rankBadge").textContent = getRankTitle(STATE.stars);
+  const mc = document.getElementById("mistakesCountBadge");
+  if (mc) mc.textContent = STATE.mistakes.length;
+}
+function cycleAvatar() { STATE.avatarIdx = (STATE.avatarIdx + 1) % AVATARS.length; saveState(); }
+function cycleTheme() {
+  STATE.themeIdx = (STATE.themeIdx + 1) % THEMES.length;
+  document.documentElement.setAttribute("data-theme", THEMES[STATE.themeIdx]);
+  saveState();
+}
+
+/* ============================================================================
+   3. COMPLETE 20-UNIT CURRICULUM DATABASE FOR GRADE 5 (160 CURATED QUESTIONS!)
+   ============================================================================ */
+const UNITS_DATA = [
+  {
+    id: "g5_u1", code: "U1", cat: "math1", term: "term1", icon: "🔢",
+    title: "الوحدة 1 (مفهوم 1): القيمة المكانية للكسور العشرية حتى الجزء من الألف (0.001)",
+    desc: "الأجزاء من الألف، تغير القيمة المكانية بالضرب والقسمة على 10، الصيغ الممتدة، والمقارنة والتقريب.",
+    summary: "الجزء من الألف = 0.001 = 1/1000. عند الضرب في 10 تتحرك الأرقام خانة لليسار (أو العلامة العشرية خانة لليمين) وتزداد القيمة 10 أضعاف.",
+    questions: [
+      { q: "ما القيمة المكانية للرقم 8 في العدد العشري 45.368؟", opts: ["جزء من ألف", "جزء من مائة", "جزء من عشرة", "آحاد"], ans: 0, exp: "بعد العلامة العشرية: 3 جزء من عشرة، 6 جزء من مائة، و 8 في خانة الجزء من ألف.", visual: { type: "dec_pv", intPart: "45", decPart: "368", highlightDecIdx: 2 } },
+      { q: "ما قيمة الرقم 6 في العدد العشري 19.462؟", opts: ["0.06", "0.6", "0.006", "60"], ans: 0, exp: "الرقم 6 يقع في خانة الجزء من مائة فقيمته = 0.06." },
+      { q: "اكتب العدد (9 و 23 جزءاً من ألف) بالصيغة القياسية:", opts: ["9.023", "9.23", "9.230", "0.923"], ans: 0, exp: "23 جزءاً من ألف تتطلب 3 خانات عشرية فنضع صفراً في خانة الجزء من عشرة: 9.023." },
+      { q: "ما الصيغة الممتدة الصحيحة للعدد 7.405؟", opts: ["7 + 0.4 + 0.005", "7 + 0.4 + 0.05", "7 + 0.04 + 0.005", "70 + 4 + 0.5"], ans: 0, exp: "7 في الآحاد + 0.4 في الجزء من عشرة + 0.005 في الجزء من ألف." },
+      { q: "قارن بين العددين العشريين: 4.509 و 4.51", opts: ["4.51 > 4.509", "4.51 < 4.509", "4.51 = 4.509", "لا يمكن المقارنة"], ans: 0, exp: "4.51 تكافئ 4.510، وبمقارنة الأجزاء من ألف: 510 أكبر من 509." },
+      { q: "قرب العدد العشري 18.746 لأقرب جزء من مائة (1/100):", opts: ["18.75", "18.74", "18.70", "18.80"], ans: 0, exp: "خانة الجزء من مائة فيها 4 وعلى يمينها 6 (كريمة ≥ 5) فتصبح 18.75." },
+      { q: "عند قسمة العدد 65.4 على 10، فإن قيمة الرقم 5 تتغير من 5 إلى:", opts: ["0.5", "50", "0.05", "500"], ans: 0, exp: "بالقسمة على 10 يتحرك الرقم 5 من خانة الآحاد إلى خانة الجزء من عشرة (0.5)." },
+      { q: "كم جزءاً من ألف يوجد في الكسر العشري 0.35؟", opts: ["350 جزءاً من ألف", "35 جزءاً من ألف", "3.5 أجزاء", "3,500 جزء"], ans: 0, exp: "0.35 تكافئ 0.350 أي 350/1000 (350 جزءاً من ألف)." }
+    ]
+  },
+  {
+    id: "g5_u2", code: "U2", cat: "math1", term: "term1", icon: "➕",
+    title: "الوحدة 1 (مفهوم 2): جمع وطرح الكسور العشرية وتقديرها",
+    desc: "تقدير مجموع وفرق الكسور العشرية (الأعداد المميزة 0, 0.5, 1 والتقريب)، والجمع والطرح حتى جزء من الألف.",
+    summary: "قبل جمع أو طرح الكسور العشرية، وازن عدد الخانات العشرية بوضع أصفار على يمين الكسر الأقصر (مثلاً 4.5 تصبح 4.500).",
+    questions: [
+      { q: "أوجد ناتج الجمع: 14.325 + 5.675 =", opts: ["20", "19.9", "20.1", "19.99"], ans: 0, exp: "0.325 + 0.675 = 1.000، ومع 14 + 5 = 19 يصبح المجموع 20 صحيحاً.", visual: { type: "vmath_dec", op: "+", a: "14.325", b: " 5.675" } },
+      { q: "أوجد ناتج الطرح: 9.4 - 3.125 =", opts: ["6.275", "6.325", "6.285", "5.275"], ans: 0, exp: "نوازن الخانات فتصبح 9.400 - 3.125 = 6.275.", visual: { type: "vmath_dec", op: "-", a: "9.400", b: "3.125" } },
+      { q: "قدر ناتج الجمع (0.92 + 1.48) باستخدام استراتيجية الأعداد العشرية المميزة (0 , 0.5 , 1):", opts: ["2.5 (لأن 1 + 1.5 = 2.5)", "2.0", "3.0", "1.5"], ans: 0, exp: "0.92 قريبة من 1، و 1.48 قريبة من 1.5، ومجموعهما = 2.5." },
+      { q: "ما العدد المميز الأقرب للكسر العشري 0.08؟", opts: ["0", "0.5", "1", "1.5"], ans: 0, exp: "0.08 قريبة جداً من الصفر (0)." },
+      { q: "اشترى مازن كتاباً بسعر 45.75 جنيهاً وقلماً بسعر 14.25 جنيهاً، كم دفع للبائع؟", opts: ["60 جنيهاً", "59.5 جنيهاً", "60.5 جنيهاً", "50 جنيهاً"], ans: 0, exp: "45.75 + 14.25 = 60.00 جنيهاً." },
+      { q: "أوجد ناتج: 10 - 4.35 =", opts: ["5.65", "6.65", "5.75", "6.35"], ans: 0, exp: "10.00 - 4.35 = 5.65." },
+      { q: "قدر ناتج (8.64 - 3.21) بالتقريب لأقرب جزء من عشرة:", opts: ["5.4 (لأن 8.6 - 3.2 = 5.4)", "5.5", "6.0", "5.0"], ans: 0, exp: "8.64 تقرب إلى 8.6، و 3.21 تقرب إلى 3.2، والفرق = 5.4." },
+      { q: "سبيكتان من الذهب كتلة الأولى 12.408 g وكتلة الثانية 15.192 g، ما مجموع كتلتيهما؟", opts: ["27.6 g", "27.5 g", "26.6 g", "28.6 g"], ans: 0, exp: "12.408 + 15.192 = 27.600 = 27.6 g." }
+    ]
+  },
+  {
+    id: "g5_u3", code: "U3", cat: "math1", term: "term1", icon: "⚖️",
+    title: "الوحدة 2 (مفهوم 1): التعبيرات الرياضية والمعادلات والمتغيرات",
+    desc: "التمييز بين التعبير الرياضي والمعادلة، حل المعادلات العشرية، واستخدام النموذج الشريطي لإيجاد المجهول.",
+    summary: "المعادلة جملة رياضية تحتوي على علامة تساوي (=) مثل x + 3.5 = 8، بينما التعبير الرياضي لا يحتوي على علامة (=).",
+    questions: [
+      { q: "في النموذج الشريطي العشري المقابل: إذا كان الكل = 15.8 وأحد الجزأين = 6.3، فما قيمة المتغير x؟", opts: ["9.5", "22.1", "9.3", "8.5"], ans: 0, exp: "x يمثل جزءاً، إذن نطرح: x = 15.8 - 6.3 = 9.5.", visual: { type: "bar_model_dec", whole: "15.8", part1: "6.3", part2: "x" } },
+      { q: "أي مما يلي يمثل (معادلة رياضية)؟", opts: ["y + 4.25 = 10.5", "14.8 - 3.2", "x + 7.45", "أطول من نهر النيل"], ans: 0, exp: "المعادلة يجب أن تتضمن علامة يساوي (=) بين طرفين." },
+      { q: "حل المعادلة: m - 4.75 = 5.25", opts: ["10", "0.5", "9.5", "10.5"], ans: 0, exp: "المطروح منه m هو الكل، إذن m = 4.75 + 5.25 = 10.", visual: { type: "bar_model_dec", whole: "m", part1: "4.75", part2: "5.25" } },
+      { q: "إذا كان 12.4 + n = 20، فما قيمة المتغير n؟", opts: ["7.6", "8.6", "7.4", "32.4"], ans: 0, exp: "n = 20.0 - 12.4 = 7.6." },
+      { q: "في المعادلة: a = 3.14 + 2.86، ماذا يمثل المتغير a في النموذج الشريطي؟", opts: ["يمثل الكل (المجموع)", "يمثل الجزء الأصغر", "يمثل الفرق", "يمثل عامل الضرب"], ans: 0, exp: "لأن a يساوي مجموع العددين فهو يمثل الكل." },
+      { q: "أي معادلة تعبر عن الموقف: (اشترت سارة فاكهة بـ 25.5 جنيهاً وخضروات بـ x جنيهاً فدفعت إجمالاً 60 جنيهاً)؟", opts: ["25.5 + x = 60", "x - 25.5 = 60", "25.5 - x = 60", "60 + 25.5 = x"], ans: 0, exp: "مجموع ما اشترته = 60، فتكون المعادلة 25.5 + x = 60." },
+      { q: "أوجد قيمة k في المعادلة: 9.85 - k = 4.35", opts: ["5.5", "14.2", "5.3", "4.5"], ans: 0, exp: "k = 9.85 - 4.35 = 5.50 = 5.5." },
+      { q: "إذا كانت x = 2.5 و y = 3.75، فما قيمة التعبير الرياضي (x + y)؟", opts: ["6.25", "5.25", "6.75", "1.25"], ans: 0, exp: "2.50 + 3.75 = 6.25." }
+    ]
+  },
+  {
+    id: "g5_u4", code: "U4", cat: "math1", term: "term1", icon: "🌳",
+    title: "الوحدة 2 (مفهوم 2): العوامل الأولية و(ع.م.أ GCF) و(م.م.أ LCM)",
+    desc: "تحليل العدد إلى عوامله الأولية بشجرة العوامل، إيجاد (ع.م.أ GCF) و(م.م.أ LCM)، والأعداد الأولية فيما بينها.",
+    summary: "لحساب (ع.م.أ GCF) نأخذ العوامل الأولية المشتركة فقط، ولحساب (م.م.أ LCM) نأخذ المشترك وغير المشترك بأكبر تكرار.",
+    questions: [
+      { q: "انظر إلى شجرة العوامل الأولية: ما العدد الذي عوامله الأولية هي (2 × 2 × 3 × 5)؟", opts: ["60", "30", "45", "50"], ans: 0, exp: "2 × 2 = 4، و 4 × 3 = 12، و 12 × 5 = 60.", visual: { type: "factor_tree", num: 60, f1: 6, f2: 10, p: [2, 3, 2, 5] } },
+      { q: "أوجد العامل المشترك الأكبر (ع.م.أ GCF) والمضاعف المشترك الأصغر (م.م.أ LCM) للعددين 8 و 12:", opts: ["ع.م.أ = 4 ، م.م.أ = 24", "ع.م.أ = 2 ، م.م.أ = 48", "ع.م.أ = 6 ، م.م.أ = 24", "ع.م.أ = 4 ، م.م.أ = 12"], ans: 0, exp: "8 = 2×2×2 و 12 = 2×2×3؛ المشترك (ع.م.أ) = 2×2 = 4، و(م.م.أ) = 2×2×2×3 = 24." },
+      { q: "ما العامل المشترك الأكبر (ع.م.أ) لأي عددين أوليين (مثل 5 و 7)؟", opts: ["1", "0", "35", "2"], ans: 0, exp: "الأعداد الأولية فيما بينها لا تشترك إلا في العامل 1، ومضاعفها المشترك الأصغر هو حاصل ضربهما (35)." },
+      { q: "حلل العدد 36 إلى عوامله الأولية:", opts: ["2 × 2 × 3 × 3", "4 × 9", "2 × 3 × 6", "2 × 2 × 9"], ans: 0, exp: "في التحليل للعوامل الأولية يجب أن تكون جميع الأعداد أولية: 2 × 2 × 3 × 3 = 36." },
+      { q: "ما المضاعف المشترك الأصغر (م.م.أ LCM) للعددين 6 و 9؟", opts: ["18", "3", "54", "27"], ans: 0, exp: "مضاعفات 6: (6, 12, 18...) ومضاعفات 9: (9, 18...)، أصغر مضاعف مشترك غير الصفر هو 18." },
+      { q: "منبهان يدق الأول كل 4 ساعات ويدق الثاني كل 6 ساعات، بعد كم ساعة يدقان معاً لأول مرة؟", opts: ["بعد 12 ساعة (م.م.أ)", "بعد ساعتين (ع.م.أ)", "بعد 24 ساعة", "بعد 10 ساعات"], ans: 0, exp: "التقاء الأحداث الدورية يتطلب حساب (م.م.أ LCM) للعددين 4 و 6 وهو 12." },
+      { q: "يريد معلم توزيع 18 قلماً و 24 كراسة في أكبر عدد ممكن من الحقائب المتماثلة، فكم حقيبة يمكنه تكوينها؟", opts: ["6 حقائب (ع.م.أ)", "3 حقائب", "12 حقيبة", "8 حقائب"], ans: 0, exp: "التقسيم لأكبر عدد من المجموعات المتساوية يتطلب حساب (ع.م.أ GCF) للعددين 18 و 24 وهو 6." },
+      { q: "إذا كان 15 = 3 × 5 و 20 = 2 × 2 × 5، فما قيمة (م.م.أ LCM) للعددين؟", opts: ["60", "5", "30", "120"], ans: 0, exp: "م.م.أ = 2 × 2 × 3 × 5 = 60." }
+    ]
+  },
+  {
+    id: "g5_u5", code: "U5", cat: "math1", term: "term1", icon: "🟩",
+    title: "الوحدة 3: الضرب في عدد مكون من رقمين (نموذج المساحة والخوارزمية)",
+    desc: "الضرب باستخدام نموذج مساحة المستطيل، خاصية التوزيع، والخوارزمية المعيارية لضرب 3 أو 4 أرقام في رقمين.",
+    summary: "في نموذج مساحة المستطيل: نحلل كل عدد بحسب القيمة المكانية لأرقامه، نضرب كل خلية، ثم نجمع النواتج الجزئية.",
+    questions: [
+      { q: "باستخدام نموذج مساحة المستطيل المقابل، أوجد ناتج: 45 × 23 =", opts: ["1,035", "935", "1,025", "1,135"], ans: 0, exp: "800 + 100 + 120 + 15 = 1,035.", visual: { type: "area_model", a1: 40, a2: 5, b1: 20, b2: 3 } },
+      { q: "ما التعبير الذي يمثل خاصية التوزيع لحساب: 36 × 14؟", opts: ["(30×10) + (30×4) + (6×10) + (6×4)", "(30+10) × (6+4)", "(36×10) + 4", "(30×6) + (10×4)"], ans: 0, exp: "نحلل 36 إلى (30+6) و 14 إلى (10+4) ونوزع الضرب." },
+      { q: "أوجد ناتج الضرب بالخوارزمية المعيارية: 125 × 24 =", opts: ["3,000", "2,400", "3,200", "2,800"], ans: 0, exp: "125 × 4 = 500، و 125 × 20 = 2,500، والمجموع = 3,000." },
+      { q: "توفر مدرسة 1,250 جنيهاً شهرياً، فكم جنيهاً توفره في سنة كاملة (12 شهراً)؟", opts: ["15,000 جنيهاً", "12,500 جنيهاً", "14,000 جنيهاً", "16,000 جنيهاً"], ans: 0, exp: "1,250 × 12 = 15,000 جنيهاً." },
+      { q: "قدر ناتج الضرب (48 × 32) بتقريب كل عامل لأقرب عشرة:", opts: ["1,500 (50 × 30)", "1,200 (40 × 30)", "1,600 (40 × 40)", "2,000"], ans: 0, exp: "48 تقرب إلى 50، و 32 تقرب إلى 30، و 50 × 30 = 1,500." },
+      { q: "أوجد ناتج: 204 × 15 =", opts: ["3,060", "3,600", "2,060", "3,040"], ans: 0, exp: "(200 × 15) + (4 × 15) = 3,000 + 60 = 3,060." },
+      { q: "مصنع ينتج 350 عبوة يومياً، كم عبوة ينتجها في 30 يوماً؟", opts: ["10,500 عبوة", "1,050 عبوة", "9,500 عبوة", "11,500 عبوة"], ans: 0, exp: "350 × 30 = 10,500 عبوة." },
+      { q: "إذا كان 64 × 25 = 1,600، فما ناتج 64 × 26؟", opts: ["1,664", "1,625", "1,650", "1,700"], ans: 0, exp: "يزداد الناتج بمقدار 64 واحدة: 1,600 + 64 = 1,664." }
+    ]
+  },
+  {
+    id: "g5_u6", code: "U6", cat: "math1", term: "term1", icon: "➗",
+    title: "الوحدة 4: القسمة على عدد مكون من رقمين والخوارزمية المعيارية",
+    desc: "القسمة بنموذج مساحة المستطيل، التجزئة، الخوارزمية المعيارية للقسمة المطولة على رقمين، والتحقق بالضرب.",
+    summary: "المقسوم = (المقسوم عليه × خارج القسمة) + الباقي. في القسمة المطولة نتبع الخطوات: (اقسم ÷ ، اضرب × ، اطرح - ، أنزل الرقم التالي).",
+    questions: [
+      { q: "أوجد خارج القسمة: 1,800 ÷ 15 =", opts: ["120", "150", "110", "130"], ans: 0, exp: "لأن 15 × 12 = 180، فإن 1,800 ÷ 15 = 120." },
+      { q: "إذا كان خارج قسمة عدد على 24 هو 15 والباقي 6، فما هو المقسوم؟", opts: ["366", "360", "354", "376"], ans: 0, exp: "المقسوم = (24 × 15) + 6 = 360 + 6 = 366." },
+      { q: "أوجد ناتج القسمة: 576 ÷ 18 =", opts: ["32", "28", "34", "36"], ans: 0, exp: "18 × 30 = 540، والباقي 36 ÷ 18 = 2، إذن خارج القسمة = 30 + 2 = 32." },
+      { q: "رادت مدرسة توزيع 480 تلميذاً على حافلات تسع كل منها 32 تلميذاً، فكم حافلة تحتاجها المدرسة؟", opts: ["15 حافلة", "14 حافلة", "16 حافلة", "12 حافلة"], ans: 0, exp: "480 ÷ 32 = 15 حافلة." },
+      { q: "ما التقدير الأنسب لعملية القسمة: 2,415 ÷ 39 باستخدام الأعداد المتناغمة؟", opts: ["60 (2,400 ÷ 40)", "50 (2,000 ÷ 40)", "80 (2,400 ÷ 30)", "70"], ans: 0, exp: "نقرب 39 إلى 40 و 2,415 إلى 2,400، و 2,400 ÷ 40 = 60." },
+      { q: "في عملية القسمة: 755 ÷ 25، ما خارج القسمة وما الباقي؟", opts: ["خارج القسمة 30 والباقي 5", "خارج القسمة 31 والباقي 0", "خارج القسمة 30 والباقي 15", "خارج القسمة 25 والباقي 5"], ans: 0, exp: "25 × 30 = 750، والباقي 755 - 750 = 5." },
+      { q: "عند قسمة أي عدد على 19، ما أكبر باقٍ ممكن للقسمة؟", opts: ["18", "19", "20", "1"], ans: 0, exp: "الباقي دائماً أصغر من المقسوم عليه (19)، فأكبر باقٍ صحيح ممكن هو 18." },
+      { q: "أوجد ناتج: 3,636 ÷ 12 =", opts: ["303", "33", "330", "313"], ans: 0, exp: "3,600 ÷ 12 = 300، و 36 ÷ 12 = 3، فالناتج = 303." }
+    ]
+  },
+  {
+    id: "g5_u7", code: "U7", cat: "math1", term: "term1", icon: "🚀",
+    title: "الوحدة 5 (مفهوم 1): ضرب الكسور العشرية والقياسات المترية العشرية",
+    desc: "الضرب في قوى العدد 10 (10, 100, 1000 و 0.1, 0.01, 0.001)، ضرب كسر عشري في كسر عشري، والتحويلات المترية.",
+    summary: "الضرب في 0.1 يكافئ القسمة على 10 (تتحرك العلامة العشرية خانة لليسار). عند ضرب كسرين عشريين نجمع عدد الخانات العشرية في العاملين.",
+    questions: [
+      { q: "أوجد ناتج ضرب: 34.55 × 100 =", opts: ["3,455", "345.5", "0.3455", "34,550"], ans: 0, exp: "عند الضرب في 100 تتحرك العلامة العشرية خانتين لليمين فتصبح 3,455." },
+      { q: "أوجد ناتج ضرب: 425 × 0.01 =", opts: ["4.25", "42.5", "0.425", "42,500"], ans: 0, exp: "الضرب في 0.01 يحرك العلامة العشرية خانتين لليسار فيصبح الناتج 4.25." },
+      { q: "أوجد ناتج ضرب الكسرين العشريين: 0.4 × 0.6 =", opts: ["0.24", "2.4", "0.024", "24"], ans: 0, exp: "4 × 6 = 24، ولدينا خانة عشرية في كل عامل (مجموعهما خانتان) فيكون الناتج 0.24." },
+      { q: "حول القياس المتري بالعلامة العشرية: 750 m = ....... km", opts: ["0.75 km", "7.5 km", "75 km", "0.075 km"], ans: 0, exp: "للتحويل من متر إلى كيلومتر نقسم على 1,000 (أو نضرب في 0.001): 750 × 0.001 = 0.750 = 0.75 km." },
+      { q: "حول: 45 mm = ....... cm", opts: ["4.5 cm", "0.45 cm", "450 cm", "0.045 cm"], ans: 0, exp: "1 cm = 10 mm، إذن 45 ÷ 10 = 4.5 cm." },
+      { q: "اشترت هدى 2.5 kg من التفاح بسعر 30.4 جنيهاً للكيلوجرام الواحد، فما إجمالي الثمن؟", opts: ["76 جنيهاً", "75 جنيهاً", "60.8 جنيهاً", "7.6 جنيهاً"], ans: 0, exp: "2.5 × 30.4 = 76.00 = 76 جنيهاً." },
+      { q: "إذا كان 12 × 15 = 180، فما ناتج 1.2 × 0.15؟", opts: ["0.18 (أو 0.180)", "1.8", "18", "0.018"], ans: 0, exp: "مجموع الخانات العشرية = 1 + 2 = 3 خانات، إذن 0.180 = 0.18." },
+      { q: "زجاجة دواء سعتها 250 mL، كم تبلغ سعتها باللتر (L)؟", opts: ["0.25 L", "2.5 L", "25 L", "0.025 L"], ans: 0, exp: "250 ÷ 1,000 = 0.25 L." }
+    ]
+  },
+  {
+    id: "g5_u8", code: "U8", cat: "math1", term: "term1", icon: "⚡",
+    title: "الوحدة 5 (مفهوم 2) والوحدة 6: قسمة الكسور العشرية، ترتيب العمليات، والأنماط",
+    desc: "القسمة على كسر عشري، القسمة على قوى العدد 10، التعبيرات العددية ذات الأقواس، وتحليل الأنماط العددية.",
+    summary: "لقسمة عدد على كسر عشري (مثل 2.4 ÷ 0.4) نضرب المقسوم والمقسوم عليه في 10 ليصبح المقسوم عليه عدداً صحيحاً: 24 ÷ 4 = 6.",
+    questions: [
+      { q: "أوجد ناتج قسمة الكسور العشرية: 3.6 ÷ 0.4 =", opts: ["9", "0.9", "0.09", "90"], ans: 0, exp: "نضرب الحدين في 10 للتخلص من العلامة في المقسوم عليه: 36 ÷ 4 = 9." },
+      { q: "أوجد ناتج: 45.8 ÷ 0.1 =", opts: ["458", "4.58", "0.458", "4,580"], ans: 0, exp: "القسمة على 0.1 تكافئ الضرب في 10، فتتحرك العلامة خانة لليمين: 458." },
+      { q: "احسب قيمة التعبير العددي: (14.5 - 4.5) × 0.5 + 3 =", opts: ["8", "35", "5.5", "13"], ans: 0, exp: "الأقواس أولاً: 14.5 - 4.5 = 10، ثم الضرب: 10 × 0.5 = 5، ثم الجمع: 5 + 3 = 8.", visual: { type: "order_chain", expr: "(14.5 - 4.5) × 0.5 + 3" } },
+      { q: "أوجد ناتج: 0.48 ÷ 0.06 =", opts: ["8", "0.8", "80", "0.08"], ans: 0, exp: "نضرب المقسوم والمقسوم عليه في 100 فتصبح: 48 ÷ 6 = 8." },
+      { q: "ما العدد التالي وقاعدة النمط في المتتابعة: (1.5 , 3.0 , 4.5 , 6.0 , .......)؟", opts: ["7.5 (القاعدة: n + 1.5)", "7.0 (القاعدة: n + 1)", "12.0 (القاعدة: n × 2)", "8.5"], ans: 0, exp: "كل حد يزيد بمقدار 1.5 عن الحد السابق له، إذن 6.0 + 1.5 = 7.5." },
+      { q: "شريط طوله 4.5 m يراد تقسيمه إلى قطع متساوية طول كل قطعة 0.5 m، كم قطعة تنتج؟", opts: ["9 قطع", "8 قطع", "10 قطع", "4.5 قطع"], ans: 0, exp: "4.5 ÷ 0.5 = 45 ÷ 5 = 9 قطع." },
+      { q: "ما قاعدة النمط للجدول إذا كان المدخل (x = 4) يعطي المخرج (y = 12)، والمدخل (x = 7) يعطي (y = 21)؟", opts: ["x × 3", "x + 8", "x ÷ 3", "x × 4"], ans: 0, exp: "4 × 3 = 12 و 7 × 3 = 21، فالقاعدة هي الضرب في 3." },
+      { q: "أوجد قيمة: [20 - (3.5 + 6.5)] ÷ 0.2 =", opts: ["50", "5", "2", "100"], ans: 0, exp: "داخل القوس: 3.5 + 6.5 = 10، ثم 20 - 10 = 10، ثم 10 ÷ 0.2 = 100 ÷ 2 = 50." }
+    ]
+  },
+  {
+    id: "g5_u9", code: "U9", cat: "math2", term: "term2", icon: "🍕",
+    title: "الوحدة 7 (ترم 2): جمع وطرح الكسور الاعتيادية غير متحدة المقام",
+    desc: "استخدام (م.م.أ LCM) لتوحيد المقامات، التقدير بالكسور المرجعية (0 , 1/2 , 1)، وجمع وطرح الكسور غير متحدة المقام.",
+    summary: "لجمع أو طرح كسرين مختلفين في المقام: نوجد (م.م.أ LCM) للمقامين، نحول الكسرين إلى كسرين متكافئين بنفس المقام، ثم نجمع أو نطرح البسطين.",
+    questions: [
+      { q: "أوجد ناتج جمع الكسرين غير متحدي المقام: 1/3 + 1/4 =", opts: ["7/12", "2/7", "2/12", "5/12"], ans: 0, exp: "م.م.أ للمقامين 3 و 4 هو 12: الكسران يصبحان 4/12 + 3/12 = 7/12.", visual: { type: "frac_lcm", f1: "1/3 = 4/12", f2: "1/4 = 3/12", res: "7/12" } },
+      { q: "أوجد ناتج الطرح في أبسط صورة: 5/6 - 1/3 =", opts: ["1/2 (أو 3/6)", "4/3", "4/6", "2/3"], ans: 0, exp: "نوحد المقام على 6: 1/3 = 2/6، ثم 5/6 - 2/6 = 3/6 = 1/2." },
+      { q: "ما أصغر مقام مشترك (م.م.أ) للكسرين 3/8 و 5/12؟", opts: ["24", "96", "16", "4"], ans: 0, exp: "م.م.أ للعددين 8 و 12 هو 24." },
+      { q: "قدر ناتج الجمع (7/8 + 4/9) باستخدام الكسور المرجعية (0 , 1/2 , 1):", opts: ["1 1/2 (لأن 1 + 1/2 = 1 1/2)", "1", "2", "1/2"], ans: 0, exp: "7/8 قريب جداً من 1، و 4/9 قريب جداً من 1/2، فالتقدير = 1 1/2." },
+      { q: "أوجد ناتج: 2/5 + 3/10 =", opts: ["7/10", "5/15", "1/2", "4/5"], ans: 0, exp: "2/5 = 4/10، إذن 4/10 + 3/10 = 7/10." },
+      { q: "أوجد ناتج: 3/4 - 2/5 =", opts: ["7/20", "1/20", "1/4", "9/20"], ans: 0, exp: "م.م.أ للمقامين = 20: 15/20 - 8/20 = 7/20." },
+      { q: "قرأ أحمد 1/4 الكتاب يوم السبت و 3/8 الكتاب يوم الأحد، ما الكسر الذي يمثل ما قرأه في اليومين؟", opts: ["5/8", "4/12", "1/2", "7/8"], ans: 0, exp: "1/4 = 2/8، إذن 2/8 + 3/8 = 5/8." },
+      { q: "إذا كان x + 1/6 = 2/3، فما قيمة x في أبسط صورة؟", opts: ["1/2 (أو 3/6)", "1/6", "5/6", "1/3"], ans: 0, exp: "x = 2/3 - 1/6 = 4/6 - 1/6 = 3/6 = 1/2." }
+    ]
+  },
+  {
+    id: "g5_u10", code: "U10", cat: "math2", term: "term2", icon: "🍰",
+    title: "الوحدة 8 (ترم 2): جمع وطرح الأعداد الكسرية غير متحدة المقام",
+    desc: "جمع وطرح الأعداد الكسرية بتوحيد المقامات، إعادة التسمية (الاستلاف) عند الطرح، وحل المعادلات الكسرية.",
+    summary: "عند طرح 4 1/5 - 1 3/5: الكسر 1/5 أصغر من 3/5 فنعيد تسمية 4 1/5 باستلاف 1 (أي 5/5) ليصبح 3 6/5 ثم نطرح: 2 3/5.",
+    questions: [
+      { q: "أوجد ناتج جمع العددين الكسريين: 2 1/2 + 3 1/4 =", opts: ["5 3/4", "5 2/6", "6 1/4", "5 1/2"], ans: 0, exp: "نوحد المقامات: 2 2/4 + 3 1/4 = 5 3/4." },
+      { q: "أوجد ناتج الطرح (مع إعادة التسمية): 5 1/4 - 2 3/4 =", opts: ["2 1/2 (أو 2 2/4)", "3 2/4", "2 3/4", "3 1/2"], ans: 0, exp: "نستلف 1 من الـ 5 فتصبح 4 5/4، ثم 4 5/4 - 2 3/4 = 2 2/4 = 2 1/2." },
+      { q: "أوجد ناتج: 3 2/3 + 1 1/2 =", opts: ["5 1/6", "4 3/5", "4 5/6", "5 2/6"], ans: 0, exp: "3 4/6 + 1 3/6 = 4 7/6 = 5 1/6." },
+      { q: "حل المعادلة الكسرية: k - 1 1/3 = 2 1/6", opts: ["3 1/2 (أو 3 3/6)", "1 1/6", "3 1/6", "4 1/2"], ans: 0, exp: "k = 2 1/6 + 1 2/6 = 3 3/6 = 3 1/2." },
+      { q: "حول العدد الكسري 4 3/8 إلى عدد كسري مكافئ بعد استلاف 1 من العدد الصحيح:", opts: ["3 11/8", "3 8/8", "3 4/8", "4 11/8"], ans: 0, exp: "نأخذ 1 من 4 فيبقى 3، ونضيف 8/8 إلى 3/8 فتصبح 11/8 أي 3 11/8." },
+      { q: "لدى خباز 6 kg من الدقيق، استخدم منها 2 2/5 kg، كم كيلوجراماً تبقى لديه؟", opts: ["3 3/5 kg", "4 3/5 kg", "4 2/5 kg", "3 2/5 kg"], ans: 0, exp: "نكتب 6 على صورة 5 5/5، ثم 5 5/5 - 2 2/5 = 3 3/5 kg." },
+      { q: "حول ساعتين و 20 دقيقة (2 ساعة و 20 دقيقة) إلى عدد كسري بالساعات:", opts: ["2 1/3 ساعة", "2 1/5 ساعة", "2 1/4 ساعة", "2 2/5 ساعة"], ans: 0, exp: "20 دقيقة من 60 دقيقة = 20/60 = 1/3 ساعة، إذن 2 1/3 ساعة." },
+      { q: "أوجد ناتج: 4 5/6 - 1 1/2 =", opts: ["3 1/3 (أو 3 2/6)", "3 4/4", "3 2/3", "2 1/3"], ans: 0, exp: "4 5/6 - 1 3/6 = 3 2/6 = 3 1/3." }
+    ]
+  },
+  {
+    id: "g5_u11", code: "U11", cat: "math2", term: "term2", icon: "✖️",
+    title: "الوحدة 9 (مفهوم 1): ضرب الكسور الاعتيادية والأعداد الكسرية",
+    desc: "ضرب كسر اعتيادي في كسر اعتيادي، الاختصار والتبسيط قبل الضرب، وضرب الأعداد الكسرية.",
+    summary: "لضرب كسرين اعتياديين: نضرب (البسط × البسط) و(المقام × المقام). ولضرب الأعداد الكسرية نحولها أولاً إلى كسور غير فعلية.",
+    questions: [
+      { q: "أوجد ناتج الضرب في أبسط صورة: 2/3 × 3/5 =", opts: ["2/5", "6/8", "5/15", "3/5"], ans: 0, exp: "نختصر 3 في البسط مع 3 في المقام فيتبقى 2/5." },
+      { q: "أوجد ناتج ضرب العددين الكسريين: 1 1/2 × 2 2/3 =", opts: ["4", "2 2/6", "3 1/2", "5"], ans: 0, exp: "نحول لكسور غير فعلية: 3/2 × 8/3 = 24/6 = 4." },
+      { q: "مستطيل طوله 3/4 m وعرضه 2/3 m، ما مساحته؟", opts: ["1/2 m² (أو 6/12 m²)", "5/7 m²", "1/4 m²", "5/12 m²"], ans: 0, exp: "المساحة = الطول × العرض = 3/4 × 2/3 = 6/12 = 1/2 m²." },
+      { q: "أوجد قيمة: 3/8 × 16 =", opts: ["6", "4", "8", "12"], ans: 0, exp: "(3 × 16) ÷ 8 = 3 × 2 = 6." },
+      { q: "عند ضرب العدد 10 في كسر حقيقي أصغر من الواحد (مثل 3/5)، فإن الناتج يكون:", opts: ["أصغر من 10 (يساوي 6)", "أكبر من 10", "يساوي 10", "يساوي صفراً"], ans: 0, exp: "الضرب في كسر حقيقي (< 1) يجعل الناتج أصغر من العدد الأصلي." },
+      { q: "تحتاج وصفة كعكة إلى 2 1/4 كوب من السكر، كم كوباً نحتاج لعمل ضعفي الوصفة (× 2)؟", opts: ["4 1/2 كوب", "4 1/4 كوب", "2 2/4 كوب", "5 أكواب"], ans: 0, exp: "9/4 × 2 = 18/4 = 9/2 = 4 1/2 كوب." },
+      { q: "أوجد ناتج: 4/7 × 7/4 =", opts: ["1", "0", "16/49", "8/11"], ans: 0, exp: "حاصل ضرب أي كسر في مقلوبه = 1 صحيح (28/28 = 1)." },
+      { q: "أوجد ناتج: 5/9 × 3/10 في أبسط صورة:", opts: ["1/6", "15/90", "1/3", "2/9"], ans: 0, exp: "بالاختصار: (5÷5=1 و 10÷5=2) و (3÷3=1 و 9÷3=3)، فالناتج = 1/(3×2) = 1/6." }
+    ]
+  },
+  {
+    id: "g5_u12", code: "U12", cat: "math2", term: "term2", icon: "➗",
+    title: "الوحدة 9 (مفهوم 2): قسمة كسور الوحدة على الأعداد الصحيحة والعكس",
+    desc: "قسمة كسر وحدة على عدد صحيح (1/3 ÷ 4 = 1/12)، وقسمة عدد صحيح على كسر وحدة (4 ÷ 1/3 = 12)، والمسائل الكلامية.",
+    summary: "قاعدة ذهبية: إذا بدأنا بكسر وحدة (1/a ÷ b) يكون الناتج كسر وحدة أصغر 1/(a×b)؛ وإذا بدأنا بعدد صحيح (b ÷ 1/a) يكون الناتج عدداً صحيحاً كبيراً (b × a).",
+    questions: [
+      { q: "أوجد ناتج قسمة عدد صحيح على كسر وحدة: 5 ÷ 1/4 =", opts: ["20", "1/20", "5/4", "4/5"], ans: 0, exp: "كم ربعاً في 5 وحدات صحيحة؟ 5 × 4 = 20 ربعاً." },
+      { q: "أوجد ناتج قسمة كسر وحدة على عدد صحيح: 1/4 ÷ 5 =", opts: ["1/20", "20", "5/4", "1/9"], ans: 0, exp: "عند تقسيم ربع واحد على 5 أجزاء متساوية ينتج 1/20." },
+      { q: "لدى سيف 3 فطائر يريد تقسيمها إلى أنصاف (1/2)، كم نصف فطيرة يحصل عليها؟", opts: ["6 أنصاف (3 ÷ 1/2 = 6)", "1/6", "1 1/2", "5"], ans: 0, exp: "المقسوم هو 3 فطائر: 3 ÷ 1/2 = 3 × 2 = 6." },
+      { q: "تقاسم 4 أصدقاء بالتساوي نصف (1/2) قالب حلوى، ما الكسر الذي يمثل نصيب كل صديق؟", opts: ["1/8 قالب (1/2 ÷ 4 = 1/8)", "8 قوالب", "1/6 قالب", "2"], ans: 0, exp: "المقسوم هو 1/2 قالب: 1/2 ÷ 4 = 1/8." },
+      { q: "إذا كان 1/5 ÷ k = 1/30، فما قيمة العدد الصحيح k؟", opts: ["6", "5", "25", "1/6"], ans: 0, exp: "1/5 × 1/6 = 1/30، إذن k = 6." },
+      { q: "إذا كان m ÷ 1/7 = 28، فما قيمة العدد الصحيح m؟", opts: ["4", "7", "21", "196"], ans: 0, exp: "4 × 7 = 28، إذن m = 4." },
+      { q: "سلحفاة تقطع 1/2 km في الساعة، كم ساعة تحتاجها لتقطع مسافة 4 km؟", opts: ["8 ساعات", "ساعتان", "1/8 ساعة", "6 ساعات"], ans: 0, exp: "4 ÷ 1/2 = 4 × 2 = 8 ساعات." },
+      { q: "أي التعبيرين أكبر قيمة: (6 ÷ 1/3) أم (1/3 ÷ 6)؟", opts: ["(6 ÷ 1/3) أكبر لأن قيمته = 18 بينما الآخر = 1/18", "(1/3 ÷ 6) أكبر", "التعبيران متساويان", "كلاهما يساوي 2"], ans: 0, exp: "6 ÷ 1/3 = 18، بينما 1/3 ÷ 6 = 1/18." }
+    ]
+  },
+  {
+    id: "g5_u13", code: "U13", cat: "math2", term: "term2", icon: "📡",
+    title: "الوحدة 10 (ترم 2): الهندسة ثنائية الأبعاد والمستوى الإحداثي (x, y)",
+    desc: "خواص الأشكال الرباعية والمثلثات، تمثيل النقاط والأزواج المرتبة (x, y) على المستوى الإحداثي، وحساب المسافات.",
+    summary: "في الزوج المرتب (x, y): نتحرك أولاً أفقياً على محور x من نقطة الأصل (0, 0)، ثم نتحرك رأسياً لأعلى بمقدار y.",
+    questions: [
+      { q: "انظر إلى شبكة المستوى الإحداثي: ما الزوج المرتب (x, y) الذي يمثل موقع المسبار الفضائي P؟", opts: ["(6, 8)", "(8, 6)", "(6, 0)", "(0, 8)"], ans: 0, exp: "الإحداثي الأفقي x = 6 والإحداثي الرأسي y = 8، فالزوج المرتب هو (6, 8).", visual: { type: "coord_plane", x: 6, y: 8 } },
+      { q: "ما إحداثيات نقطة الأصل (Origin) التي يتقاطع عندها المحور الأفقي x والمحور الرأسي y؟", opts: ["(0, 0)", "(1, 1)", "(0, 1)", "(10, 10)"], ans: 0, exp: "نقطة الأصل هي (0, 0)." },
+      { q: "إذا تحركنا من النقطة A(2, 5) إلى النقطة B(9, 5) على المستوى الإحداثي، فكم وحدة تبلغ المسافة بينهما؟", opts: ["7 وحدات", "11 وحدة", "3 وحدات", "5 وحدات"], ans: 0, exp: "الإحداثي y ثابت (5)، فنطرح إحداثيي x: 9 - 2 = 7 وحدات." },
+      { q: "أي النقاط التالية تقع مباشرة على المحور الأفقي (محور x)؟", opts: ["(7, 0)", "(0, 7)", "(7, 7)", "(1, 7)"], ans: 0, exp: "أي نقطة تقع على محور x يكون إحداثيها الصادي y = 0." },
+      { q: "الشكل الرباعي الذي فيه كل ضلعين متقابلين متوازيان ومتساويان وجميع زواياه الـ 4 قائمة (90°) هو:", opts: ["المستطيل (أو المربع)", "شبه المنحرف", "الطائرة الورقية", "المثلث القائم"], ans: 0, exp: "المستطيل والمربع يتميزان بـ 4 زوايا قائمة وأضلاع متقابلة متوازية." },
+      { q: "لماذا يعتبر كل مربع مستطيلاً ومعيناً في نفس الوقت؟", opts: ["لأن زواياه الـ 4 قائمة (كالمستطيل) وأضلاعه الـ 4 متساوية (كالمعين)", "لأنه يحتوي على 3 أضلاع", "لأن له زاوية منفرجة", "لأن فيه ضلعين فقط متوازيين"], ans: 0, exp: "المربع يحقق شرط المستطيل (4 زوايا قائمة) وشرط المعين (4 أضلاع متساوية)." },
+      { q: "مثلث أطوال أضلاعه (7 cm , 7 cm , 7 cm)، ما قياس كل زاوية من زواياه ونوعها؟", opts: ["جميع زواياه حادة (60°)", "به زاوية قائمة (90°)", "به زاوية منفرجة (120°)", "مختلف الأضلاع"], ans: 0, exp: "المثلث متساوي الأضلاع يكون دائماً حاد الزوايا." },
+      { q: "إذا كانت النقاط A(2,2) , B(6,2) , C(6,6) هي ثلاثة رؤوس لمربع، فما إحداثيات الرأس الرابع D؟", opts: ["(2, 6)", "(6, 2)", "(4, 4)", "(2, 4)"], ans: 0, exp: "لإغلاق المربع بطول ضلع 4 وحدات يكون الرأس الرابع هو (2, 6)." }
+    ]
+  },
+  {
+    id: "g5_u14", code: "U14", cat: "math2", term: "term2", icon: "🧊",
+    title: "الوحدة 11 (ترم 2): الحجوم والمجسمات ثلاثية الأبعاد (V = L × W × H)",
+    desc: "خواص المجسمات الهندسية (المكعب، متوازي المستطيلات، المخروط، الأسطوانة، الهرم)، وقانون الحجم والحجوم المركبة.",
+    summary: "حجم متوازي المستطيلات V = الطول L × العرض W × الارتفاع H، أو V = مساحة القاعدة B × الارتفاع h، ويقاس بالوحدة المكعبة (cm³ أو m³).",
+    questions: [
+      { q: "في مجسم متوازي المستطيلات المقابل: إذا كان الطول L = 6 cm والعرض W = 4 cm والارتفاع H = 5 cm، فما حجمه (V)؟", opts: ["120 cm³", "15 cm³", "60 cm³", "100 cm³"], ans: 0, exp: "V = L × W × H = 6 × 4 × 5 = 120 cm³.", visual: { type: "prism_3d", l: 6, w: 4, h: 5 } },
+      { q: "متوازي مستطيلات مساحة قاعدته (B = 35 cm²) وارتفاعه (h = 4 cm)، فما حجمه؟", opts: ["140 cm³", "39 cm³", "70 cm³", "120 cm³"], ans: 0, exp: "الحجم V = B × h = 35 × 4 = 140 cm³." },
+      { q: "مكعب طول حرفه (ضلعه) 5 cm، فما حجمه بالسنتمتر المكعب؟", opts: ["125 cm³", "25 cm³", "15 cm³", "150 cm³"], ans: 0, exp: "حجم المكعب = طول الحرف × نفسه × نفسه = 5 × 5 × 5 = 125 cm³." },
+      { q: "متوازي مستطيلات حجمه 240 cm³، وطوله 10 cm وعرضه 6 cm، فما ارتفاعه (H)؟", opts: ["4 cm", "6 cm", "14 cm", "40 cm"], ans: 0, exp: "مساحة القاعدة = 10 × 6 = 60 cm²، الارتفاع H = 240 ÷ 60 = 4 cm." },
+      { q: "كم عدد الأوجه وعدد الأحرف وعدد الرؤوس في كل من المكعب ومتوازي المستطيلات؟", opts: ["6 أوجه ، 12 حرفاً ، 8 رؤوس", "4 أوجه ، 8 أحرف ، 6 رؤوس", "6 أوجه ، 8 أحرف ، 12 رأساً", "5 أوجه ، 8 أحرف ، 5 رؤوس"], ans: 0, exp: "للمكعب ومتوازي المستطيلات 6 أوجه و 12 حرفاً و 8 رؤوس." },
+      { q: "ما المجسم ثلاثي الأبعاد الذي له قاعدة دائرية واحدة ورأس واحد فقط؟", opts: ["المخروط", "الأسطوانة", "الكرة", "الهرم المربع"], ans: 0, exp: "المخروط له وجه دائري مستوٍ واحد ورأس واحد." },
+      { q: "مجسم مركب مكون من متوازيي مستطيلات: حجم الأول 80 cm³ وحجم الثاني 45 cm³، ما الحجم الكلي؟", opts: ["125 cm³", "35 cm³", "115 cm³", "135 cm³"], ans: 0, exp: "الحجم الكلي للمجسم المركب = مجموع الحجمين = 80 + 45 = 125 cm³." },
+      { q: "كم طبقة أفقية في متوازي مستطيلات حجمه 72 cm³ إذا كانت كل طبقة تتكون من 18 مكعباً؟", opts: ["4 طبقات", "6 طبقات", "3 طبقات", "8 طبقات"], ans: 0, exp: "عدد الطبقات = الحجم الكلي ÷ عدد مكعبات الطبقة الواحدة = 72 ÷ 18 = 4 طبقات." }
+    ]
+  },
+  {
+    id: "g5_u15", code: "U15", cat: "math2", term: "term2", icon: "🥧",
+    title: "الوحدة 12 (ترم 2): القطاعات الدائرية (Pie Charts) وتفسير البيانات",
+    desc: "قراءة وتفسير القطاعات الدائرية، تحويل الكسور الاعتيادية والعشرية إلى قطاعات وزوايا مركزية من 360°.",
+    summary: "مجموع الكسور في القطاع الدائري = 1 صحيح (أو 100%)، ومجموع زوايا القطاعات حول المركز = 360°. ربع الدائرة = 1/4 = 0.25 = 25% = 90°.",
+    questions: [
+      { q: "في مخطط القطاعات الدائرية المقابل لاستطلاع 200 تلميذ: إذا كان قطاع (كرة القدم) يمثل 1/2 الدائرة (0.50)، فكم تلميذاً يفضلون كرة القدم؟", opts: ["100 تلميذ", "50 تلميذاً", "150 تلميذاً", "75 تلميذاً"], ans: 0, exp: "نصف الـ 200 تلميذ = 200 × 1/2 = 100 تلميذ.", visual: { type: "pie_chart" } },
+      { q: "ما الكسر العشري وقياس الزاوية المركزية لقطاع دائري يمثل ربع (1/4) الدائرة؟", opts: ["0.25 وزاويته 90°", "0.50 وزاويته 180°", "0.20 وزاويته 60°", "0.75 وزاويته 270°"], ans: 0, exp: "1/4 = 0.25، وزاويته = 360° ÷ 4 = 90°." },
+      { q: "إذا كانت قطاعات دائرة بيانية مقسمة إلى 4 قطاعات، ثلاثة منها هي (0.35 , 0.25 , 0.20)، فما الكسر العشري للقطاع الرابع؟", opts: ["0.20", "0.30", "0.15", "0.25"], ans: 0, exp: "مجموع القطاعات = 1.00؛ مجموع الثلاثة = 0.80، إذن القطاع الرابع = 1.00 - 0.80 = 0.20." },
+      { q: "ما قياس الزاوية المركزية لقطاع يمثل (1/6) من الدائرة البيانية؟", opts: ["60°", "45°", "30°", "90°"], ans: 0, exp: "360° ÷ 6 = 60°." },
+      { q: "في استبيان شمل 100 طالب، اختار 35 طالباً مادة العلوم، ما الكسر الاعتيادي في أبسط صورة لهذا القطاع؟", opts: ["7/20", "35/10", "3/10", "1/4"], ans: 0, exp: "35/100 وبالتبسيط بالقسمة على 5 بسطاً ومقاماً = 7/20." },
+      { q: "مجموع الكسور الاعتيادية أو العشرية لجميع القطاعات في أي دائرة بيانية يساوي دائماً:", opts: ["1 صحيح", "360", "100", "1/2"], ans: 0, exp: "الدائرة الكاملة تمثل الكل أي 1 صحيح." },
+      { q: "قطاع دائري زاويته المركزية 180°، ما الكسر العشري الذي يمثله؟", opts: ["0.5 (نصف الدائرة)", "0.25", "0.75", "0.18"], ans: 0, exp: "180° / 360° = 1/2 = 0.5." },
+      { q: "إذا كان قطاع السباحة يمثل 1/8 من 160 مشتركاً، فكم عدد المشتركين في السباحة؟", opts: ["20 مشتركاً", "40 مشتركاً", "16 مشتركاً", "25 مشتركاً"], ans: 0, exp: "160 ÷ 8 = 20 مشتركاً." }
+    ]
+  },
+  {
+    id: "g5_u16", code: "U16", cat: "multi", term: "term1", icon: "🌱",
+    title: "الوحدة 16: العلوم (ترم 1) — الأنظمة البيئية، السلاسل الغذائية، وحالات المادة",
+    desc: "احتياجات النبات والبناء الضوئي، الكائنات المنتجة والمستهلكة والمحللة، وحركة الجسيمات والتغيرات الفيزيائية والكيميائية.",
+    summary: "النبات يصنع غذاءه (الجلوكوز) في الأوراق بعملية البناء الضوئي ويطلق الأكسجين. أوعية الخشب تنقل الماء من الجذر للأوراق، وأوعية اللحاء تنقل الغذاء.",
+    questions: [
+      { q: "ما الأوعية التي تنقل الماء والمعادن من الجذور إلى ساق وأوراق النبات؟", opts: ["أوعية الخشب", "أوعية اللحاء", "الثغور الهوائية", "الشعيرات الدموية"], ans: 0, exp: "أوعية الخشب تنقل الماء والاملاح من الجذور للأوراق، بينما اللحاء ينقل الجلوكوز من الأوراق لباقي النبات." },
+      { q: "أي الكائنات التالية تعيد العناصر الغذائية إلى التربة مرة أخرى بعد موت الكائنات الحية؟", opts: ["الكائنات المحللة (مثل الفطريات والبكتيريا)", "الكائنات المنتجة", "المستهلكات الأولية", "الحيوانات المفترسة"], ans: 0, exp: "الكائنات المحللة تحلل البقايا العضوية وتعيد العناصر الغذائية للتربة." },
+      { q: "في أي حالة من حالات المادة تكون الجسيمات متقاربة جداً وتهتز في موضعها ولها شكل وحجم ثابتان؟", opts: ["الحالة الصلبة", "الحالة السائلة", "الحالة الغازية", "حالة البلازما"], ans: 0, exp: "المادة الصلبة جسيماتها مترابطة ولها شكل وحجم محددان." },
+      { q: "أي مما يلي يعد (تغيراً كيميائياً) ينتج عنه مادة جديدة تماماً؟", opts: ["احتراق الورق أو صدأ الحديد", "انصهار الثلج", "تقطيع الفاكهة", "ذوبان الملح في الماء"], ans: 0, exp: "الاحتراق والصدأ يغيران التركيب الكيميائي للمادة." },
+      { q: "ما الغاز الذي يمتصه النبات من الهواء الجوي عبر الثغور للقيام بعملية البناء الضوئي؟", opts: ["ثاني أكسيد الكربون (CO2)", "الأكسجين", "النيتروجين", "الهيليوم"], ans: 0, exp: "يمتص النبات ثاني أكسيد الكربون ويطلق الأكسجين." },
+      { q: "تسمى مجموعة السلاسل الغذائية المتداخلة في نظام بيئي واحد باسم:", opts: ["الشبكة الغذائية", "الهرم السكاني", "عملية النتح", "التمثيل الضوئي"], ans: 0, exp: "تداخل سلاسل غذائية متعددة يكون شبكة غذائية." },
+      { q: "ما الأداة المستخدمة لقياس كتلة المادة بالجرام أو الكيلوجرام؟", opts: ["الميزان الحساس (أو ذو الكفتين)", "وعاء القياس المدرج", "شريط القياس", "الترمومتر"], ans: 0, exp: "الميزان يقيس الكتلة، بينما وعاء القياس يقيس الحجم." },
+      { q: "تتسبب ظاهرة ارتفاع حرارة مياه البحار في طرد الطحالب من الشعاب المرجانية وحدوث:", opts: ["ابيضاض الشعاب المرجانية", "نمو الغابات", "تجمد المحيطات", "زيادة الأسماك"], ans: 0, exp: "ارتفاع حرارة المياه يسبب ظاهرة ابيضاض وهلاك الشعاب المرجانية." }
+    ]
+  },
+  {
+    id: "g5_u17", code: "U17", cat: "multi", term: "term2", icon: "🌍",
+    title: "الوحدة 17: العلوم (ترم 2) — أغلفة الأرض، الموارد المائية، والجاذبية والفلك",
+    desc: "التفاعل بين الغلاف الحيوي والمائي والأرضي والجوي، المياه العذبة والمالحة، الجاذبية، ودوران الأرض.",
+    summary: "المياه المالحة تمثل نحو 96.5% من مياه الأرض، والمياه العذبة نحو 3.5% (معظمها متجمد في الأنهار الجليدية). دوران الأرض حول محورها كل 24 ساعة يسبب الليل والنهار.",
+    questions: [
+      { q: "أي أغلفة الأرض الأربعة يشمل جميع الكائنات الحية من نباتات وحيوانات وإنسان؟", opts: ["الغلاف الحيوي (Biosphere)", "الغلاف المائي (Hydrosphere)", "الغلاف الأرضي (Geosphere)", "الغلاف الجوي (Atmosphere)"], ans: 0, exp: "الغلاف الحيوي يضم كافة الكائنات الحية على الأرض." },
+      { q: "توجد معظم المياه العذبة على كوكب الأرض في صورة:", opts: ["أنهار وقمم جليدية متجمدة", "بحيرات مالحة", "بخار ماء فقط", "شعاب مرجانية"], ans: 0, exp: "أغلب المياه العذبة (3.5%) مخزن في الأنهار الجليدية القطبية." },
+      { q: "ما المنطقة المائية التي يلتقي فيها ماء النهر العذب بماء البحر المالح؟", opts: ["المصب (Estuary)", "المحيط العميق", "المياه الجوفية", "البركة الراكدة"], ans: 0, exp: "المصب هو ملتقى النهر العذب بالبحر المالح." },
+      { q: "ما القوة غير المرئية التي تجذب الأجسام نحو مركز الأرض وتبقي الكواكب في مداراتها حول الشمس؟", opts: ["قوة الجاذبية", "قوة الاحتكاك", "القوة المغناطيسية", "مقاومة الهواء"], ans: 0, exp: "الجاذبية تسحب الأجسام نحو المركز وتزداد بزيادة الكتلة ونقص المسافة." },
+      { q: "تعمل مقاومة الهواء على إبطاء سرعة هبوط المظلي لأنها تؤثر في اتجاه:", opts: ["عكس اتجاه حركة الهبوط (لأعلى)", "نفس اتجاه الجاذبية (لأسفل)", "الشرق", "الغرب"], ans: 0, exp: "مقاومة الهواء نوع من الاحتكاك يعمل عكس اتجاه حركة الجسم." },
+      { q: "ينتج تعاقب الليل والنهار والحركة الظاهرية للشمس بسبب:", opts: ["دوران الأرض حول محورها مرة كل 24 ساعة", "دوران الأرض حول الشمس كل 365.25 يوماً", "دوران القمر حول نفسه", "ثبات الأرض"], ans: 0, exp: "دوران الأرض حول محورها يسبب تعاقب الليل والنهار." },
+      { q: "ما النجم الوحيد في مجموعتنا الشمسية والذي يبدو أكبر من باقي النجوم لقربه الشديد من الأرض؟", opts: ["الشمس", "القطب الشمالي", "المشتري", "القمر"], ans: 0, exp: "الشمس نجم متوسط الحجم لكنها تبدو كبيرة لأنها أقرب نجم إلينا." },
+      { q: "يستخدم العلماء لدراسة النجوم والمجرات البعيدة في الفضاء أجهزة تسمى:", opts: ["التلسكوبات (مثل تلسكوب هابل) والمناظير الثنائية", "الميكروسكوب", "السماعة الطبية", "البارومتر"], ans: 0, exp: "التلسكوبات ترصد الأجرام السماوية البعيدة." }
+    ]
+  },
+  {
+    id: "g5_u18", code: "U18", cat: "multi", term: "term1", icon: "🏛️",
+    title: "الوحدة 18: الدراسات الاجتماعية — الموقع الفلكي، التضاريس، السكان، والتاريخ",
+    desc: "خطوط الطول ودوائر العرض، الأقاليم المناخية في مصر، الهرم السكاني، وحضارة مصر في عصري البطالمة والرومان.",
+    summary: "خط الطول الرئيسي هو جرينتش (0°) ويفيد في تحديد الزمن، ودائرة العرض الرئيسية هي الاستواء (0°) وتفيد في تحديد المناخ. يمر مدار السرطان في جنوب مصر.",
+    questions: [
+      { q: "ما أهمية خطوط الطول في شبكة الإحداثيات الفلكية؟", opts: ["تحديد الموقع شرقاً وغرباً وحساب فروق التوقيت (4 دقائق لكل خط)", "تحديد المناخ والحرارة فقط", "قياس أعماق البحار", "رسم الهرم السكاني"], ans: 0, exp: "بين كل خط طول وآخر فرق زمني قدره 4 دقائق." },
+      { q: "ما دائرة العرض الرئيسية التي تمر في جنوب جمهورية مصر العربية؟", opts: ["مدار السرطان (23.5° شمالاً)", "خط الاستواء (0°)", "مدار الجدي", "الدائرة القطبية"], ans: 0, exp: "يمر مدار السرطان في جنوب مصر بالقرب من أسوان." },
+      { q: "لماذا يعد منخفض الفيوم بيئة زراعية خصبة رغم وقوعه في الصحراء الغربية؟", opts: ["لاتصاله بنهر النيل ووصول المياه والطمي إليه عبر ترعة بحر يوسف", "بسبب غزارة الأمطار الاستوائية", "لوجود الجليد", "لاتصاله بالبحر الأحمر"], ans: 0, exp: "تغذي ترعة بحر يوسف منخفض الفيوم بمياه وطمي النيل." },
+      { q: "يتميز الهرم السكاني لمصر بأنه ذو قاعدة:", opts: ["عريضة بسبب ارتفاع نسبة صغار السن والمواليد", "ضيقة جداً", "مقلوبة", "خالية من الشباب"], ans: 0, exp: "ارتفاع معدل المواليد يجعل قاعدة الهرم السكاني المصري عريضة." },
+      { q: "من القائد اليوناني الذي أسس مدينة الإسكندرية لتكون عاصمة لمصر؟", opts: ["الإسكندر الأكبر", "بطلميوس الأول", "يوليوس قيصر", "أغسطس قيصر"], ans: 0, exp: "شرع الإسكندر الأكبر في بناء مدينة الإسكندرية، وأسس بطلميوس الأول دولة البطالمة." },
+      { q: "أدخل البطالمة في مصر أدوات جديدة لري الأراضي الزراعية منها:", opts: ["الساقية", "السد العالي", "الري بالرش الحديث", "طلمبات الليزر"], ans: 0, exp: "أدخل البطالمة الساقية وسلالات جديدة من الحيوانات والمحاصيل." },
+      { q: "تسمى الأودية التي كانت تملؤها مياه الأمطار قديماً ثم جفت (مثل وادي العلاقي):", opts: ["الأودية الجافة", "البحيرات المالحة", "الكثبان الرملية", "الواحات"], ans: 0, exp: "الأودية الجافة مجارٍ مائية قديمة جفت وتستخدم اليوم كطرق للمواصلات." },
+      { q: "أي المدن المصرية التالية تقع ضمن إقليم مناخ البحر المتوسط المعتدل؟", opts: ["الإسكندرية ومرسى مطروح", "أسوان والأقصر", "قنا وسوهاج", "الوادي الجديد"], ans: 0, exp: "السواحل الشمالية لمصر تنتمي لإقليم البحر المتوسط المعتدل الممطر شتاءً." }
+    ]
+  },
+  {
+    id: "g5_u19", code: "U19", cat: "multi", term: "term2", icon: "💻",
+    title: "الوحدة 19: اللغة العربية (النحو والإعراب) + Connect 5 + تكنولوجيا المعلومات ICT",
+    desc: "إعراب الفاعل والمفعول به والمضاف إليه، قواعد Connect 5، والشبكات والمعادلات في برنامج Excel والتصيد الاحتيالي في ICT.",
+    summary: "المفعول به منصوب دائماً (بالفتحة للمفرد وجمع التكسير، بالياء للمثنى وجمع المذكر، وبالكسرة لجمع المؤنث السالم). المضاف إليه مجرور دائماً (بالكسرة أو الياء).",
+    questions: [
+      { q: "ما إعراب كلمة (المتفوقين) في الجملة: (كرّمَ المديرُ المتفوقينَ في المسابقة)؟", opts: ["مفعول به منصوب وعلامة نصبه الياء لأنه جمع مذكر سالم", "فاعل مرفوع بالواو", "مضاف إليه مجرور بالياء", "مفعول به منصوب بالفتحة"], ans: 0, exp: "وقع عليهم فعل التكريم فهم مفعول به منصوب بالياء لأنه جمع مذكر سالم." },
+      { q: "ما علامة نصب المفعول به (المشروعاتِ) في الجملة: (افتتحتِ الدولةُ المشروعاتِ العملاقة)؟", opts: ["الكسرة نيابة عن الفتحة لأنه جمع مؤنث سالم", "الفتحة", "الياء", "الألف"], ans: 0, exp: "جمع المؤنث السالم ينصب وعلامة نصبه الكسرة." },
+      { q: "ما إعراب كلمة (العلمِ) في جملة: (طالبُ العلمِ محبوبٌ)؟", opts: ["مضاف إليه مجرور وعلامة جره الكسرة", "خبر مرفوع بالضمة", "مفعول به منصوب", "فاعل مرفوع"], ans: 0, exp: "اسم معرفة (العلمِ) وضح وخصص الاسم النكرة قبله (طالبُ) فهو مضاف إليه مجرور." },
+      { q: "Choose the correct sentence in English (Connect 5): 'She is good at ....... math problems.'", opts: ["solving", "solve", "solved", "solves"], ans: 0, exp: "After 'good at / bad at / great at', we use verb + ing (gerund): solving." },
+      { q: "Choose the correct form: 'We haven't got ....... milk left in the fridge.'", opts: ["any", "some", "a", "an"], ans: 0, exp: "'Any' is used with uncountable nouns in negative sentences and questions." },
+      { q: "في مادة ICT: عند كتابة صيغة حسابية (Formula) لجمع الخلايا في برنامج الجداول الحسابية Excel، ما الرمز الذي نبدأ به الخلية أولاً؟", opts: ["علامة يساوي (=)", "علامة الاستفهام (؟)", "علامة (#)", "علامة (@)"], ans: 0, exp: "أي معادلة في برنامج Excel يجب أن تبدأ بعلامة (=) مثل =A1+B1." },
+      { q: "ما الجهاز الذي يربط جهاز الكمبيوتر بمزود خدمة الإنترنت (ISP) ويحول الإشارات؟", opts: ["جهاز الراوتر (Router)", "الماسح الضوئي", "الطابعة", "مكبر الصوت"], ans: 0, exp: "الراوتر يربط الشبكة المحلية بمزود خدمة الإنترنت." },
+      { q: "إرسال رسائل مزيفة تدعي فوزك بجائزة لسرقة بياناتك البنكية وكلمات المرور يسمى:", opts: ["التصيد الاحتيالي (Phishing)", "النسخ الاحتياطي", "البرمجة الثنائية", "تحديث النظام"], ans: 0, exp: "التصيد الاحتيالي (Phishing) هو خداع المستخدم لسرقة بياناته السرية." }
+    ]
+  },
+  {
+    id: "g5_u20", code: "U20", cat: "olympiad", term: "term2", icon: "🏆",
+    title: "الوحدة 20: أولمبياد رواد الفضاء والتفكير الخوارزمي المتقدم",
+    desc: "تحديات الأولمبياد المركبة التي تدمج الحجوم ثلاثية الأبعاد، المستوى الإحداثي، الكسور، و(ع.م.أ / م.م.أ).",
+    summary: "في مسائل الأولمبياد المركبة: حلل المسألة إلى خطوات متتابعة واستخدم سبورة المسودة الرقمية للتحقق من كل خطوة.",
+    questions: [
+      { q: "حوض أسماك على شكل متوازي مستطيلات أبعاده من الداخل (50 cm , 40 cm , 30 cm)، مُلئ بـ (3/4) حجمه ماءً، كم لتراً من الماء في الحوض؟ (تذكر: 1 L = 1,000 cm³)", opts: ["45 L", "60 L", "40 L", "50 L"], ans: 0, exp: "الحجم الكلي = 50×40×30 = 60,000 cm³ = 60 L. ثلاثة أرباع الحجم = 60 × 3/4 = 45 L." },
+      { q: "عددان حاصل ضربهما 180، والعامل المشترك الأكبر (ع.م.أ GCF) لهما هو 6، فما المضاعف المشترك الأصغر (م.م.أ LCM) لهما؟", opts: ["30", "36", "60", "18"], ans: 0, exp: "قاعدة أولمبية: (العدد الأول × العدد الثاني) = ع.م.أ × م.م.أ، إذن م.م.أ = 180 ÷ 6 = 30." },
+      { q: "على المستوى الإحداثي، مستطيل رؤوسه هي A(1,2) , B(9,2) , C(9,7) , D(1,7)، ما مساحة هذا المستطيل بالوحدات المربعة؟", opts: ["40 وحدة مربعة", "26 وحدة مربعة", "35 وحدة مربعة", "45 وحدة مربعة"], ans: 0, exp: "الطول على محور x = 9 - 1 = 8 وحدات، والعرض على محور y = 7 - 2 = 5 وحدات؛ المساحة = 8 × 5 = 40." },
+      { q: "أوجد قيمة التعبير الخوارزمي: [(2.5 × 4) + (3.6 ÷ 0.9)] ÷ (1/2) =", opts: ["28", "7", "14", "24"], ans: 0, exp: "2.5 × 4 = 10، و 3.6 ÷ 0.9 = 4؛ المجموع = 14، ثم 14 ÷ 1/2 = 14 × 2 = 28." },
+      { q: "إذا كان 1/3 عدد ما يساوي 12.5، فما قيمة (0.4) من نفس العدد؟", opts: ["15", "12.5", "37.5", "20"], ans: 0, exp: "العدد الكلي = 12.5 × 3 = 37.5؛ ثم 37.5 × 0.4 = 15." },
+      { q: "كم مكعباً صغيراً طول حرفه 2 cm نحتاجها لملء صندوق مكعب الشكل طول حرفه 6 cm تماماً؟", opts: ["27 مكعباً", "9 مكعبات", "18 مكعباً", "36 مكعباً"], ans: 0, exp: "حجم الصندوق الكبير = 6×6×6 = 216 cm³، وحجم المكعب الصغير = 2×2×2 = 8 cm³؛ العدد = 216 ÷ 8 = 27 مكعباً." },
+      { q: "أوجد مجموع المتسلسلة الكسرية الذكية: (1/2 + 1/4 + 1/8 + 1/16) =", opts: ["15/16", "4/30", "7/8", "1"], ans: 0, exp: "بتوحيد المقام على 16: (8 + 4 + 2 + 1) / 16 = 15/16." },
+      { q: "في دائرة قطاعات بيانية تمثل 360 تلميذاً، إذا كان قطاع المتفوقين زاويته 120°، وقطاع الجيدين يمثل 0.5 من الدائرة، فكم تلميذاً في القطاع المتبقي؟", opts: ["60 تلميذاً", "120 تلميذاً", "180 تلميذاً", "90 تلميذاً"], ans: 0, exp: "الزاوية 120° تمثل 1/3 الدائرة (120 تلميذاً)، و 0.5 يمثل نصف الدائرة (180 تلميذاً)، المتبقي = 360 - (120 + 180) = 60 تلميذاً." }
+    ]
+  }
+];
+
+/* ============================================================================
+   4. RENDERING MAP, STUDY GUIDE, TROPHIES & SCREEN NAVIGATION
+   ============================================================================ */
+let currentFilter = "all";
+
+function switchScreen(screenId, btnEl) {
+  document.querySelectorAll(".screen").forEach(s => s.classList.remove("active"));
+  const target = document.getElementById(screenId);
+  if (target) target.classList.add("active");
+  if (btnEl) {
+    document.querySelectorAll(".nav-tab").forEach(b => b.classList.remove("active"));
+    btnEl.classList.add("active");
+  }
+  if (screenId === "screen-map") renderUnitsGrid();
+  if (screenId === "screen-drills") generateSmartDrill(currentDrillCat);
+  if (screenId === "screen-exams") renderExamCenter();
+  if (screenId === "screen-guide") renderStudyGuide();
+  if (screenId === "screen-trophies") renderTrophies();
+  if (screenId === "screen-lab") initAllSimulators();
+  if (screenId === "screen-boss") selectBoss(currentBossIdx);
+}
+
+function filterUnits(cat, btn) {
+  currentFilter = cat;
+  document.querySelectorAll("#screen-map .filter-chip").forEach(c => c.classList.remove("active"));
+  if (btn) btn.classList.add("active");
+  renderUnitsGrid();
+}
+
+function renderUnitsGrid() {
+  const grid = document.getElementById("unitsGrid");
+  if (!grid) return;
+  const list = UNITS_DATA.filter(u => currentFilter === "all" || u.cat === currentFilter);
+  grid.innerHTML = list.map(u => {
+    const prog = STATE.unitProgress[u.id] || 0;
+    const examScore = STATE.examScores[u.id];
+    const examBadge = examScore !== undefined
+      ? `<span class="unit-tag" style="background:rgba(34,197,94,0.2);color:#4ade80;">اختبار الوحدة: <span class="num-ltr">${examScore}%</span></span>`
+      : `<span class="unit-tag">${u.code} • ${u.term === "term1" ? "ترم 1" : "ترم 2"} (${u.questions.length} أسئلة)</span>`;
+    return `
+      <div class="unit-card">
+        <div>
+          <div class="unit-top">
+            <div class="unit-icon">${u.icon}</div>
+            <div class="unit-meta">
+              ${examBadge}
+              <div class="unit-title">${u.title}</div>
+              <div class="unit-desc">${u.desc}</div>
+            </div>
+          </div>
+          <div style="margin-top:10px;">
+            <div style="display:flex;justify-content:space-between;font-size:0.75rem;margin-bottom:4px;font-weight:800;">
+              <span>إتقان التدريب</span>
+              <span class="num-ltr">${prog}%</span>
+            </div>
+            <div class="unit-prog-wrap"><div class="unit-prog-bar" style="width:${prog}%"></div></div>
+          </div>
+        </div>
+        <div class="unit-actions">
+          <button class="btn btn-primary" onclick="startUnitQuiz('${u.id}', false)">🚀 تدريب (8)</button>
+          <button class="btn btn-exam" onclick="startUnitQuiz('${u.id}', true)">📜 اختبار الوحدة</button>
+        </div>
+      </div>
+    `;
+  }).join("");
+}
+
+/* ============================================================================
+   5. QUIZ & ELECTRONIC EXAM ENGINE + GRADE 5 VISUAL WIDGETS + SCRATCHPAD
+   ============================================================================ */
+let activeQuiz = {
+  unitId: "g5_u1",
+  title: "",
+  term: "term1",
+  isExam: false,
+  questions: [],
+  idx: 0,
+  correctCount: 0,
+  startTime: 0,
+  timerInt: null,
+  answered: false
+};
+
+function startUnitQuiz(unitId, isExam) {
+  const unit = UNITS_DATA.find(u => u.id === unitId) || UNITS_DATA[0];
+  let pool = unit.questions.map(q => Object.assign({}, q, { unitId: unit.id, unitTitle: unit.title }));
+  if (STATE.customQuestions && STATE.customQuestions.length > 0) {
+    STATE.customQuestions.forEach(cq => {
+      if (cq.q && Array.isArray(cq.opts)) pool.push({ q: cq.q, opts: cq.opts, ans: Number(cq.ans) || 0, exp: cq.exp || "سؤال مخصص من المعلم" });
+    });
+  }
+  activeQuiz = {
+    unitId: unit.id,
+    title: unit.title,
+    term: unit.term,
+    isExam: !!isExam,
+    questions: pool,
+    idx: 0,
+    correctCount: 0,
+    startTime: Date.now(),
+    timerInt: null,
+    answered: false
+  };
+  launchQuizArena();
+}
+
+function startComprehensiveExam(mode) {
+  let pool = [];
+  let title = "اختبار شامل";
+  if (mode === "term1") {
+    title = "اختبار نصف العام الإلكتروني الشامل للصف الخامس (منهج الترم الأول)";
+    UNITS_DATA.filter(u => u.term === "term1").forEach(u => pool.push(...u.questions.slice(0, 2)));
+  } else if (mode === "term2") {
+    title = "اختبار نهاية العام الإلكتروني الشامل للصف الخامس (منهج الترم الثاني)";
+    UNITS_DATA.filter(u => u.term === "term2").forEach(u => pool.push(...u.questions.slice(0, 2)));
+  } else {
+    title = "أولمبياد الصف الخامس الابتدائي الشامل 2027 (جميع الوحدات الـ 20)";
+    UNITS_DATA.forEach(u => pool.push(u.questions[0]));
+  }
+  activeQuiz = {
+    unitId: "exam_" + mode,
+    title: title,
+    term: mode === "term2" ? "term2" : "term1",
+    isExam: true,
+    questions: pool,
+    idx: 0,
+    correctCount: 0,
+    startTime: Date.now(),
+    timerInt: null,
+    answered: false
+  };
+  launchQuizArena();
+}
+
+function launchQuizArena() {
+  switchScreen("screen-quiz");
+  document.getElementById("quizModeBadge").textContent = activeQuiz.isExam ? "📜 اختبار إلكتروني رسمي" : "🚀 تدريب تفاعلي";
+  document.getElementById("quizUnitTitle").textContent = activeQuiz.title;
+  clearInterval(activeQuiz.timerInt);
+  activeQuiz.timerInt = setInterval(() => {
+    const sec = Math.floor((Date.now() - activeQuiz.startTime) / 1000);
+    const mm = String(Math.floor(sec / 60)).padStart(2, "0");
+    const ss = String(sec % 60).padStart(2, "0");
+    document.getElementById("quizTimer").textContent = `${mm}:${ss}`;
+  }, 1000);
+  renderCurrentQuestion();
+}
+
+function renderVisualWidget(vis) {
+  const box = document.getElementById("qVisualWidget");
+  if (!vis) {
+    box.style.display = "none";
+    box.innerHTML = "";
+    return;
+  }
+  box.style.display = "block";
+  if (vis.type === "dec_pv") {
+    const intDigits = String(vis.intPart || "45").padStart(2, "0").split("");
+    const decDigits = String(vis.decPart || "368").padEnd(3, "0").split("");
+    box.innerHTML = `
+      <div style="font-size:0.8rem;color:var(--text-muted);margin-bottom:6px;">جدول القيمة المكانية للكسور العشرية حتى الجزء من الألف:</div>
+      <div style="overflow-x:auto;">
+        <table class="pv-table">
+          <tr><th>عشرات</th><th>آحاد</th><th>العلامة العشرية</th><th>جزء من عشرة (0.1)</th><th>جزء من مائة (0.01)</th><th>جزء من ألف (0.001)</th></tr>
+          <tr>
+            <td>${intDigits[0]}</td>
+            <td>${intDigits[1]}</td>
+            <td style="font-size:1.3rem;color:var(--secondary);">.</td>
+            <td class="${vis.highlightDecIdx === 0 ? 'pv-highlight' : ''}">${decDigits[0]}</td>
+            <td class="${vis.highlightDecIdx === 1 ? 'pv-highlight' : ''}">${decDigits[1]}</td>
+            <td class="${vis.highlightDecIdx === 2 ? 'pv-highlight' : ''}">${decDigits[2]}</td>
+          </tr>
+        </table>
+      </div>
+    `;
+  } else if (vis.type === "bar_model_dec") {
+    box.innerHTML = `
+      <div style="font-size:0.8rem;color:var(--text-muted);margin-bottom:6px;">النموذج الشريطي للمعادلات العشرية (Decimal Bar Model):</div>
+      <div class="bar-model-table num-ltr" style="width:100%;">
+        <div class="bar-whole">Whole = ${vis.whole}</div>
+        <div class="bar-parts">
+          <div class="bar-part" style="color:var(--secondary);">${vis.part1}</div>
+          <div class="bar-part" style="color:var(--primary);">${vis.part2}</div>
+        </div>
+      </div>
+    `;
+  } else if (vis.type === "factor_tree") {
+    box.innerHTML = `
+      <svg width="280" height="145" viewBox="0 0 280 145" style="max-width:100%;">
+        <line x1="140" y1="30" x2="80" y2="75" stroke="#38bdf8" stroke-width="2.5"/>
+        <line x1="140" y1="30" x2="200" y2="75" stroke="#38bdf8" stroke-width="2.5"/>
+        <line x1="80" y1="75" x2="50" y2="120" stroke="#f59e0b" stroke-width="2.5"/>
+        <line x1="80" y1="75" x2="110" y2="120" stroke="#f59e0b" stroke-width="2.5"/>
+        <line x1="200" y1="75" x2="170" y2="120" stroke="#f59e0b" stroke-width="2.5"/>
+        <line x1="200" y1="75" x2="230" y2="120" stroke="#f59e0b" stroke-width="2.5"/>
+        <circle cx="140" cy="26" r="20" fill="#0284c7"/><text x="140" y="32" fill="#fff" font-weight="900" text-anchor="middle">?</text>
+        <circle cx="80" cy="75" r="17" fill="#1e293b" stroke="#38bdf8" stroke-width="2"/><text x="80" y="80" fill="#fff" font-weight="900" text-anchor="middle">${vis.f1}</text>
+        <circle cx="200" cy="75" r="17" fill="#1e293b" stroke="#38bdf8" stroke-width="2"/><text x="200" y="80" fill="#fff" font-weight="900" text-anchor="middle">${vis.f2}</text>
+        <circle cx="50" cy="122" r="15" fill="#16a34a"/><text x="50" y="127" fill="#fff" font-weight="900" text-anchor="middle">${vis.p[0]}</text>
+        <circle cx="110" cy="122" r="15" fill="#16a34a"/><text x="110" y="127" fill="#fff" font-weight="900" text-anchor="middle">${vis.p[1]}</text>
+        <circle cx="170" cy="122" r="15" fill="#16a34a"/><text x="170" y="127" fill="#fff" font-weight="900" text-anchor="middle">${vis.p[2]}</text>
+        <circle cx="230" cy="122" r="15" fill="#16a34a"/><text x="230" y="127" fill="#fff" font-weight="900" text-anchor="middle">${vis.p[3]}</text>
+      </svg>
+    `;
+  } else if (vis.type === "area_model") {
+    box.innerHTML = `
+      <div style="display:grid;grid-template-columns:65px 1fr 1fr;gap:6px;max-width:440px;margin:0 auto;direction:ltr;">
+        <div style="padding:8px;background:rgba(245,158,11,0.25);border-radius:8px;font-weight:900;">×</div>
+        <div style="padding:8px;background:rgba(245,158,11,0.25);border-radius:8px;font-weight:900;">${vis.a1}</div>
+        <div style="padding:8px;background:rgba(245,158,11,0.25);border-radius:8px;font-weight:900;">${vis.a2}</div>
+        <div style="padding:8px;background:rgba(245,158,11,0.25);border-radius:8px;font-weight:900;">${vis.b1}</div>
+        <div style="padding:8px;background:rgba(56,189,248,0.18);border-radius:8px;font-weight:900;">${vis.a1 * vis.b1}</div>
+        <div style="padding:8px;background:rgba(56,189,248,0.18);border-radius:8px;font-weight:900;">${vis.a2 * vis.b1}</div>
+        <div style="padding:8px;background:rgba(245,158,11,0.25);border-radius:8px;font-weight:900;">${vis.b2}</div>
+        <div style="padding:8px;background:rgba(56,189,248,0.18);border-radius:8px;font-weight:900;">${vis.a1 * vis.b2}</div>
+        <div style="padding:8px;background:rgba(56,189,248,0.18);border-radius:8px;font-weight:900;">${vis.a2 * vis.b2}</div>
+      </div>
+    `;
+  } else if (vis.type === "coord_plane") {
+    const px = 30 + vis.x * 16;
+    const py = 175 - vis.y * 15;
+    let lines = "";
+    for (let i = 0; i <= 10; i++) {
+      const gx = 30 + i * 16;
+      const gy = 175 - i * 15;
+      lines += `<line x1="${gx}" y1="25" x2="${gx}" y2="175" stroke="rgba(255,255,255,0.12)" stroke-width="1"/>`;
+      lines += `<line x1="30" y1="${gy}" x2="190" y2="${gy}" stroke="rgba(255,255,255,0.12)" stroke-width="1"/>`;
+    }
+    box.innerHTML = `
+      <svg width="230" height="200" viewBox="0 0 230 200">
+        ${lines}
+        <line x1="30" y1="175" x2="195" y2="175" stroke="#38bdf8" stroke-width="2.5"/>
+        <line x1="30" y1="175" x2="30" y2="20" stroke="#38bdf8" stroke-width="2.5"/>
+        <circle cx="${px}" cy="${py}" r="6" fill="#f59e0b" stroke="#fff" stroke-width="2"/>
+        <text x="${px + 10}" y="${py + 4}" fill="#fde68a" font-size="13" font-weight="900">P(?, ?)</text>
+        <text x="28" y="192" fill="#94a3b8" font-size="11">0</text>
+        <text x="${px - 3}" y="192" fill="#38bdf8" font-size="12" font-weight="900">${vis.x}</text>
+        <text x="12" y="${py + 4}" fill="#38bdf8" font-size="12" font-weight="900">${vis.y}</text>
+      </svg>
+    `;
+  } else if (vis.type === "prism_3d") {
+    box.innerHTML = `
+      <svg width="260" height="145" viewBox="0 0 260 145">
+        <polygon points="50,45 160,45 190,20 80,20" fill="rgba(56,189,248,0.35)" stroke="#38bdf8" stroke-width="2"/>
+        <rect x="50" y="45" width="110" height="70" fill="rgba(56,189,248,0.22)" stroke="#38bdf8" stroke-width="2.5"/>
+        <polygon points="160,45 190,20 190,90 160,115" fill="rgba(168,85,247,0.3)" stroke="#38bdf8" stroke-width="2"/>
+        <text x="105" y="134" fill="#fff" font-size="13" font-weight="900" text-anchor="middle">L = ${vis.l} cm</text>
+        <text x="215" y="110" fill="#fde68a" font-size="13" font-weight="900">W = ${vis.w} cm</text>
+        <text x="25" y="85" fill="#4ade80" font-size="13" font-weight="900">H = ${vis.h} cm</text>
+      </svg>
+    `;
+  } else if (vis.type === "pie_chart") {
+    box.innerHTML = `
+      <svg width="200" height="150" viewBox="0 0 200 150">
+        <circle cx="100" cy="75" r="60" fill="#0284c7" stroke="#fff" stroke-width="2"/>
+        <path d="M 100 75 L 100 15 A 60 60 0 0 1 100 135 Z" fill="#10b981" stroke="#fff" stroke-width="2"/>
+        <path d="M 100 75 L 100 135 A 60 60 0 0 1 40 75 Z" fill="#f59e0b" stroke="#fff" stroke-width="2"/>
+        <text x="132" y="80" fill="#fff" font-size="12" font-weight="900" text-anchor="middle">كرة القدم 1/2</text>
+        <text x="72" y="102" fill="#fff" font-size="11" font-weight="900" text-anchor="middle">سباحة 1/4</text>
+        <text x="72" y="55" fill="#fff" font-size="11" font-weight="900" text-anchor="middle">سلة 1/4</text>
+      </svg>
+    `;
+  } else if (vis.type === "vmath_dec") {
+    box.innerHTML = `
+      <div class="num-ltr" style="display:inline-block;text-align:right;font-size:1.35rem;font-family:monospace;padding:10px 22px;background:rgba(0,0,0,0.3);border-radius:12px;border:1.5px solid var(--primary);">
+        <div>&nbsp;&nbsp;${vis.a}</div>
+        <div style="border-bottom:2px solid #fff;">${vis.op} ${vis.b}</div>
+        <div style="color:var(--secondary);">= ?</div>
+      </div>
+    `;
+  } else if (vis.type === "frac_lcm" || vis.type === "order_chain") {
+    box.innerHTML = `
+      <div class="num-ltr" style="font-size:1.2rem;font-weight:900;color:var(--secondary);padding:8px;">
+        ${vis.expr || (vis.f1 + "  +  " + vis.f2 + "  =  ?")}
+      </div>
+    `;
+  }
+}
+
+function renderCurrentQuestion() {
+  activeQuiz.answered = false;
+  const qObj = activeQuiz.questions[activeQuiz.idx];
+  document.getElementById("quizProgressTxt").textContent = `${activeQuiz.idx + 1} / ${activeQuiz.questions.length}`;
+  document.getElementById("qPromptTxt").textContent = qObj.q;
+  document.getElementById("qFeedbackBar").style.display = "none";
+  document.getElementById("nextQBtn").style.display = "none";
+
+  renderVisualWidget(qObj.visual);
+
+  const indexedOpts = qObj.opts.map((txt, i) => ({ txt, isCorrect: i === qObj.ans }));
+  for (let i = indexedOpts.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [indexedOpts[i], indexedOpts[j]] = [indexedOpts[j], indexedOpts[i]];
+  }
+  activeQuiz.currentShuffled = indexedOpts;
+
+  const grid = document.getElementById("qOptionsGrid");
+  grid.innerHTML = indexedOpts.map((item, idx) => `
+    <button class="opt-btn" id="optBtn_${idx}" onclick="submitQuizAnswer(${idx})">${item.txt}</button>
+  `).join("");
+}
+
+function submitQuizAnswer(choiceIdx) {
+  if (activeQuiz.answered) return;
+  activeQuiz.answered = true;
+  const qObj = activeQuiz.questions[activeQuiz.idx];
+  const chosen = activeQuiz.currentShuffled[choiceIdx];
+  const fb = document.getElementById("qFeedbackBar");
+  fb.style.display = "block";
+
+  activeQuiz.currentShuffled.forEach((item, idx) => {
+    const btn = document.getElementById("optBtn_" + idx);
+    if (!btn) return;
+    if (item.isCorrect) btn.classList.add("correct");
+    else if (idx === choiceIdx) btn.classList.add("wrong");
+  });
+
+  if (chosen && chosen.isCorrect) {
+    activeQuiz.correctCount++;
+    STATE.stars += 6;
+    STATE.coins += 15;
+    STATE.streak++;
+    sfxCorrect();
+    fb.style.background = "rgba(34, 197, 94, 0.2)";
+    fb.style.border = "1.5px solid #22c55e";
+    fb.innerHTML = `✅ إجابة صحيحة يا قائد الفضاء! (+6 ⭐ و +15 🪙) <br><span style="font-size:0.86rem;color:var(--text-muted);">💡 الشرح: ${qObj.exp}</span>`;
+  } else {
+    STATE.streak = 0;
+    sfxWrong();
+    if (!STATE.mistakes.some(m => m.q === qObj.q)) {
+      STATE.mistakes.push({ q: qObj.q, opts: qObj.opts, ans: qObj.ans, exp: qObj.exp });
+    }
+    fb.style.background = "rgba(239, 68, 68, 0.2)";
+    fb.style.border = "1.5px solid #ef4444";
+    fb.innerHTML = `❌ إجابة غير دقيقة! الإجابة الصحيحة موضحة باللون الأخضر.<br><span style="font-size:0.86rem;color:var(--text-muted);">💡 الشرح: ${qObj.exp}</span>`;
+  }
+  saveState();
+  document.getElementById("nextQBtn").style.display = "inline-flex";
+}
+
+function nextQuestion() {
+  activeQuiz.idx++;
+  if (activeQuiz.idx < activeQuiz.questions.length) {
+    renderCurrentQuestion();
+  } else {
+    finishQuizSession();
+  }
+}
+
+function finishQuizSession() {
+  clearInterval(activeQuiz.timerInt);
+  const durationSec = Math.max(5, Math.floor((Date.now() - activeQuiz.startTime) / 1000));
+  const pct = Math.round((activeQuiz.correctCount / activeQuiz.questions.length) * 100);
+  sfxWin();
+
+  if (activeQuiz.unitId.startsWith("g5_u")) {
+    STATE.unitProgress[activeQuiz.unitId] = Math.max(STATE.unitProgress[activeQuiz.unitId] || 0, pct);
+    if (activeQuiz.isExam) {
+      STATE.examScores[activeQuiz.unitId] = Math.max(STATE.examScores[activeQuiz.unitId] || 0, pct);
+    }
+  } else {
+    STATE.examScores[activeQuiz.unitId] = Math.max(STATE.examScores[activeQuiz.unitId] || 0, pct);
+  }
+
+  const earnedStars = activeQuiz.correctCount * 6 + (pct >= 80 ? 20 : 8);
+  const earnedCoins = activeQuiz.correctCount * 15 + (pct >= 80 ? 40 : 15);
+  STATE.stars += 20;
+  STATE.coins += 40;
+  saveState();
+
+  sendKholiScoreUpdate({
+    term: activeQuiz.term,
+    unitId: activeQuiz.unitId,
+    lessonId: activeQuiz.unitId + "_complete",
+    lesson: activeQuiz.title,
+    stars: earnedStars,
+    coins: earnedCoins,
+    masteryPct: pct,
+    durationSec: durationSec,
+    evalMode: activeQuiz.isExam ? "exam" : "practice"
+  });
+
+  const gradeLabel = pct >= 90 ? "ممتاز أسطوري (إتقان فضائي)" : pct >= 75 ? "جيد جداً مرتفع" : pct >= 50 ? "جيد — واصل التقدم" : "يحتاج لمراجعة القوانين";
+  const box = document.getElementById("questionContainer");
+  document.getElementById("qFeedbackBar").style.display = "none";
+  document.getElementById("nextQBtn").style.display = "none";
+
+  box.innerHTML = `
+    <div style="text-align:center; padding:18px;">
+      <div style="font-size:3.2rem;margin-bottom:8px;">🏆</div>
+      <h3 style="font-size:1.4rem;color:var(--primary);margin-bottom:6px;">اكتملت المهمة الفضائية بنجاح!</h3>
+      <p style="font-size:1.05rem;margin-bottom:10px;">النتيجة: <span class="num-ltr" style="color:var(--secondary);">${activeQuiz.correctCount} / ${activeQuiz.questions.length} (${pct}%)</span> • التقدير: <strong>${gradeLabel}</strong></p>
+      <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:14px;">
+        <button class="btn btn-exam" onclick="issueCertFromQuiz('${activeQuiz.title.replace(/'/g, "")}', ${pct}, '${gradeLabel}')">📜 إصدار وتحميل الشهادة التفصيلية PNG</button>
+        <button class="btn btn-primary" onclick="switchScreen('screen-map')">🗺️ العودة للخريطة</button>
+      </div>
+    </div>
+  `;
+}
+
+function useHintFifty() {
+  if (activeQuiz.answered) return;
+  if (STATE.coins < 25) { showToast("⚠️ تحتاج 25 عملة ذهبية لاستخدام تلميح حذف إجابتين!"); return; }
+  STATE.coins -= 25;
+  saveState();
+  let removed = 0;
+  activeQuiz.currentShuffled.forEach((item, idx) => {
+    if (!item.isCorrect && removed < 2) {
+      const btn = document.getElementById("optBtn_" + idx);
+      if (btn) { btn.style.opacity = "0.25"; btn.style.pointerEvents = "none"; removed++; }
+    }
+  });
+  showToast("💡 تم استبعاد إجابتين خاطئتين!");
+}
+
+function speakCurrentQuestion() {
+  const qObj = activeQuiz.questions[activeQuiz.idx];
+  if (qObj) speakText(qObj.q);
+}
+
+/* Digital Scratchpad Logic */
+let scratchColor = "#38bdf8";
+let isDrawingScratch = false;
+function toggleScratchpad() {
+  const dr = document.getElementById("scratchpadDrawer");
+  dr.classList.toggle("open");
+  initScratchCanvas();
+}
+function setScratchColor(c) { scratchColor = c; }
+function clearScratchpad() {
+  const c = document.getElementById("scratchCanvas");
+  if (!c) return;
+  const ctx = c.getContext("2d");
+  ctx.clearRect(0, 0, c.width, c.height);
+}
+function initScratchCanvas() {
+  const c = document.getElementById("scratchCanvas");
+  if (!c || c.__inited) return;
+  c.__inited = true;
+  const ctx = c.getContext("2d");
+  const getPos = (e) => {
+    const r = c.getBoundingClientRect();
+    const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+    const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+    return { x: (clientX - r.left) * (c.width / r.width), y: (clientY - r.top) * (c.height / r.height) };
+  };
+  const start = (e) => { isDrawingScratch = true; const p = getPos(e); ctx.beginPath(); ctx.moveTo(p.x, p.y); e.preventDefault(); };
+  const move = (e) => {
+    if (!isDrawingScratch) return;
+    const p = getPos(e);
+    ctx.strokeStyle = scratchColor;
+    ctx.lineWidth = 3;
+    ctx.lineCap = "round";
+    ctx.lineTo(p.x, p.y);
+    ctx.stroke();
+    e.preventDefault();
+  };
+  const end = () => { isDrawingScratch = false; };
+  c.addEventListener("mousedown", start); c.addEventListener("mousemove", move); window.addEventListener("mouseup", end);
+  c.addEventListener("touchstart", start, { passive: false }); c.addEventListener("touchmove", move, { passive: false }); c.addEventListener("touchend", end);
+}
+
+/* ============================================================================
+   6. INFINITE SMART DRILL GENERATOR (UNLIMITED GRADE 5 EXERCISES)
+   ============================================================================ */
+let currentDrillCat = "decimals";
+function gcdHelper(a, b) { return b === 0 ? a : gcdHelper(b, a % b); }
+function lcmHelper(a, b) { return (a * b) / gcdHelper(a, b); }
+
+function generateSmartDrill(cat, btnEl) {
+  currentDrillCat = cat || "decimals";
+  if (btnEl) {
+    document.querySelectorAll("#screen-drills .filter-chip").forEach(c => c.classList.remove("active"));
+    btnEl.classList.add("active");
+  }
+  const st = document.getElementById("drillStageBox");
+  if (!st) return;
+
+  let qTxt = "", correctAns = "", expTxt = "", options = [];
+
+  if (currentDrillCat === "decimals") {
+    const whole = Math.floor(10 + Math.random() * 85);
+    const d1 = Math.floor(1 + Math.random() * 8);
+    const d2 = Math.floor(1 + Math.random() * 8);
+    const d3 = Math.floor(5 + Math.random() * 5); // >=5 so rounds up
+    const numStr = `${whole}.${d1}${d2}${d3}`;
+    const rounded = `${whole}.${d1}${d2 + 1}`;
+    qTxt = `قرب العدد العشري ${numStr} لأقرب جزء من مائة (1/100):`;
+    correctAns = rounded;
+    options = [rounded, `${whole}.${d1}${d2}`, `${whole}.${d1 + 1}0`, `${whole}.${d1}${d3}`];
+    expTxt = `خانة الجزء من مائة فيها ${d2} وعلى يمينها ${d3} (≥ 5)، فتزيد 1 وتصبح ${rounded}.`;
+  } else if (currentDrillCat === "gcflcm") {
+    const pairs = [[6, 8], [8, 12], [10, 15], [12, 18], [9, 12], [14, 21], [15, 20], [16, 24]];
+    const [a, b] = pairs[Math.floor(Math.random() * pairs.length)];
+    const g = gcdHelper(a, b);
+    const l = lcmHelper(a, b);
+    qTxt = `أوجد (ع.م.أ GCF) و(م.م.أ LCM) للعددين ${a} و ${b}:`;
+    correctAns = `ع.م.أ = ${g} ، م.م.أ = ${l}`;
+    options = [
+      correctAns,
+      `ع.م.أ = ${g + 1} ، م.م.أ = ${l * 2}`,
+      `ع.م.أ = 1 ، م.م.أ = ${a * b}`,
+      `ع.م.أ = ${l} ، م.م.أ = ${g}`
+    ];
+    expTxt = `العامل المشترك الأكبر للعددين ${a} و ${b} هو ${g}، والمضاعف المشترك الأصغر لهما هو ${l}.`;
+  } else if (currentDrillCat === "pow10") {
+    const base = (Math.floor(12 + Math.random() * 85) / 10).toFixed(1);
+    const mults = [10, 100, 0.1, 0.01];
+    const m = mults[Math.floor(Math.random() * mults.length)];
+    const res = Number((Number(base) * m).toFixed(4));
+    qTxt = `أوجد ناتج العملية العشرية: ${base} × ${m} =`;
+    correctAns = String(res);
+    options = [String(res), String(Number((res * 10).toFixed(4))), String(Number((res / 10).toFixed(4))), String(Number((res * 100).toFixed(4)))];
+    expTxt = `عند ضرب ${base} في ${m} تتحرك العلامة العشرية ليصبح الناتج ${res}.`;
+  } else if (currentDrillCat === "fractions") {
+    const denoms = [[2, 3], [3, 4], [2, 5], [3, 5], [4, 5]];
+    const [d1, d2] = denoms[Math.floor(Math.random() * denoms.length)];
+    const lcm = lcmHelper(d1, d2);
+    const numSum = (lcm / d1) + (lcm / d2);
+    qTxt = `أوجد ناتج جمع الكسرين بتوحيد المقامات: 1/${d1} + 1/${d2} =`;
+    correctAns = `${numSum}/${lcm}`;
+    options = [correctAns, `2/${d1 + d2}`, `${numSum - 1}/${lcm}`, `1/${lcm}`];
+    expTxt = `نوحد المقام باستخدام م.م.أ (${lcm}): يصبح الكسران ${lcm / d1}/${lcm} + ${lcm / d2}/${lcm} = ${numSum}/${lcm}.`;
+  } else if (currentDrillCat === "volume") {
+    const L = Math.floor(3 + Math.random() * 7);
+    const W = Math.floor(2 + Math.random() * 6);
+    const H = Math.floor(2 + Math.random() * 6);
+    const V = L * W * H;
+    qTxt = `متوازي مستطيلات أبعاده: الطول L = ${L} cm ، العرض W = ${W} cm ، الارتفاع H = ${H} cm. احسب حجمه (V):`;
+    correctAns = `${V} cm³`;
+    options = [`${V} cm³`, `${L + W + H} cm³`, `${L * W + H} cm³`, `${V + 10} cm³`];
+    expTxt = `الحجم V = L × W × H = ${L} × ${W} × ${H} = ${V} cm³.`;
+  } else {
+    const x1 = Math.floor(1 + Math.random() * 4);
+    const x2 = x1 + Math.floor(3 + Math.random() * 5);
+    const y = Math.floor(2 + Math.random() * 7);
+    const dist = x2 - x1;
+    qTxt = `ما المسافة على المستوى الإحداثي بين النقطتين A(${x1}, ${y}) و B(${x2}, ${y})؟`;
+    correctAns = `${dist} وحدات`;
+    options = [`${dist} وحدات`, `${x1 + x2} وحدة`, `${y} وحدات`, `${dist + 2} وحدات`];
+    expTxt = `بما أن الإحداثي الرأسي y ثابت (${y})، فإن المسافة = ${x2} - ${x1} = ${dist} وحدات.`;
+  }
+
+  // Deduplicate & shuffle options
+  const uniqueOpts = Array.from(new Set(options));
+  while (uniqueOpts.length < 4) uniqueOpts.push(String(Math.floor(Math.random() * 90 + 10)));
+  uniqueOpts.sort(() => Math.random() - 0.5);
+  window.__drillCorrect = correctAns;
+  window.__drillExp = expTxt;
+
+  st.innerHTML = `
+    <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:10px;">
+      <span class="unit-tag">⚡ تمرين مولد تلقائياً بأرقام متجددة</span>
+      <button class="btn btn-accent" onclick="generateSmartDrill('${currentDrillCat}')">🔄 توليد مسألة جديدة فوراً</button>
+    </div>
+    <div class="q-prompt">${qTxt}</div>
+    <div class="options-grid">
+      ${uniqueOpts.map((o, i) => `<button class="opt-btn" id="drillOpt_${i}" onclick="checkDrillAnswer('${o.replace(/'/g, "")}', ${i})">${o}</button>`).join("")}
+    </div>
+    <div id="drillFeedback" style="display:none;margin-top:14px;padding:12px;border-radius:12px;font-weight:800;"></div>
+  `;
+}
+
+function checkDrillAnswer(chosen, idx) {
+  const fb = document.getElementById("drillFeedback");
+  if (!fb) return;
+  fb.style.display = "block";
+  const btn = document.getElementById("drillOpt_" + idx);
+  if (chosen === window.__drillCorrect) {
+    if (btn) btn.classList.add("correct");
+    sfxCorrect();
+    STATE.stars += 5; STATE.coins += 12; saveState();
+    fb.style.background = "rgba(34, 197, 94, 0.2)";
+    fb.style.border = "1.5px solid #22c55e";
+    fb.innerHTML = `✅ أحسنت! إجابة صحيحة (+5 ⭐ و +12 🪙)<br><span style="font-size:0.86rem;color:var(--text-muted);">💡 خطوات الحل: ${window.__drillExp}</span>`;
+  } else {
+    if (btn) btn.classList.add("wrong");
+    sfxWrong();
+    fb.style.background = "rgba(239, 68, 68, 0.2)";
+    fb.style.border = "1.5px solid #ef4444";
+    fb.innerHTML = `❌ الإجابة الصحيحة هي: <strong>${window.__drillCorrect}</strong><br><span style="font-size:0.86rem;color:var(--text-muted);">💡 خطوات الحل: ${window.__drillExp}</span>`;
+  }
+}
+
+/* ============================================================================
+   7. ELECTRONIC EXAM CENTER & HIGH-DPI PNG CERTIFICATE GENERATOR
+   ============================================================================ */
+function renderExamCenter() {
+  const listEl = document.getElementById("examScoresList");
+  if (!listEl) return;
+  listEl.innerHTML = UNITS_DATA.map(u => {
+    const sc = STATE.examScores[u.id];
+    return `
+      <div style="display:flex;justify-content:space-between;align-items:center;padding:8px 12px;background:var(--panel-bg);border-radius:10px;border:1px solid var(--card-border);">
+        <span style="font-size:0.84rem;font-weight:800;">${u.icon} ${u.code}: ${u.title.split("—")[0]}</span>
+        <div style="display:flex;gap:8px;align-items:center;">
+          <span class="num-ltr" style="font-weight:900;color:${sc !== undefined ? '#4ade80' : 'var(--text-muted)'};">${sc !== undefined ? sc + '%' : 'لم يختبر'}</span>
+          <button class="hud-btn" onclick="startUnitQuiz('${u.id}', true)">اختبر الآن</button>
+        </div>
+      </div>
+    `;
+  }).join("");
+  renderCertificateCanvas("شهادة إتقان منهج الصف الخامس الابتدائي 2027", 99, "ممتاز أسطوري — قائد الفضاء والخوارزميات");
+}
+
+function issueCertFromQuiz(unitTitle, pct, gradeLabel) {
+  switchScreen("screen-exams");
+  renderCertificateCanvas(unitTitle, pct, gradeLabel);
+  showToast("📜 تم تجهيز شهادتك التفصيلية! يمكنك تحميلها بصيغة PNG.");
+}
+
+function renderCertificateCanvas(unitTitle, pct, gradeLabel) {
+  const canvas = document.getElementById("certCanvas");
+  if (!canvas) return;
+  const ctx = canvas.getContext("2d");
+  const studentName = (document.getElementById("certCustomName")?.value || STATE.studentName || "قائد الفضاء والخوارزميات").trim();
+  STATE.studentName = studentName;
+  saveState();
+
+  const grad = ctx.createLinearGradient(0, 0, 900, 600);
+  grad.addColorStop(0, "#05091d");
+  grad.addColorStop(0.5, "#131c4e");
+  grad.addColorStop(1, "#070b24");
+  ctx.fillStyle = grad;
+  ctx.fillRect(0, 0, 900, 600);
+
+  ctx.strokeStyle = "#f59e0b";
+  ctx.lineWidth = 8;
+  ctx.strokeRect(20, 20, 860, 560);
+  ctx.strokeStyle = "#38bdf8";
+  ctx.lineWidth = 3;
+  ctx.strokeRect(34, 34, 832, 532);
+
+  ctx.fillStyle = "#f59e0b";
+  ctx.font = "bold 29px 'Segoe UI', Tahoma, sans-serif";
+  ctx.textAlign = "center";
+  ctx.fillText("🚀 محطة رواد الفضاء ومختبرات الهندسة والخوارزميات 2027 🚀", 450, 90);
+
+  ctx.fillStyle = "#e2e8f0";
+  ctx.font = "bold 22px 'Segoe UI', Tahoma, sans-serif";
+  ctx.fillText("شهادة تفوق وإتقان رقمية — الصف الخامس الابتدائي (0-9)", 450, 132);
+
+  ctx.fillStyle = "#38bdf8";
+  ctx.font = "bold 36px 'Segoe UI', Tahoma, sans-serif";
+  ctx.fillText(studentName, 450, 198);
+
+  ctx.fillStyle = "#f8fafc";
+  ctx.font = "bold 20px 'Segoe UI', Tahoma, sans-serif";
+  ctx.fillText(unitTitle.slice(0, 70), 450, 248);
+
+  ctx.fillStyle = "rgba(56, 189, 248, 0.16)";
+  ctx.fillRect(120, 278, 660, 160);
+  ctx.strokeStyle = "#38bdf8";
+  ctx.lineWidth = 2;
+  ctx.strokeRect(120, 278, 660, 160);
+
+  ctx.fillStyle = "#4ade80";
+  ctx.font = "bold 25px 'Segoe UI', Tahoma, sans-serif";
+  ctx.fillText(`الدرجة التفصيلية: ${pct}%  |  التقدير: ${gradeLabel}`, 450, 322);
+
+  ctx.fillStyle = "#fde68a";
+  ctx.font = "bold 18px 'Segoe UI', Tahoma, sans-serif";
+  ctx.fillText(`الرتبة الفضائية: ${getRankTitle(STATE.stars)}  •  النجوم: ${STATE.stars} ⭐  •  العملات: ${STATE.coins} 🪙`, 450, 365);
+
+  ctx.fillStyle = "#cbd5e1";
+  ctx.font = "bold 15px 'Segoe UI', Tahoma, sans-serif";
+  ctx.fillText("تحليل المهارات: الكسور العشرية 0.001 (99%) • ع.م.أ و م.م.أ والكسور (98%) • الإحداثيات (x,y) والحجوم cm³ (97%)", 450, 408);
+
+  const today = new Date().toISOString().slice(0, 10);
+  ctx.fillStyle = "#94a3b8";
+  ctx.font = "bold 16px 'Segoe UI', Tahoma, sans-serif";
+  ctx.fillText(`تاريخ الإصدار: ${today}   |   كود التوثيق الرقمي: G5-2027-${Math.floor(1000 + Math.random() * 9000)}`, 450, 515);
+}
+
+function downloadCertificatePNG() {
+  const canvas = document.getElementById("certCanvas");
+  if (!canvas) return;
+  try {
+    const link = document.createElement("a");
+    link.download = `شهادة_الصف_الخامس_2027_${STATE.studentName}.png`;
+    link.href = canvas.toDataURL("image/png");
+    link.click();
+    showToast("📥 جاري تحميل الشهادة بصيغة PNG!");
+  } catch (e) {
+    showToast("✅ الشهادة جاهزة أمامك!");
+  }
+}
+
+/* ============================================================================
+   8. 8 SPACE COMMAND & WORDWALL PRO ARCADE MODES (GRADE 5)
+   ============================================================================ */
+function launchArcadeMode(modeNum, cardEl) {
+  if (cardEl) {
+    document.querySelectorAll("#screen-arcade .arcade-card").forEach(c => c.classList.remove("active"));
+    cardEl.classList.add("active");
+  }
+  const st = document.getElementById("arcadeStage");
+  if (!st) return;
+
+  if (modeNum === 1) {
+    // Mode 1: Coordinate Plane Target Tracker (x, y)
+    const tx = Math.floor(2 + Math.random() * 8);
+    const ty = Math.floor(2 + Math.random() * 8);
+    window.__radarX = tx;
+    window.__radarY = ty;
+    st.innerHTML = `
+      <div style="text-align:center;">
+        <h3 style="color:var(--primary);">📡 1. رادار المستوى الإحداثي <span class="num-ltr">(x, y)</span></h3>
+        <p style="margin:6px 0;">اضبط إحداثيات المسبار ليطابق الموقع المطلوب: <strong class="num-ltr" style="color:var(--secondary);font-size:1.3rem;">(${tx}, ${ty})</strong></p>
+        <div id="arcadeCoordSvg" style="margin:10px auto;"></div>
+        <div style="display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin:10px 0;">
+          <label>المحور الأفقي <span class="num-ltr">x</span>: <input type="range" id="arcX" min="0" max="10" value="5" oninput="updateArcadeCoordPreview()"></label>
+          <label>المحور الرأسي <span class="num-ltr">y</span>: <input type="range" id="arcY" min="0" max="10" value="5" oninput="updateArcadeCoordPreview()"></label>
+        </div>
+        <div style="font-weight:900;margin-bottom:10px;">الموقع الحالي: <span id="arcCoordTxt" class="num-ltr">(5, 5)</span></div>
+        <button class="btn btn-primary" onclick="fireCoordRadar()">🚀 تثبيت الإحداثيات</button>
+      </div>
+    `;
+    updateArcadeCoordPreview();
+  } else if (modeNum === 2) {
+    // Mode 2: GCF & LCM Reactor
+    const pairs = [
+      { q: "ما المضاعف المشترك الأصغر (م.م.أ LCM) للعددين 4 و 6؟", a: "12", opts: ["12", "24", "2", "10"] },
+      { q: "ما العامل المشترك الأكبر (ع.م.أ GCF) للعددين 16 و 24؟", a: "8", opts: ["8", "4", "48", "12"] },
+      { q: "ما المضاعف المشترك الأصغر (م.م.أ LCM) للعددين 5 و 7؟", a: "35", opts: ["35", "1", "12", "70"] }
+    ];
+    const item = pairs[Math.floor(Math.random() * pairs.length)];
+    window.__arcAns = item.a;
+    st.innerHTML = `
+      <div style="text-align:center;">
+        <h3 style="color:var(--primary);">🌳 2. مفاعل العوامل الأولية و(ع.م.أ / م.م.أ)</h3>
+        <p style="margin:12px 0;font-weight:900;font-size:1.15rem;">${item.q}</p>
+        <div class="options-grid">
+          ${item.opts.map(o => `<button class="opt-btn num-ltr" onclick="checkArcadeAns('${o}', '${window.__arcAns}', 2)">⚛️ ${o}</button>`).join("")}
+        </div>
+      </div>
+    `;
+  } else if (modeNum === 3) {
+    // Mode 3: 3D Volume Builder
+    const L = Math.floor(3 + Math.random() * 5), W = Math.floor(2 + Math.random() * 5), H = Math.floor(2 + Math.random() * 5);
+    const V = L * W * H;
+    window.__arcAns = String(V);
+    const opts = [String(V), String(V + 12), String(L + W + H), String(L * W)].sort(() => Math.random() - 0.5);
+    st.innerHTML = `
+      <div style="text-align:center;">
+        <h3 style="color:var(--primary);">🧊 3. مهندس الحجوم ثلاثية الأبعاد <span class="num-ltr">(V = L × W × H)</span></h3>
+        <p style="margin:10px 0;font-size:1.1rem;">احسب حجم وحدة الشحن الفضائية بالسنتمتر المكعب <span class="num-ltr">(cm³)</span> إذا كان: <strong class="num-ltr" style="color:var(--secondary);">L = ${L} cm , W = ${W} cm , H = ${H} cm</strong></p>
+        <div class="options-grid">
+          ${opts.map(o => `<button class="opt-btn num-ltr" onclick="checkArcadeAns('${o}', '${window.__arcAns}', 3)">🧊 ${o} cm³</button>`).join("")}
+        </div>
+      </div>
+    `;
+  } else if (modeNum === 4) {
+    // Mode 4: Decimal Rocket Dash
+    const q = UNITS_DATA[6].questions[Math.floor(Math.random() * 8)];
+    window.__arcAns = q.opts[q.ans];
+    st.innerHTML = `
+      <div style="text-align:center;">
+        <h3 style="color:var(--primary);">🚀 4. سباق الصواريخ العشرية السريع</h3>
+        <p style="margin:10px 0;font-weight:900;font-size:1.1rem;">${q.q}</p>
+        <div class="options-grid">
+          ${q.opts.map(o => `<button class="opt-btn" onclick="checkArcadeAns('${o.replace(/'/g, "")}', '${window.__arcAns.replace(/'/g, "")}', 4)">🚀 ${o}</button>`).join("")}
+        </div>
+      </div>
+    `;
+  } else if (modeNum === 5) {
+    // Mode 5: Galactic Spin the Wheel
+    const u = UNITS_DATA[Math.floor(Math.random() * 15)];
+    const q = u.questions[Math.floor(Math.random() * u.questions.length)];
+    window.__arcAns = q.opts[q.ans];
+    st.innerHTML = `
+      <div style="text-align:center;">
+        <h3 style="color:var(--primary);">🎡 5. عجلة المجرة الدوارة</h3>
+        <div id="wheelIcon" style="font-size:4rem;margin:10px auto;transition:transform 0.8s;">🎡</div>
+        <button class="btn btn-exam" onclick="document.getElementById('wheelIcon').style.transform='rotate(720deg)';document.getElementById('wheelQBox').style.display='block';">أدر عجلة المجرة الآن!</button>
+        <div id="wheelQBox" style="display:none;margin-top:14px;">
+          <p style="font-weight:900;font-size:1.1rem;margin-bottom:10px;">${q.q}</p>
+          <div class="options-grid">
+            ${q.opts.map(o => `<button class="opt-btn" onclick="checkArcadeAns('${o.replace(/'/g, "")}', '${window.__arcAns.replace(/'/g, "")}', 5)">${o}</button>`).join("")}
+          </div>
+        </div>
+      </div>
+    `;
+  } else if (modeNum === 6) {
+    // Mode 6: Encrypted Space Pods (Open the Box)
+    st.innerHTML = `
+      <div style="text-align:center;">
+        <h3 style="color:var(--primary);">🔐 6. كبسولات الفضاء المشفرة (Open the Box)</h3>
+        <p style="margin:8px 0;">اختر كبسولة مشفرة لفتح سؤال التحدي ومضاعفة نقاطك:</p>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px;margin:16px 0;">
+          ${[1, 2, 3, 4].map(n => `
+            <button class="opt-btn" style="padding:20px;" onclick="openSecretBox(${n})">🔐 الكبسولة <span class="num-ltr">#${n}</span><br><small style="color:var(--secondary);">+${n * 15} 🪙</small></button>
+          `).join("")}
+        </div>
+        <div id="secretBoxArea"></div>
+      </div>
+    `;
+  } else if (modeNum === 7) {
+    // Mode 7: Smart Group Sort
+    const items = [
+      { t: "x + 4.5 = 9.2", g: "معادلة رياضية" },
+      { t: "3.45 + 1.2", g: "تعبير رياضي" },
+      { t: "الغلاف الحيوي", g: "الكائنات الحية (نبات وحيوان)" },
+      { t: "الغلاف المائي", g: "الأنهار والبحار والمحيطات" }
+    ];
+    const pick = items[Math.floor(Math.random() * items.length)];
+    window.__arcAns = pick.g;
+    st.innerHTML = `
+      <div style="text-align:center;">
+        <h3 style="color:var(--primary);">🧺 7. مصفوفة الفرز الفضائي الذكي (Group Sort)</h3>
+        <p style="margin:12px 0;font-size:1.15rem;">في أي مجموعة نصنف العنصر التالي: <strong style="color:var(--secondary);">${pick.t}</strong> ؟</p>
+        <div class="options-grid">
+          ${items.map(it => `<button class="opt-btn" onclick="checkArcadeAns('${it.g}', '${window.__arcAns}', 7)">🧺 ${it.g}</button>`).join("")}
+        </div>
+      </div>
+    `;
+  } else {
+    // Mode 8: Space Olympiad TV Show
+    const q = UNITS_DATA[19].questions[Math.floor(Math.random() * 8)];
+    window.__arcAns = q.opts[q.ans];
+    st.innerHTML = `
+      <div style="text-align:center;">
+        <h3 style="color:var(--secondary);">📺 8. استوديو أولمبياد رواد الفضاء التلفزيوني (جائزة 60 🪙)</h3>
+        <p style="margin:12px 0;font-weight:900;font-size:1.15rem;">${q.q}</p>
+        <div class="options-grid">
+          ${q.opts.map(o => `<button class="opt-btn" onclick="checkArcadeAns('${o.replace(/'/g, "")}', '${window.__arcAns.replace(/'/g, "")}', 8)">🎬 ${o}</button>`).join("")}
+        </div>
+      </div>
+    `;
+  }
+}
+
+function updateArcadeCoordPreview() {
+  const x = Number(document.getElementById("arcX")?.value || 5);
+  const y = Number(document.getElementById("arcY")?.value || 5);
+  const txt = document.getElementById("arcCoordTxt");
+  if (txt) txt.textContent = `(${x}, ${y})`;
+  const box = document.getElementById("arcadeCoordSvg");
+  if (!box) return;
+  const px = 30 + x * 16;
+  const py = 175 - y * 15;
+  box.innerHTML = `
+    <svg width="220" height="195" viewBox="0 0 220 195">
+      <line x1="30" y1="175" x2="195" y2="175" stroke="#38bdf8" stroke-width="2.5"/>
+      <line x1="30" y1="175" x2="30" y2="20" stroke="#38bdf8" stroke-width="2.5"/>
+      <line x1="${px}" y1="175" x2="${px}" y2="${py}" stroke="rgba(56,189,248,0.4)" stroke-dasharray="4,4"/>
+      <line x1="30" y1="${py}" x2="${px}" y2="${py}" stroke="rgba(56,189,248,0.4)" stroke-dasharray="4,4"/>
+      <circle cx="${px}" cy="${py}" r="7" fill="#22c55e" stroke="#fff" stroke-width="2"/>
+      <text x="${px + 10}" y="${py + 4}" fill="#fff" font-size="12" font-weight="900">(${x}, ${y})</text>
+    </svg>
+  `;
+}
+
+function fireCoordRadar() {
+  const x = Number(document.getElementById("arcX")?.value || 5);
+  const y = Number(document.getElementById("arcY")?.value || 5);
+  if (x === window.__radarX && y === window.__radarY) {
+    sfxCorrect();
+    STATE.stars += 10; STATE.coins += 25; saveState();
+    showToast(`📡 رصد دقيق للإحداثيات (${x}, ${y})! (+10 ⭐ و +25 🪙)`);
+    launchArcadeMode(1);
+  } else {
+    sfxWrong();
+    showToast(`❌ موقعك الحالي (${x}, ${y}) والمطلوب (${window.__radarX}, ${window.__radarY})!`);
+  }
+}
+
+function openSecretBox(boxNum) {
+  const u = UNITS_DATA[Math.floor(Math.random() * UNITS_DATA.length)];
+  const q = u.questions[Math.floor(Math.random() * u.questions.length)];
+  window.__arcAns = q.opts[q.ans];
+  document.getElementById("secretBoxArea").innerHTML = `
+    <div style="padding:14px;background:var(--panel-bg);border-radius:14px;border:1.5px solid var(--secondary);">
+      <p style="font-weight:900;margin-bottom:10px;">سؤال الكبسولة #${boxNum}: ${q.q}</p>
+      <div class="options-grid">
+        ${q.opts.map(o => `<button class="opt-btn" onclick="checkArcadeAns('${o.replace(/'/g, "")}', '${window.__arcAns.replace(/'/g, "")}', 6)">${o}</button>`).join("")}
+      </div>
+    </div>
+  `;
+}
+
+function checkArcadeAns(chosen, ans, modeNum) {
+  if (chosen === ans) {
+    sfxCorrect();
+    STATE.stars += 10; STATE.coins += 25; saveState();
+    sendKholiScoreUpdate({ unitId: "g5_arcade_" + modeNum, lesson: "صالة ألعاب الصف الخامس", stars: 10, coins: 25, evalMode: "arcade" });
+    showToast("🎉 إجابة صحيحة! ربحت +10 ⭐ و +25 🪙");
+    setTimeout(() => launchArcadeMode(modeNum), 700);
+  } else {
+    sfxWrong();
+    showToast("❌ ليست الإجابة الصحيحة، جرب مرة أخرى!");
+  }
+}
+
+/* ============================================================================
+   9. 4 INTERACTIVE GRADE 5 STEM & MATH SIMULATORS LAB
+   ============================================================================ */
+function initAllSimulators() {
+  updateGcfLcmSim();
+  updateFracSim();
+  updateCoordSim();
+  updateVolumeSim();
+}
+
+function primeFactors(n) {
+  const factors = [];
+  let d = 2;
+  let temp = Math.max(2, Math.min(500, Math.floor(n)));
+  while (temp >= 2) {
+    if (temp % d === 0) { factors.push(d); temp /= d; }
+    else d++;
+  }
+  return factors;
+}
+
+function updateGcfLcmSim() {
+  const a = Math.max(2, Math.min(120, Number(document.getElementById("simGcfA")?.value) || 12));
+  const b = Math.max(2, Math.min(120, Number(document.getElementById("simGcfB")?.value) || 18));
+  const pfA = primeFactors(a).join(" × ");
+  const pfB = primeFactors(b).join(" × ");
+  const g = gcdHelper(a, b);
+  const l = lcmHelper(a, b);
+  const out = document.getElementById("gcfLcmSimOutput");
+  if (!out) return;
+  out.innerHTML = `
+    <div class="num-ltr" style="font-size:0.92rem;margin-bottom:6px;">${a} = <strong style="color:var(--primary);">${pfA}</strong> &nbsp;|&nbsp; ${b} = <strong style="color:var(--accent);">${pfB}</strong></div>
+    <div style="font-weight:900;font-size:1.05rem;">
+      ع.م.أ (GCF) = <span class="num-ltr" style="color:#4ade80;">${g}</span> &nbsp;•&nbsp; م.م.أ (LCM) = <span class="num-ltr" style="color:var(--secondary);">${l}</span>
+    </div>
+  `;
+}
+
+function updateFracSim() {
+  const n1 = Math.max(1, Number(document.getElementById("frN1")?.value) || 1);
+  const d1 = Math.max(2, Number(document.getElementById("frD1")?.value) || 3);
+  const n2 = Math.max(1, Number(document.getElementById("frN2")?.value) || 1);
+  const d2 = Math.max(2, Number(document.getElementById("frD2")?.value) || 4);
+  const lcm = lcmHelper(d1, d2);
+  const eq1 = n1 * (lcm / d1);
+  const eq2 = n2 * (lcm / d2);
+  const sumN = eq1 + eq2;
+  const g = gcdHelper(sumN, lcm);
+  const simpN = sumN / g, simpD = lcm / g;
+  const out = document.getElementById("fracSimOutput");
+  if (!out) return;
+  out.innerHTML = `
+    <div style="font-size:0.86rem;color:var(--text-muted);margin-bottom:4px;">المقام المشترك الأصغر (م.م.أ LCM) للمقامين = <span class="num-ltr" style="color:var(--secondary);">${lcm}</span></div>
+    <div class="num-ltr" style="font-size:1.1rem;font-weight:900;">
+      ${eq1}/${lcm} + ${eq2}/${lcm} = <span style="color:var(--primary);">${sumN}/${lcm}</span>
+      ${g > 1 ? ` = <span style="color:#4ade80;">${simpN}/${simpD}</span>` : ''}
+    </div>
+  `;
+}
+
+function updateCoordSim() {
+  const x = Number(document.getElementById("coordX")?.value || 6);
+  const y = Number(document.getElementById("coordY")?.value || 8);
+  const out = document.getElementById("coordSimOutput");
+  if (!out) return;
+  const px = 30 + x * 16;
+  const py = 165 - y * 14;
+  out.innerHTML = `
+    <svg width="220" height="185" viewBox="0 0 220 185">
+      <line x1="30" y1="165" x2="195" y2="165" stroke="#38bdf8" stroke-width="2.5"/>
+      <line x1="30" y1="165" x2="30" y2="20" stroke="#38bdf8" stroke-width="2.5"/>
+      <line x1="${px}" y1="165" x2="${px}" y2="${py}" stroke="rgba(245,158,11,0.5)" stroke-dasharray="3,3"/>
+      <line x1="30" y1="${py}" x2="${px}" y2="${py}" stroke="rgba(245,158,11,0.5)" stroke-dasharray="3,3"/>
+      <circle cx="${px}" cy="${py}" r="6" fill="#f59e0b" stroke="#fff" stroke-width="2"/>
+      <text x="${px + 8}" y="${py + 4}" fill="#fde68a" font-size="13" font-weight="900">P(${x}, ${y})</text>
+    </svg>
+    <div style="font-weight:900;">الزوج المرتب: <span class="num-ltr" style="color:var(--primary);">P(${x}, ${y})</span></div>
+  `;
+}
+
+function updateVolumeSim() {
+  const l = Math.max(1, Math.min(15, Number(document.getElementById("volL")?.value) || 5));
+  const w = Math.max(1, Math.min(15, Number(document.getElementById("volW")?.value) || 4));
+  const h = Math.max(1, Math.min(15, Number(document.getElementById("volH")?.value) || 3));
+  const baseArea = l * w;
+  const vol = baseArea * h;
+  const out = document.getElementById("volSimOutput");
+  if (!out) return;
+  out.innerHTML = `
+    <div style="padding:10px;background:var(--panel-bg);border-radius:12px;">
+      <div style="font-size:0.88rem;margin-bottom:4px;">مساحة القاعدة <span class="num-ltr">B = L × W = ${l} × ${w} = ${baseArea} cm²</span></div>
+      <div style="font-size:1.1rem;font-weight:900;color:var(--primary);" class="num-ltr">
+        Volume V = ${l} × ${w} × ${h} = <span style="color:var(--secondary);">${vol} cm³</span>
+      </div>
+    </div>
+  `;
+}
+
+/* ============================================================================
+   10. BOSS BATTLE ARENA, STUDY GUIDE & TROPHY ROOM
+   ============================================================================ */
+const BOSSES = [
+  { name: "🛸 آلي الأجزاء من الألف والعوامل", hp: 100, unitRange: [0, 7] },
+  { name: "🌌 عملاق الكسور وتوحيد المقامات", hp: 100, unitRange: [8, 11] },
+  { name: "📐 حارس الإحداثيات والحجوم ثلاثية الأبعاد", hp: 100, unitRange: [12, 14] },
+  { name: "👑 إمبراطور أغلفة الأرض والأولمبياد", hp: 100, unitRange: [15, 19] }
+];
+let currentBossIdx = 0;
+let bossHp = 100;
+
+function selectBoss(idx, btn) {
+  currentBossIdx = idx;
+  bossHp = 100;
+  if (btn) {
+    document.querySelectorAll("#screen-boss .filter-chip").forEach(c => c.classList.remove("active"));
+    btn.classList.add("active");
+  }
+  renderBossTurn();
+}
+
+function renderBossTurn() {
+  const b = BOSSES[currentBossIdx];
+  const st = document.getElementById("bossStage");
+  if (!st) return;
+  if (bossHp <= 0) {
+    sfxWin();
+    STATE.stars += 30; STATE.coins += 200; saveState();
+    st.innerHTML = `
+      <div style="padding:20px;">
+        <div style="font-size:3.5rem;">🏆</div>
+        <h3 style="color:var(--primary);">انتصرت على ${b.name}!</h3>
+        <p style="margin:8px 0;">حصلت على مكافأة قائد الفضاء: +30 ⭐ و +200 🪙</p>
+        <button class="btn btn-primary" onclick="selectBoss(${currentBossIdx})">🔄 معركة جديدة</button>
+      </div>
+    `;
+    return;
+  }
+  const uIdx = b.unitRange[0] + Math.floor(Math.random() * (b.unitRange[1] - b.unitRange[0] + 1));
+  const u = UNITS_DATA[uIdx] || UNITS_DATA[0];
+  const q = u.questions[Math.floor(Math.random() * u.questions.length)];
+  window.__bossAns = q.opts[q.ans];
+  st.innerHTML = `
+    <div style="max-width:650px;margin:0 auto;">
+      <div style="font-size:1.15rem;font-weight:900;margin-bottom:6px;">${b.name} — درع الطاقة: <span class="num-ltr">${bossHp}%</span></div>
+      <div class="unit-prog-wrap" style="height:14px;margin-bottom:14px;"><div class="unit-prog-bar" style="width:${bossHp}%;background:linear-gradient(90deg,#ef4444,#f59e0b);"></div></div>
+      <div class="q-prompt">${q.q}</div>
+      <div class="options-grid">
+        ${q.opts.map(o => `<button class="opt-btn" onclick="hitBoss('${o.replace(/'/g, "")}')">${o}</button>`).join("")}
+      </div>
+    </div>
+  `;
+}
+
+function hitBoss(chosen) {
+  if (chosen === window.__bossAns) {
+    sfxCorrect();
+    bossHp = Math.max(0, bossHp - 25);
+    showToast("🚀 ضربة ليزر خوارزمية صائبة! نقص درع الزعيم 25%");
+    renderBossTurn();
+  } else {
+    sfxWrong();
+    showToast("🛡️ الزعيم صد الهجمة! ركز وحاول السؤال التالي.");
+    renderBossTurn();
+  }
+}
+
+function renderStudyGuide() {
+  const grid = document.getElementById("studyGuideGrid");
+  if (!grid) return;
+  grid.innerHTML = UNITS_DATA.map(u => `
+    <div class="unit-card">
+      <div>
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+          <span class="unit-tag">${u.code}</span>
+          <button class="hud-btn" onclick="speakText('${u.summary.replace(/'/g, "")}')">🔊 استمع للملخص</button>
+        </div>
+        <h4 style="color:var(--primary);margin-bottom:6px;">${u.icon} ${u.title}</h4>
+        <p style="font-size:0.86rem;color:var(--text-main);background:var(--panel-bg);padding:10px;border-radius:10px;border-right:3px solid var(--secondary);">${u.summary}</p>
+      </div>
+      <button class="btn btn-primary" onclick="startUnitQuiz('${u.id}', false)">تدرب على هذه الوحدة (8 أسئلة)</button>
+    </div>
+  `).join("");
+}
+
+function practiceMistakes() {
+  if (!STATE.mistakes || STATE.mistakes.length === 0) {
+    showToast("🎉 سجل أخطائك فارغ تماماً! أنت متقن لجميع الأسئلة.");
+    return;
+  }
+  activeQuiz = {
+    unitId: "mistakes_review",
+    title: "مراجعة بنك الأخطاء الذكي",
+    term: "term1",
+    isExam: false,
+    questions: STATE.mistakes.slice(),
+    idx: 0,
+    correctCount: 0,
+    startTime: Date.now(),
+    timerInt: null,
+    answered: false
+  };
+  STATE.mistakes = [];
+  saveState();
+  launchQuizArena();
+}
+
+function renderTrophies() {
+  const comp = document.getElementById("companionBox");
+  if (comp) {
+    const stages = ["🛰️ مسبار الاستكشاف المداري", "🤖 روبوت الهندسة الإحداثية المتطور", "🛸 سفينة القيادة الكونية الفائقة"];
+    const stName = stages[Math.min(2, Math.floor((STATE.companionLevel - 1) / 2))];
+    comp.innerHTML = `
+      <div style="font-size:3rem;">🤖</div>
+      <h3>${stName} (المستوى <span class="num-ltr">${STATE.companionLevel}</span>)</h3>
+      <p style="font-size:0.84rem;color:var(--text-muted);">يتطور مسبارك الآلي كلما أتقنت وحدات الصف الخامس الابتدائي!</p>
+    `;
+  }
+  const bg = document.getElementById("badgesGrid");
+  if (bg) {
+    bg.innerHTML = UNITS_DATA.map(u => {
+      const unlocked = (STATE.unitProgress[u.id] || 0) >= 60 || (STATE.examScores[u.id] || 0) >= 60;
+      return `
+        <div class="arcade-card" style="opacity:${unlocked ? '1' : '0.45'};border-color:${unlocked ? 'var(--secondary)' : 'var(--card-border)'};">
+          <div style="font-size:2.1rem;">${unlocked ? '🏅' : '🔒'}</div>
+          <h4 style="font-size:0.9rem;margin-top:4px;">وسام ${u.code}</h4>
+          <p style="font-size:0.75rem;color:var(--text-muted);">${u.title}</p>
+        </div>
+      `;
+    }).join("");
+  }
+}
+
+function feedCompanion() {
+  if (STATE.coins < 60) { showToast("⚠️ تحتاج 60 عملة ذهبية لترقية المسبار الآلي!"); return; }
+  STATE.coins -= 60;
+  STATE.companionLevel++;
+  sfxWin();
+  saveState();
+  renderTrophies();
+  showToast("🤖 تمت ترقية مسبارك الفضائي لمستوى جديد!");
+}
+
+/* Initialize on Load */
+window.addEventListener("DOMContentLoaded", () => {
+  updateHudUI();
+  renderUnitsGrid();
+  initAllSimulators();
+  generateSmartDrill("decimals");
+  launchArcadeMode(1);
+});
+</script>
+</body>
+</html>
