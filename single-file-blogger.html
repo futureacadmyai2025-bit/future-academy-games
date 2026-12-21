@@ -423,6 +423,12 @@ body[data-theme="night"] .section-title{color:var(--gold-bright)}
     <!-- اكتشف والمهارات الحياتية -->
     <section id="view-discover" class="view" hidden></section>
 
+    <!-- المراجعات النهائية ونماذج الامتحانات -->
+    <section id="view-finals" class="view" hidden>
+      <div id="finalsHome"></div>
+      <div id="finalsPlayer" class="player-area" hidden></div>
+    </section>
+
     <!-- لوحة الشرف -->
     <section id="view-leaderboard" class="view" hidden></section>
 
@@ -9532,6 +9538,46 @@ window.FA_LIFESKILLS = {
 
 </script>
 <script>
+// المراجعات النهائية ونماذج الامتحانات المولّدة — إعدادات القسم
+// النموذج يُولّد آليًا من بنوك المنصة الحالية مجمّعة على مستوى الدروس،
+// مع تغطية متوازنة لكل وحدات الترم (سؤال على الأقل من كل وحدة)،
+// واستبعاد أسئلة النماذج السابقة للطالب حتى تتجدد الاختبارات باستمرار.
+// مواصفات أقسام الورقة مستوحاة من بنية أوراق امتحانات نصف العام
+// في الكتب الخارجية ومواصفات الورقة الامتحانية (أقسام المادة)،
+ // ومُكيفة على أنشطة المنصة التفاعلية (اختيار/صح-خطأ/إكمال/كتابة ناتج/ترتيب).
+window.FA_FINALS = {
+  // عدد أسئلة النموذج وزمنه بالثواني حسب الشريحة العمرية
+  counts: { early: 15, mid: 20, upper: 25 },
+  durations: { early: 1200, mid: 1800, upper: 2700 },
+  reviewCount: 12,
+  materialPass: 50,
+  // أقسام الورقة الامتحانية لكل مادة (تظهر للطالب في بطاقة النموذج)
+  blueprint: {
+    arabic: "فهم المقروء والنصوص • النحو والتراكيب والأساليب • الإملاء والمفردات • التعبير (ترتيب الجمل وإكمال المعنى)",
+    english: "Vocabulary • Grammar • Reading comprehension • Sentence building & completion",
+    math: "اختيار من متعدد • أكمل • حل مسائل خطوة خطوة (كتابة الناتج)",
+    science: "اختيار من متعدد • صح / خطأ • إكمال بالمصطلح العلمي الصحيح",
+    social: "اختيار من متعدد • صح / خطأ • إكمال (أماكن وأحداث وشخصيات)"
+  },
+  // نصائح مركزة قبل النموذج لكل مادة
+  tips: {
+    arabic: "اقرأ النص كاملًا أولًا، وحدّد في النحو ركني الجملة قبل الإجابة، وانتبه لعلامات الترقيم والإملاء في الكتابة.",
+    english: "Read the question carefully, use elimination, and check subject–verb agreement before choosing.",
+    math: "قدّر الناتج أولًا للتحقق من المعقولية، واكتب خطواتك على مهل، وراجِع الوحدات والقياس قبل التسليم.",
+    science: "اربط كل مصطلح بمثال من حياتك، وقارن بين الظواهر المتشابهة بكتابة الفرق بينها ذهنيًا.",
+    social: "اربط كل حدث بمكانه وزمانه على الخط الزمني، وميّز بين السبب والنتيجة في الأحداث التاريخية."
+  },
+  gradeWords: [
+    { min: 90, word: "ممتاز 🏆" },
+    { min: 75, word: "جيد جدًا 🌟" },
+    { min: 60, word: "جيد 👍" },
+    { min: 50, word: "مقبول 🌱" },
+    { min: 0, word: "يحتاج مراجعة مركزة 📚" }
+  ]
+};
+
+</script>
+<script>
 window.FA_ACTIVITIES = { sortSets: {
   math: {
     g1: [
@@ -9870,6 +9916,11 @@ function convDigits(s, hindi) {
   const str = String(s == null ? "" : s);
   return hindi ? str.replace(/[0-9]/g, (d) => AR_DIGITS[+d]) : str.replace(/[٠-٩]/g, (d) => String(AR_DIGITS.indexOf(d)));
 }
+function fmtClock(sec, gradeKey) {
+  const s = Math.max(0, Math.floor(sec || 0));
+  const str = Math.floor(s / 60) + ":" + String(s % 60).padStart(2, "0");
+  return convDigits(str, isHindiGrade(gradeKey));
+}
 function gradeWorldAllowed(worldId, gradeKey) {
   if ((worldId === "science" || worldId === "social") && isHindiGrade(gradeKey)) return false;
   return true;
@@ -9961,7 +10012,8 @@ const WORLDS = [
   { id: "social", kind: "subject", subjectId: "social", title: "الدراسات الاجتماعية", icon: "🗺️", color: "#92400E", desc: "وطني مصر تاريخًا وجغرافيا ومواطنة: من الحي والمحافظة إلى الفراعنة وحرب أكتوبر." },
   { id: "higher", kind: "higher", title: "المهارات العليا والأولمبياد", icon: "🧠", color: "#7C3AED", desc: "10 مسارات ذكاء رياضي: ميزان ومنطق وأنماط وألغاز هندسية بأربعة مستويات صعوبة." },
   { id: "mental", kind: "mental", title: "الحساب الذهني والسوروبان", icon: "🧮", color: "#D97706", desc: "عدّاد ياباني تفاعلي ورياضيات فيدا فورية وتحديات سرعة تنمّي الذاكرة البصرية." },
-  { id: "discover", kind: "discover", title: "اكتشف والمهارات الحياتية", icon: "🌱", color: "#059669", desc: "12 تطبيقًا لبناء الشخصية: ثقة وتواصل وتعاون وإدارة مشاعر ووقت وسلامة رقمية." }
+  { id: "discover", kind: "discover", title: "اكتشف والمهارات الحياتية", icon: "🌱", color: "#059669", desc: "12 تطبيقًا لبناء الشخصية: ثقة وتواصل وتعاون وإدارة مشاعر ووقت وسلامة رقمية." },
+  { id: "finals", kind: "finals", title: "المراجعات النهائية ونماذج الامتحانات", icon: "🏆", color: "#B45309", desc: "تلخيص ومراجعات ونماذج امتحانات مولّدة تغطي منهج الترم كله في كل المواد — بمؤقت ودرجة وتقرير أخطاء، ونموذج جديد في كل مرة." }
 ];
 const worldById = (id) => WORLDS.find((w) => w.id === id);
 const gradeVisible = (g) => S.visibility.grades[g] !== false;
@@ -10165,6 +10217,7 @@ function markRibbon() {
 function openWorld(id) {
   if (id === "hub") return showView("hub");
   if (id === "admin") return renderAdmin(), showView("admin");
+  if (id === "finals") { renderFinalsHub(); return showView("finals"); }
   currentWorldId = id;
   const w = worldById(id);
   if (!w) return;
@@ -10177,7 +10230,7 @@ function openWorld(id) {
 }
 function showView(name) {
   currentView = name;
-  ["hub", "subject", "higher", "mental", "discover", "leaderboard", "profile", "admin"].forEach((v) => { $("view-" + v).hidden = v !== name; });
+  ["hub", "subject", "higher", "mental", "discover", "leaderboard", "profile", "admin", "finals"].forEach((v) => { $("view-" + v).hidden = v !== name; });
   markRibbon(); window.scrollTo({ top: 0, behavior: S.settings.reducedMotion ? "auto" : "smooth" });
   if (name === "hub") renderHub();
 }
@@ -10287,6 +10340,7 @@ function renderHub() {
       else if (w.id === "higher") meta = "<span>🧩 10 مسارات</span><span>🎚️ 4 مستويات</span>";
       else if (w.id === "mental") meta = "<span>🧮 سوروبان</span><span>⚡ فيدا وسرعة</span>";
       else if (w.id === "discover") meta = "<span>🌱 مهارات لصفك</span><span>🎭 مواقف تفاعلية</span>";
+      else if (w.id === "finals") meta = "<span>🏆 نماذج مولّدة</span><span>⏱️ بمؤقت</span><span>📊 تقرير أخطاء</span>";
       return '<article class="world-card" style="--w:' + w.color + '">' +
         '<div class="world-card-icon">' + w.icon + "</div><h3>" + esc(w.title) + "</h3><p>" + esc(w.desc) + "</p>" +
         (meta ? '<div class="world-meta">' + meta + "</div>" : "") +
@@ -10564,6 +10618,10 @@ function runQuiz(container, cfg) {
   if (quizCleanup) { try { quizCleanup(); } catch (e) {} quizCleanup = null; }
   const p = me(); if (!p) return;
   const mode = cfg.mode || "formative";
+  const isExam = mode === "finalExam";
+  const examLog = [];
+  let examDone = false;
+  const examDeadline = isExam && cfg.durationSec ? Date.now() + cfg.durationSec * 1000 : 0;
   const band = document.body.dataset.band || "mid";
   let qs = cfg.questions.slice();
   if (mode === "diagnostic") qs = qs.slice(0, 5);
@@ -10576,7 +10634,14 @@ function runQuiz(container, cfg) {
     if (seenFirstTry.has(idx)) return;
     seenFirstTry.add(idx); firstAttempts++; if (isCorrect) firstCorrect++;
   }
-  const tick = setInterval(() => { const el = container.querySelector("[data-hud-timer]"); if (el) el.textContent = fmtNum(Math.floor((Date.now() - startAt) / 1000), cfg.gradeKey); }, 1000);
+  const tick = setInterval(() => {
+    const el = container.querySelector("[data-hud-timer]"); if (!el) return;
+    if (isExam && examDeadline) {
+      const rem = Math.max(0, Math.ceil((examDeadline - Date.now()) / 1000));
+      el.textContent = fmtClock(rem, cfg.gradeKey);
+      if (rem <= 0 && !examDone) { idx = qs.length; renderQ(); }
+    } else el.textContent = fmtNum(Math.floor((Date.now() - startAt) / 1000), cfg.gradeKey);
+  }, 1000);
   quizCleanup = () => clearInterval(tick);
   function mastery() { return firstAttempts ? Math.round((firstCorrect / firstAttempts) * 100) : 100; }
   function setMascot(kind) {
@@ -10594,7 +10659,7 @@ function runQuiz(container, cfg) {
       '<span class="hud-pill">📊 الإتقان <span data-hud-mastery>' + fmtNum(mastery(), cfg.gradeKey) + '</span>%</span>' +
       '<span class="hud-pill" data-hud-timer-pill>⏱️ <span data-hud-timer>٠</span> ث</span>' +
       '<span class="hud-pill">🏅 السؤال <span data-hud-pos>' + fmtNum(Math.min(idx + 1, qs.length), cfg.gradeKey) + "</span> / " + fmtNum(qs.length, cfg.gradeKey) + "</span></div>" +
-      '<div class="mascot-row"><span class="mascot-face" data-mascot-face>' + esc(p.avatar || "🦊") + '</span><span class="mascot-bubble" data-mascot-msg>هيا بنا يا بطل! 🎯 ركّز واختر الإجابة الصحيحة</span></div>';
+      '<div class="mascot-row"><span class="mascot-face" data-mascot-face>' + esc(p.avatar || "🦊") + '</span><span class="mascot-bubble" data-mascot-msg>' + (isExam ? "⏱️ نموذج بمؤقت وكشف درجات في النهاية — أجب بهدوء دون تلميحات!" : "هيا بنا يا بطل! 🎯 ركّز واختر الإجابة الصحيحة") + '</span></div>';
   }
   function showFeedback(text, cls) {
     const f = container.querySelector("[data-feedback]"); if (!f) return;
@@ -10611,6 +10676,14 @@ function runQuiz(container, cfg) {
     els = els || {};
     if (busy) return; busy = true;
     p.attempts++;
+    if (isExam) {
+      registerFirstTryOnce(isCorrect);
+      if (isCorrect) correct++;
+      examLog.push({ q: q, correct: !!isCorrect, chosenText: els.chosenText || "", unitIdx: q._unitIdx, unitTitle: q._unitTitle || "", lessonId: q._lessonId || "", lessonTitle: q._lessonTitle || "", lessonObj: q._lessonObj || null, unitObj: q._unitObj || null });
+      touch(p); saveState();
+      idx++; renderQ();
+      return;
+    }
     registerFirstTryOnce(isCorrect);
     if (isCorrect) {
       correct++; streak++; bestStreak = Math.max(bestStreak, streak);
@@ -10641,7 +10714,7 @@ function runQuiz(container, cfg) {
     }
   }
   function bindCommon(q) {
-    container.querySelector("[data-quiz-close]").addEventListener("click", () => { container.hidden = true; container.innerHTML = ""; if (quizCleanup) quizCleanup(); });
+    container.querySelector("[data-quiz-close]").addEventListener("click", () => { container.hidden = true; container.innerHTML = ""; if (quizCleanup) quizCleanup(); if (cfg.onClose) cfg.onClose(); });
     const tts = container.querySelector("[data-tts]");
     if (tts) tts.addEventListener("click", () => speak(q.q || cfg.lessonTitle));
     const hintBtn = container.querySelector("[data-hint]");
@@ -10657,17 +10730,23 @@ function runQuiz(container, cfg) {
   function controlsRow() {
     return '<div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px">' +
       '<button type="button" class="btn btn-ghost btn-sm" data-tts>🔊 اقرأ السؤال</button>' +
-      (mode !== "summative" ? '<button type="button" class="btn btn-ghost btn-sm" data-hint>💡 تلميح</button>' : "") +
-      '<button type="button" class="btn btn-ghost btn-sm" data-explain>💬 اشرح لي</button></div>';
+      (!isExam && mode !== "summative" ? '<button type="button" class="btn btn-ghost btn-sm" data-hint>💡 تلميح</button>' : "") +
+      (isExam ? "" : '<button type="button" class="btn btn-ghost btn-sm" data-explain>💬 اشرح لي</button>') + "</div>";
   }
   function bindMcq(q, btnSel) {
     const sel = btnSel || ".opt-btn";
     $$(sel, container).forEach((btn) => btn.addEventListener("click", () => {
       if (busy) return;
       const isCorrect = btn.dataset.opt === q.a;
-      $$(sel, container).forEach((b) => { b.disabled = true; if (b.dataset.opt === q.a) b.classList.add("correct"); });
-      if (!isCorrect) btn.classList.add("wrong");
+      if (isExam) {
+        $$(sel, container).forEach((b) => { b.disabled = true; });
+        btn.style.outline = "3px solid var(--w,#123A63)"; btn.style.outlineOffset = "2px";
+      } else {
+        $$(sel, container).forEach((b) => { b.disabled = true; if (b.dataset.opt === q.a) b.classList.add("correct"); });
+        if (!isCorrect) btn.classList.add("wrong");
+      }
       submitAnswer(isCorrect, q, {
+        chosenText: btn.dataset.opt,
         resetWrong: () => { hideFeedback(); $$(sel, container).forEach((b) => { b.disabled = false; b.classList.remove("wrong"); }); }
       });
     }));
@@ -10694,9 +10773,10 @@ function runQuiz(container, cfg) {
     checkBtn.addEventListener("click", () => {
       if (busy) return;
       const ok = sel.length === q.parts.length && sel.every((x, i) => x.i === i);
-      if (ok) $$("[data-order-chip]", poolBox).forEach((ch) => ch.classList.add("correct"));
-      if (!ok) seqBox.classList.add("shake");
+      if (ok && !isExam) $$("[data-order-chip]", poolBox).forEach((ch) => ch.classList.add("correct"));
+      if (!ok && !isExam) seqBox.classList.add("shake");
       submitAnswer(ok, q, {
+        chosenText: sel.map((x) => x.t).join(" "),
         resetWrong: () => { sel = []; seqBox.classList.remove("shake"); hideFeedback(); paint(); }
       });
     });
@@ -10788,7 +10868,7 @@ function runQuiz(container, cfg) {
       if (busy) return;
       const norm = (s) => String(s || "").trim().toLowerCase().replace(/[٠-٩]/g, (d) => AR_DIGITS.indexOf(d)).replace(/^0+(?=\d)/, "");
       const ok = entered !== "" && norm(entered) === norm(q.a);
-      submitAnswer(ok, q, { resetWrong: () => { entered = ""; paint(); hideFeedback(); } });
+      submitAnswer(ok, q, { chosenText: entered, resetWrong: () => { entered = ""; paint(); hideFeedback(); } });
     });
     paint();
   }
@@ -10832,7 +10912,63 @@ function runQuiz(container, cfg) {
       try { setTimeout(() => speak(q.q || q.kind || cfg.lessonTitle), 450); } catch (e) {}
     }
   }
+  function finishExam() {
+    if (examDone) return; examDone = true;
+    if (quizCleanup) { clearInterval(tick); quizCleanup = null; }
+    const dur = Math.floor((Date.now() - startAt) / 1000);
+    const total = qs.length;
+    const pct = total ? Math.round((correct / total) * 100) : 0;
+    const rows = qs.map((qq, i) => {
+      const rec = examLog[i];
+      if (rec && rec.q === qq) return rec;
+      return { q: qq, correct: false, chosenText: "", unitIdx: qq._unitIdx, unitTitle: qq._unitTitle || "", lessonId: qq._lessonId || "", lessonTitle: qq._lessonTitle || "", lessonObj: qq._lessonObj || null, unitObj: qq._unitObj || null };
+    });
+    const byLesson = {};
+    rows.forEach((r) => { if (!r.lessonId) return; byLesson[r.lessonId] = byLesson[r.lessonId] || { ok: 0, n: 0, title: r.lessonTitle }; byLesson[r.lessonId].n++; if (r.correct) byLesson[r.lessonId].ok++; });
+    Object.keys(byLesson).forEach((lid) => { const g = byLesson[lid]; const lp = Math.round((g.ok / Math.max(1, g.n)) * 100); p.lessonMastery[lid] = { pct: lp, best: Math.max(lp, (p.lessonMastery[lid] || {}).best || 0), mode: "finalExam", title: g.title, world: cfg.worldId, date: new Date().toLocaleDateString("ar-EG") }; });
+    p.seenQs = p.seenQs || {};
+    const seenKey = cfg.seenKey || ("final|" + cfg.worldId + "|" + cfg.gradeKey + "|" + cfg.termKey);
+    const seenArr = new Set(p.seenQs[seenKey] || []);
+    rows.forEach((r) => seenArr.add(qSignature(r.q)));
+    p.seenQs[seenKey] = Array.from(seenArr).slice(-1200);
+    const starsGain = pct >= 90 ? 15 : pct >= 70 ? 10 : pct >= 50 ? 5 : 2;
+    const coinsGain = correct * 2;
+    award(p, cfg.worldId, starsGain, coinsGain);
+    p.lastActivity = { worldId: cfg.worldId, termKey: cfg.termKey, gradeKey: cfg.gradeKey, unitIdx: 0, mode: "finalExam", title: "نموذج امتحان نهائي — " + cfg.lessonTitle };
+    touch(p); saveState(); enqueueSync(studentPayload(p)); renderStudentPill();
+    const gw = ((window.FA_FINALS && window.FA_FINALS.gradeWords) || []).find((x) => pct >= x.min) || { word: "" };
+    const byUnit = {};
+    rows.forEach((r) => { const k = r.unitIdx; byUnit[k] = byUnit[k] || { ok: 0, n: 0, title: r.unitTitle, firstLesson: r }; byUnit[k].n++; if (r.correct) byUnit[k].ok++; });
+    const unitKeys = Object.keys(byUnit).sort((a, b) => (+a) - (+b));
+    const unitBars = unitKeys.map((k) => { const u = byUnit[k]; const up = Math.round((u.ok / Math.max(1, u.n)) * 100); return '<div class="bar-row"><span>' + esc(u.title) + '</span><span class="bar-track"><span class="bar-fill" style="--w:' + esc(cfg.color || "#B45309") + ";display:block;width:" + up + '%"></span></span><span>' + fmtNum(u.ok, cfg.gradeKey) + "/" + fmtNum(u.n, cfg.gradeKey) + " (" + fmtNum(up, cfg.gradeKey) + "%)</span></div>"; }).join("");
+    const mistakes = rows.filter((r) => !r.correct);
+    const correctTextOf = (qq) => qq.kind === "order" ? (qq.parts || []).join(" ") : qq.kind === "match" ? (qq.pairs || []).map((pr) => pr[0] + " ← " + pr[1]).join(" • ") : (qq.a || "");
+    const mistakeHTML = mistakes.length ? unitKeys.map((k) => {
+      const ms = mistakes.filter((r) => r.unitIdx === k); if (!ms.length) return "";
+      return "<h4 style='margin:14px 0 6px'>" + esc(byUnit[k].title) + "</h4>" + ms.map((r) => '<div class="mini-item" style="display:block;margin-bottom:8px"><strong>' + esc(r.q.q || r.q.kind || "سؤال") + '</strong><br>إجابتك: <span style="color:var(--bad);font-weight:800">' + esc(r.chosenText || "لم تُجب") + "</span><br>الإجابة الصحيحة: " + esc(correctTextOf(r.q)) + (r.q.exp ? "<br><small>" + esc(r.q.exp) + "</small>" : "") + "</div>").join("");
+    }).join("") : '<p style="font-weight:800;color:var(--ok)">🎉 لا أخطاء! ورقة كاملة بلا أي خطأ — أحسنت يا بطل!</p>';
+    const weakKeys = unitKeys.filter((k) => mistakes.some((r) => r.unitIdx === k)).sort((a, b) => ((byUnit[a].ok / byUnit[a].n) - (byUnit[b].ok / byUnit[b].n)));
+    const weak = weakKeys.length ? byUnit[weakKeys[0]] : null;
+    container.innerHTML = renderHead() +
+      '<div class="finish-box"><div class="big-emoji">' + (pct >= 50 ? "🏆" : "🌱") + '</div><h3>انتهى النموذج! درجتك: ' + fmtNum(pct, cfg.gradeKey) + '% — ' + esc(gw.word) + "</h3>" +
+      '<p style="font-weight:800;color:var(--muted)">إجابات صحيحة: ' + fmtNum(correct, cfg.gradeKey) + " / " + fmtNum(total, cfg.gradeKey) + "<br>⭐ نجوم: +" + fmtNum(starsGain, cfg.gradeKey) + " &nbsp;•&nbsp; 🪙 كوينز: +" + fmtNum(coinsGain, cfg.gradeKey) + " &nbsp;•&nbsp; ⏱️ الزمن: " + fmtNum(dur, cfg.gradeKey) + " ثانية</p>" +
+      '<div class="panel" style="text-align:right"><h4 style="margin-top:0">📊 نتيجتك في كل وحدة</h4>' + unitBars + "</div>" +
+      '<div class="panel" style="text-align:right"><h4 style="margin-top:0">🩺 أخطاؤك للمراجعة (' + fmtNum(mistakes.length, cfg.gradeKey) + ")</h4>" + mistakeHTML + "</div>" +
+      '<div class="finish-actions">' +
+      '<button type="button" class="btn btn-gold" data-final-new>🎲 نموذج جديد بأسئلة مختلفة</button>' +
+      (weak && weak.firstLesson && weak.firstLesson.lessonObj ? '<button type="button" class="btn btn-primary" data-final-review>📚 راجِع وحدة: ' + esc(weak.title) + "</button>" : "") +
+      '<button type="button" class="btn btn-ghost" data-final-print>🖨️ طباعة النتيجة</button>' +
+      '<button type="button" class="btn btn-ghost" data-final-back>عودة لقسم المراجعات</button></div></div>';
+    const newBtn = container.querySelector("[data-final-new]");
+    if (newBtn) newBtn.addEventListener("click", () => { if (cfg.onNewExam) cfg.onNewExam(); });
+    const revBtn = container.querySelector("[data-final-review]");
+    if (revBtn && weak) revBtn.addEventListener("click", () => openLessonDirect(cfg.worldId, cfg.termKey, weak.firstLesson.unitObj, weak.firstLesson.lessonObj));
+    container.querySelector("[data-final-print]").addEventListener("click", () => printHTML(container.innerHTML));
+    container.querySelector("[data-final-back]").addEventListener("click", () => { container.hidden = true; container.innerHTML = ""; const fh = $("finalsHome"); if (fh) { fh.hidden = false; renderFinalsHub(); } showView("finals"); });
+    beep(pct >= 50 ? "ok" : "bad");
+  }
   function finish() {
+    if (isExam) return finishExam();
     if (quizCleanup) { clearInterval(tick); quizCleanup = null; }
     const pct = qs.length ? Math.round((correct / qs.length) * 100) : 0;
     const dur = Math.floor((Date.now() - startAt) / 1000);
@@ -10853,14 +10989,283 @@ function runQuiz(container, cfg) {
     const certBtn = container.querySelector("[data-cert]");
     if (certBtn) certBtn.addEventListener("click", () => showCertificate({ student: p, worldTitle: (worldById(cfg.worldId) || {}).title, lesson: cfg.lessonTitle, pct, stars: sessionStars }));
     container.querySelector("[data-retry]").addEventListener("click", () => runQuiz(container, cfg));
-    container.querySelector("[data-close-finish]").addEventListener("click", () => { container.hidden = true; container.innerHTML = ""; });
+    container.querySelector("[data-close-finish]").addEventListener("click", () => { container.hidden = true; container.innerHTML = ""; if (cfg.onClose) cfg.onClose(); });
     const closeBtn = container.querySelector("[data-quiz-close]");
-    if (closeBtn) closeBtn.addEventListener("click", () => { container.hidden = true; container.innerHTML = ""; });
+    if (closeBtn) closeBtn.addEventListener("click", () => { container.hidden = true; container.innerHTML = ""; if (cfg.onClose) cfg.onClose(); });
     beep(passed ? "ok" : "bad");
   }
   container.hidden = false;
   renderQ();
   container.scrollIntoView({ behavior: S.settings.reducedMotion ? "auto" : "smooth", block: "start" });
+}
+
+/* ---------- المراجعات النهائية ونماذج الامتحانات المولّدة ---------- */
+let finalsCtx = { termKey: "term1", subjectId: null };
+function finalSubjectWorlds(gradeKey) {
+  const list = [worldById("math"), worldById("arabic"), worldById("english")];
+  if (!isHindiGrade(gradeKey)) list.push(worldById("science"), worldById("social"));
+  return list.filter(Boolean);
+}
+function finalVariantItems(subjectWorldId, gradeKey) {
+  const subj = SUBJECT_WORLDS[subjectWorldId]; const g = subj && subj.grades[gradeKey];
+  const items = [];
+  const push = (t, d) => { if (t && d) items.push({ term: String(t), def: String(d) }); };
+  if (g && g.words) g.words.forEach((w) => push(w[0], w[1]));
+  if (g && g.cards) g.cards.forEach((c) => push(c[0], c[1]));
+  const root = (window.FA_EXTRA_BANKS && window.FA_EXTRA_BANKS[subjectWorldId]) || {};
+  (root.wordsExtra && root.wordsExtra[gradeKey] || []).forEach((w) => push(w[0], w[1]));
+  (root.vocabExtra && root.vocabExtra[gradeKey] || []).forEach((w) => push(w[0], w[1]));
+  (root.pairsExtra && root.pairsExtra[gradeKey] || []).forEach((pr) => push(pr[0], pr[1]));
+  const seen = new Set();
+  return items.filter((it) => !seen.has(it.term) && seen.add(it.term));
+}
+function generateMathVariants(gradeKey, termKey, seedStr, units) {
+  if (!units || !units.length) return [];
+  const gnum = parseInt(String(gradeKey).replace("g", ""), 10) || 1;
+  const rng = mulberry(hashStr(seedStr + ":mathvar:" + gradeKey + ":" + termKey));
+  const out = [];
+  const names = ["أحمد", "مريم", "يوسف", "فاطمة", "عمر", "نور", "خالد", "سلمى", "ليلى", "حسن"];
+  const objs = ["تفاحة", "كتابًا", "قلمًا", "كرة", "برتقالة", "لعبة", "قصّة"];
+  const ri = (lo, hi) => lo + Math.floor(rng() * (hi - lo + 1));
+  const dec = (x) => String(Math.round(x * 100) / 100);
+  const pushMc = (q, a, exp, ui, skills) => {
+    const aNum = typeof a === "number" ? a : parseFloat(a);
+    const cand = [aNum, aNum + ri(1, 3), Math.max(0, aNum - ri(1, 3)), aNum + ri(4, 12)];
+    const opts = [...new Set(cand.map((x) => dec(x)))];
+    let guard = 0;
+    while (opts.length < 4 && guard++ < 24) { const v = dec(aNum + ri(1, 20)); if (!opts.includes(v)) opts.push(v); }
+    if (opts.length < 3) return;
+    out.push({ q, opts: seededShuffle(opts, seedStr + ":mo:" + q), a: dec(aNum), exp, hint: "احسب على مهل خطوة خطوة ثم راجِع الناتج.", skills: skills || "مسائل مولّدة", _unitIdx: ui });
+  };
+  for (let i = 0; i < 48; i++) {
+    const ui = i % units.length;
+    const nm = names[ri(0, names.length - 1)], ob = objs[ri(0, objs.length - 1)];
+    if (gnum <= 2) {
+      const kind = i % 4;
+      if (kind === 0) { const a = ri(3, 60), b = ri(2, 40); pushMc("اجمع: " + a + " + " + b + " = ؟", a + b, a + " + " + b + " = " + (a + b) + ".", ui, "جمع مولّد"); }
+      else if (kind === 1) { const a = ri(20, 90), b = ri(2, a - 1); pushMc("اطرح: " + a + " − " + b + " = ؟", a - b, a + " − " + b + " = " + (a - b) + ".", ui, "طرح مولّد"); }
+      else if (kind === 2) { const had = ri(2, 20), bought = ri(2, 20); pushMc("مع " + nm + " " + had + " " + ob + "، واشترى " + bought + " أخرى. كم أصبح معه؟", had + bought, had + " + " + bought + " = " + (had + bought) + ".", ui, "مسألة كلامية"); }
+      else { let a = ri(11, 99), b = ri(11, 99); if (a === b) b = a + 1; pushMc("أيُّ عدد أكبر: " + a + " أم " + b + "؟", Math.max(a, b), "الأكبر هو " + Math.max(a, b) + ".", ui, "مقارنة أعداد"); }
+    } else if (gnum <= 4) {
+      const kind = i % 5;
+      if (kind === 0) { const a = ri(2, 9), b = ri(2, 9); pushMc("احسب: " + a + " × " + b + " = ؟", a * b, a + " × " + b + " = " + (a * b) + ".", ui, "ضرب مولّد"); }
+      else if (kind === 1) { const b = ri(2, 9), c = ri(2, 9); pushMc("احسب: " + (b * c) + " ÷ " + b + " = ؟", c, (b * c) + " ÷ " + b + " = " + c + " لأن " + b + " × " + c + " = " + (b * c) + ".", ui, "قسمة مولّدة"); }
+      else if (kind === 2) { const groups = ri(2, 9), each = ri(2, 18); pushMc("مع " + nm + " " + groups + " علبًا، في كل علبة " + each + " " + ob + ". كم العدد الكلي؟", groups * each, groups + " × " + each + " = " + (groups * each) + ".", ui, "مسألة ضرب"); }
+      else if (kind === 3) { const a = ri(102, 989); const d = String(a).split(""); const pos = ri(0, 2); const placeVal = [100, 10, 1][pos]; pushMc("ما قيمة الرقم " + d[pos] + " في العدد " + a + "؟", (+d[pos]) * placeVal, "الرقم " + d[pos] + " في خانة " + (pos === 0 ? "المئات" : pos === 1 ? "العشرات" : "الآحاد") + " فقيمته " + ((+d[pos]) * placeVal) + ".", ui, "قيمة مكانية"); }
+      else { const a = ri(120, 850), b = ri(25, 180); pushMc("احسب: " + a + " + " + b + " = ؟", a + b, a + " + " + b + " = " + (a + b) + ".", ui, "جمع ثلاثي"); }
+    } else {
+      const kind = i % 5;
+      if (kind === 0) { const a = ri(12, 480) / 10, b = ri(5, 260) / 10; pushMc("اجمع أو اطرح بدقة: " + dec(a) + " + " + dec(b) + " = ؟", Math.round((a + b) * 100) / 100, dec(a) + " + " + dec(b) + " = " + dec(a + b) + ".", ui, "كسور عشرية"); }
+      else if (kind === 1) { const a = ri(2, 15), b = ri(11, 99) / 10; pushMc("احسب: " + a + " × " + dec(b) + " = ؟", Math.round(a * b * 100) / 100, a + " × " + dec(b) + " = " + dec(a * b) + ".", ui, "ضرب عشري"); }
+      else if (kind === 2) { const base = ri(40, 400), pct = [10, 20, 25, 50][ri(0, 3)]; pushMc("ما قيمة " + pct + "% من " + base + "؟", base * pct / 100, pct + "% من " + base + " = " + dec(base * pct / 100) + ".", ui, "نسبة مئوية"); }
+      else if (kind === 3) { const x1 = ri(2, 12), x2 = ri(2, 12); const g = (a, b) => b ? g(b, a % b) : a; const ans = g(x1 * ri(1, 4), x2 * ri(1, 4)); pushMc("ما العامل المشترك الأكبر للعددين " + (x1 * 2) + " و " + (x2 * 2) + "؟", g(x1 * 2, x2 * 2), "العوامل المشتركة الأكبر = " + g(x1 * 2, x2 * 2) + ".", ui, "عوامل أولية"); }
+      else { const d = ri(3, 12), n1 = ri(1, d - 1), n2 = ri(1, d - 1); pushMc("اجمع: " + n1 + "/" + d + " + " + n2 + "/" + d + " = ؟ (اكتب البسط فقط بعد التوحيد)", n1 + n2, n1 + "/" + d + " + " + n2 + "/" + d + " = " + (n1 + n2) + "/" + d + " فالبسط " + (n1 + n2) + ".", ui, "جمع كسور"); }
+    }
+  }
+  return out;
+}
+function generateFinalVariants(subjectWorldId, gradeKey, termKey, seedStr, units) {
+  const seed = seedStr || "final";
+  if (subjectWorldId === "math") return generateMathVariants(gradeKey, termKey, seed, units);
+  const items = finalVariantItems(subjectWorldId, gradeKey);
+  if (!items.length || !units || !units.length) return [];
+  const rng = mulberry(hashStr(seed + ":variants:" + subjectWorldId + ":" + gradeKey + ":" + termKey));
+  const pickN = (exclude, n, key, field) => {
+    const r2 = mulberry(hashStr(seed + ":dist:" + key));
+    const cand = items.map((i) => i[field]).filter((d) => d !== exclude);
+    const out = [];
+    while (out.length < n && cand.length) { const d = cand.splice(Math.floor(r2() * cand.length), 1)[0]; if (!out.includes(d)) out.push(d); }
+    return out;
+  };
+  const unitFor = (it, idx) => {
+    const hay = it.term + " " + it.def;
+    for (let ui = 0; ui < units.length; ui++) {
+      const hit = units[ui].lessons.some((l) => String(l.title).split(/[^\u0621-\u064A A-Za-z]+/).filter((w) => w.length >= 3).some((w) => hay.includes(w)));
+      if (hit) return ui;
+    }
+    return idx % units.length;
+  };
+  const templates = [(t) => "ما معنى كلمة «" + t + "»؟", (t) => "أيُّ تعريف صحيح للمصطلح «" + t + "»؟", (t) => "اختر المعنى الصحيح لكلمة «" + t + "»:"];
+  const out = [];
+  items.forEach((it, idx) => {
+    const ui = unitFor(it, idx);
+    const lt = templates[Math.floor(rng() * templates.length)];
+    const dOpts = pickDefsSafe(it.def, 3, items, seed, it.term + ":m");
+    if (dOpts.length >= 2) out.push({ q: lt(it.term), opts: seededShuffle([it.def].concat(dOpts), seed + ":vm:" + it.term), a: it.def, exp: "«" + it.term + "» تعني: " + it.def + ".", hint: "فكّر في موقف من حياتك يوضح هذا المعنى.", skills: it.term, _unitIdx: ui });
+    const tOpts = pickTermsSafe(it.term, 3, items, seed, it.term + ":t");
+    if (tOpts.length >= 2) out.push({ q: "أيُّ مصطلح يعني: " + it.def + "؟", opts: seededShuffle([it.term].concat(tOpts), seed + ":vt:" + it.term), a: it.term, exp: "المصطلح الذي يعني «" + it.def + "» هو «" + it.term + "».", hint: "اقرأ التعريف جيدًا وابحث عن الكلمة المطابقة.", skills: it.term, _unitIdx: ui });
+    const isTrue = rng() < 0.5;
+    const shownDef = isTrue ? it.def : (pickDefsSafe(it.def, 1, items, seed, it.term + ":tf")[0] || it.def);
+    out.push({ kind: "tf", q: "«" + it.term + "» تعني: " + shownDef + ".", opts: ["صح", "خطأ"], a: isTrue ? "صح" : "خطأ", exp: isTrue ? "عبارة صحيحة: «" + it.term + "» تعني «" + it.def + "»." : "عبارة خاطئة: «" + it.term + "» تعني «" + it.def + "».", hint: "قارن التعريف المعروض بالمعنى الحقيقي للمصطلح.", skills: it.term, _unitIdx: ui });
+  });
+  return out;
+}
+function pickDefsSafe(excludeDef, n, items, seed, key) {
+  const r2 = mulberry(hashStr(seed + ":ddef:" + key));
+  const cand = items.map((i) => i.def).filter((d) => d !== excludeDef);
+  const out = [];
+  while (out.length < n && cand.length) { const d = cand.splice(Math.floor(r2() * cand.length), 1)[0]; if (!out.includes(d)) out.push(d); }
+  return out;
+}
+function pickTermsSafe(excludeTerm, n, items, seed, key) {
+  const r2 = mulberry(hashStr(seed + ":dterm:" + key));
+  const cand = items.map((i) => i.term).filter((t) => t !== excludeTerm);
+  const out = [];
+  while (out.length < n && cand.length) { const t = cand.splice(Math.floor(r2() * cand.length), 1)[0]; if (!out.includes(t)) out.push(t); }
+  return out;
+}
+function buildFinalPool(subjectWorldId, gradeKey, termKey, seedStr) {
+  const world = worldById(subjectWorldId); if (!world) return { pool: [], units: [] };
+  const units = unitsOf(world, gradeKey, termKey);
+  const pool = []; const seenSig = new Set();
+  units.forEach((unit, ui) => {
+    unit.lessons.forEach((lesson) => {
+      let built = null;
+      try { built = world.kind === "math" ? buildMathLesson(world.id, gradeKey, termKey, lesson) : buildSubjectLesson(world, gradeKey, termKey, lesson, ui); } catch (e) { built = null; }
+      ((built && built.questions) || []).forEach((q) => {
+        if (!q || (!q.q && q.kind !== "order" && q.kind !== "match" && q.kind !== "sort")) return;
+        const kind = q.kind || "mc";
+        if (!["mc", "tf", "type", "pic", "order"].includes(kind)) return;
+        const sig = qSignature(q); if (!sig || seenSig.has(sig)) return; seenSig.add(sig);
+        pool.push(Object.assign({}, q, { _unitIdx: ui, _unitTitle: unit.title, _lessonId: lesson.id, _lessonTitle: lesson.title, _lessonObj: lesson, _unitObj: unit }));
+      });
+    });
+  });
+  (generateFinalVariants(subjectWorldId, gradeKey, termKey, seedStr || "final", units) || []).forEach((q) => {
+    const sig = qSignature(q); if (!sig || seenSig.has(sig)) return; seenSig.add(sig);
+    const unit = units[q._unitIdx] || units[0];
+    const lesson = unit ? (unit.lessons.find((l) => l.title === q._lessonTitle) || unit.lessons[0]) : null;
+    pool.push(Object.assign({}, q, { _unitTitle: unit ? unit.title : "", _lessonId: lesson ? lesson.id : "", _lessonTitle: lesson ? lesson.title : (q._lessonTitle || ""), _lessonObj: lesson || null, _unitObj: unit || null }));
+  });
+  return { pool, units };
+}
+function sampleFinalQuestions(subjectWorldId, gradeKey, termKey, count, seedStr) {
+  const p = me();
+  const built = buildFinalPool(subjectWorldId, gradeKey, termKey, seedStr);
+  const pool = built.pool;
+  if (p) { p.seenQs = p.seenQs || {}; }
+  const seenKey = "final|" + subjectWorldId + "|" + gradeKey + "|" + termKey;
+  const seen = new Set(p ? (p.seenQs[seenKey] || []) : []);
+  const byUnit = {};
+  pool.forEach((q) => { (byUnit[q._unitIdx] = byUnit[q._unitIdx] || []).push(q); });
+  const unitIdxs = Object.keys(byUnit).map(Number);
+  unitIdxs.forEach((ui) => {
+    const arr = byUnit[ui];
+    const unseen = arr.filter((q) => !seen.has(qSignature(q)));
+    const seenPart = arr.filter((q) => seen.has(qSignature(q)));
+    byUnit[ui] = seededShuffle(unseen, seedStr + ":u" + ui).concat(seededShuffle(seenPart, seedStr + ":s" + ui));
+  });
+  const orderUnits = seededShuffle(unitIdxs.slice(), seedStr + ":units");
+  const picked = []; const used = new Set();
+  let round = 0;
+  while (picked.length < count) {
+    let progressed = false;
+    for (const ui of orderUnits) {
+      if (picked.length >= count) break;
+      const arr = byUnit[ui];
+      if (round < arr.length) { const q = arr[round]; const sg = qSignature(q); if (!used.has(sg)) { used.add(sg); picked.push(q); progressed = true; } }
+    }
+    round++; if (!progressed) break;
+  }
+  const band = gradeBand(gradeKey);
+  return picked.map((q) => {
+    let qq = Object.assign({}, q);
+    if (band === "early" && !qq.kind && Array.isArray(qq.opts) && qq.opts.length > 3) {
+      const distract = seededShuffle(qq.opts.filter((o) => o !== qq.a), seedStr + ":early:" + qq.q).slice(0, 2);
+      qq.opts = seededShuffle([qq.a].concat(distract), seedStr + ":opts:" + qq.q);
+    } else if (!qq.kind && Array.isArray(qq.opts) && qq.opts.length > 1) {
+      qq.opts = seededShuffle(qq.opts.slice(), seedStr + ":opts:" + qq.q);
+    }
+    qq = normalizeQuestionForGrade(qq, gradeKey, subjectWorldId);
+    return Object.assign({}, qq, { _unitIdx: q._unitIdx, _unitTitle: q._unitTitle, _lessonId: q._lessonId, _lessonTitle: q._lessonTitle, _lessonObj: q._lessonObj, _unitObj: q._unitObj });
+  });
+}
+function buildFinalSummary(subjectWorldId, gradeKey, termKey) {
+  const built = buildFinalPool(subjectWorldId, gradeKey, termKey, "summary:" + subjectWorldId + ":" + gradeKey + ":" + termKey);
+  const byUnit = {};
+  built.pool.forEach((q) => {
+    const k = q._unitIdx; byUnit[k] = byUnit[k] || { skills: {} };
+    String(q.skills || "").split(/[,\s]+/).forEach((w) => { w = w.trim(); if (w.length >= 3) byUnit[k].skills[w] = (byUnit[k].skills[w] || 0) + 1; });
+  });
+  return built.units.map((u, ui) => ({
+    title: u.title,
+    lessons: u.lessons.map((l) => l.title),
+    skills: Object.keys((byUnit[ui] || {}).skills || {}).sort((a, b) => byUnit[ui].skills[b] - byUnit[ui].skills[a]).slice(0, 10)
+  }));
+}
+function finalDetailHTML(subjectWorldId, gradeKey, termKey) {
+  const w = worldById(subjectWorldId); if (!w) return "";
+  const F = window.FA_FINALS || {};
+  const sum = buildFinalSummary(subjectWorldId, gradeKey, termKey);
+  const tip = (F.tips || {})[w.subjectId || w.id] || "";
+  const unitsHTML = sum.map((u) => '<details class="panel" style="margin-bottom:10px"><summary style="cursor:pointer;font-weight:800">' + esc(u.title) + ' <span style="color:var(--muted)">(' + fmtNum(u.lessons.length, gradeKey) + ' دروس)</span></summary><div style="margin-top:8px"><strong>🎯 الدروس:</strong><br>' + u.lessons.map((x) => esc(x)).join(" • ") + (u.skills.length ? '<br><strong>🔑 مهارات مفتاحية يركز عليها النموذج:</strong><br>' + u.skills.map((x) => esc(x)).join(" • ") : "") + "</div></details>").join("");
+  return '<div id="finalsDetail" style="margin-top:18px"><div class="hub-hero" style="--w:' + w.color + '"><h2>' + w.icon + " تلخيص منهج " + esc(w.title) + " — " + (termKey === "term1" ? "الترم الأول" : "الترم الثاني") + '</h2><p>' + esc((F.blueprint || {})[w.subjectId || w.id] || "") + "</p>" + (tip ? '<p style="font-weight:800">💡 ' + esc(tip) + "</p>" : "") + '<button type="button" class="btn btn-gold" data-final-exam-now="' + w.id + '">🏆 ابدأ نموذج امتحان الآن</button></div>' + unitsHTML + "</div>";
+}
+function renderFinalsHub() {
+  const p = me(); const home = $("finalsHome"); if (!p || !home) return;
+  const gradeKey = p.gradeKey; const termKey = finalsCtx.termKey || "term1";
+  const F = window.FA_FINALS || {};
+  const band = gradeBand(gradeKey);
+  const count = (F.counts || {})[band] || 20;
+  const mins = Math.round(((F.durations || {})[band] || 1800) / 60);
+  const subjects = finalSubjectWorlds(gradeKey);
+  if (finalsCtx.subjectId && !subjects.some((w) => w.id === finalsCtx.subjectId)) finalsCtx.subjectId = null;
+  const cards = subjects.map((w) => {
+    const units = unitsOf(w, gradeKey, termKey);
+    const nLessons = units.reduce((a, u) => a + u.lessons.length, 0);
+    return '<article class="world-card" style="--w:' + w.color + '"><div class="world-card-icon">' + w.icon + '</div><h3>' + esc(w.title) + '</h3><p>' + esc((F.blueprint || {})[w.subjectId || w.id] || w.desc) + '</p><div class="world-meta"><span>📚 ' + fmtNum(units.length, gradeKey) + ' وحدة</span><span>🎯 ' + fmtNum(nLessons, gradeKey) + ' درسًا</span><span>📝 ' + fmtNum(count, gradeKey) + ' سؤالًا • ⏱️ ' + fmtNum(mins, gradeKey) + ' دقيقة</span></div><div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px">' +
+      '<button type="button" class="btn btn-world btn-sm" data-final-summary="' + w.id + '" style="--w:' + w.color + '">📖 تلخيص المنهج</button>' +
+      '<button type="button" class="btn btn-ghost btn-sm" data-final-review="' + w.id + '">🔁 مراجعة سريعة</button>' +
+      '<button type="button" class="btn btn-gold btn-sm" data-final-exam="' + w.id + '">🏆 نموذج امتحان</button></div></article>';
+  }).join("");
+  const detail = finalsCtx.subjectId ? finalDetailHTML(finalsCtx.subjectId, gradeKey, termKey) : "";
+  home.innerHTML = '<div class="hub-hero"><h2>🏆 المراجعات النهائية ونماذج الامتحانات</h2><p>اختر المادة: ملخص منهج الترم كله + مراجعة سريعة + نموذج امتحان مولّد يغطي كل الوحدات بمؤقت ودرجة وتقرير أخطاء — وكل دخول بنموذج جديد بأسئلة مختلفة.</p></div>' +
+    '<div class="controls-bar"><div class="ctl"><label class="fld-label">الفصل الدراسي</label><div class="seg">' +
+    '<button type="button" class="seg-btn' + (termKey === "term1" ? " active" : "") + '" data-final-term="term1">☀️ الترم الأول (نصف العام)</button>' +
+    '<button type="button" class="seg-btn' + (termKey === "term2" ? " active" : "") + '" data-final-term="term2">🌸 الترم الثاني</button></div></div></div>' +
+    '<div class="worlds-grid">' + cards + "</div>" + detail;
+  $$("#finalsHome [data-final-term]").forEach((b) => b.addEventListener("click", () => { finalsCtx.termKey = b.dataset.finalTerm; renderFinalsHub(); }));
+  $$("#finalsHome [data-final-summary]").forEach((b) => b.addEventListener("click", () => { finalsCtx.subjectId = b.dataset.finalSummary; renderFinalsHub(); const d = $("finalsDetail"); if (d) d.scrollIntoView({ behavior: S.settings.reducedMotion ? "auto" : "smooth" }); }));
+  $$("#finalsHome [data-final-review]").forEach((b) => b.addEventListener("click", () => startFinalReview(b.dataset.finalReview, termKey)));
+  $$("#finalsHome [data-final-exam]").forEach((b) => b.addEventListener("click", () => startFinalExam(b.dataset.finalExam, termKey)));
+  const exBtn = $("#finalsHome [data-final-exam-now]");
+  if (exBtn) exBtn.addEventListener("click", () => startFinalExam(exBtn.dataset.finalExamNow, termKey));
+}
+function finalsBackHome() {
+  const box = $("finalsPlayer"); if (box) { box.hidden = true; box.innerHTML = ""; }
+  const fh = $("finalsHome"); if (fh) { fh.hidden = false; renderFinalsHub(); }
+}
+function startFinalReview(subjectWorldId, termKey) {
+  const p = me(); if (!p) return;
+  const gradeKey = p.gradeKey; const w = worldById(subjectWorldId); if (!w) return;
+  const F = window.FA_FINALS || {}; const count = F.reviewCount || 12;
+  const qs = sampleFinalQuestions(subjectWorldId, gradeKey, termKey, count, "review:" + p.studentId + ":" + Date.now());
+  if (!qs.length) { toast("📭 لا توجد أسئلة مراجعة لهذه المادة في هذا الترم بعد."); return; }
+  $("finalsHome").hidden = true;
+  const box = $("finalsPlayer"); box.hidden = false;
+  runQuiz(box, { mode: "formative", worldId: w.id, gradeKey, termKey, unitIdx: 0, lessonId: "final-review-" + subjectWorldId + "-" + gradeKey + "-" + termKey, lessonTitle: "مراجعة نهائية — " + w.title, title: "🔁 مراجعة سريعة — " + w.title, questions: qs, onClose: finalsBackHome });
+}
+function startFinalExam(subjectWorldId, termKey) {
+  const p = me(); if (!p) return;
+  const gradeKey = p.gradeKey; const w = worldById(subjectWorldId); if (!w) return;
+  const F = window.FA_FINALS || {}; const band = gradeBand(gradeKey);
+  const count = (F.counts || {})[band] || 20;
+  const durationSec = (F.durations || {})[band] || 1800;
+  const seed = "exam:" + p.studentId + ":" + subjectWorldId + ":" + gradeKey + ":" + termKey + ":" + Date.now();
+  const qs = sampleFinalQuestions(subjectWorldId, gradeKey, termKey, count, seed);
+  if (!qs.length) { toast("📭 لا توجد أسئلة كافية لهذا النموذج بعد."); return; }
+  $("finalsHome").hidden = true;
+  const box = $("finalsPlayer"); box.hidden = false;
+  runQuiz(box, {
+    mode: "finalExam", worldId: w.id, gradeKey, termKey, unitIdx: 0,
+    lessonId: "final-exam-" + subjectWorldId, lessonTitle: "نموذج نهائي — " + w.title,
+    title: "🏆 نموذج امتحان " + w.title + " — " + (termKey === "term1" ? "الترم الأول" : "الترم الثاني"),
+    questions: qs, durationSec, color: w.color,
+    seenKey: "final|" + w.id + "|" + gradeKey + "|" + termKey,
+    meta: { outcome: "نموذج مولّد يغطي وحدات الترم كلها (" + fmtNum(qs.length, gradeKey) + " سؤالًا) بلا تلميحات، ودرجتك وأخطاؤك تظهر في النهاية." },
+    onNewExam: () => startFinalExam(subjectWorldId, termKey),
+    onClose: finalsBackHome
+  });
 }
 
 /* ---------- الشهادات والتقارير ---------- */

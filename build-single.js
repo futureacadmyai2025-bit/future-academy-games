@@ -27,6 +27,7 @@ const scriptsInOrder = [
   "assets/js/data/bank-social.js",
   "assets/js/data/bank-math.js",
   "assets/js/data/data-lifeskills.js",
+  "assets/js/data/data-finals.js",
   "assets/js/data/data-activities.js",
   "assets/js/app.js"
 ];

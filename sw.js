@@ -1,5 +1,5 @@
 /* Service Worker — كاش المنصة للعمل دون اتصال بعد أول زيارة */
-var CACHE = "fa-games-v7";
+var CACHE = "fa-games-v8";
 var CORE = [
   "./", "index.html", "icon.svg", "manifest.webmanifest",
   "assets/css/app.css",
@@ -15,6 +15,7 @@ var CORE = [
   "assets/js/data/bank-social.js",
   "assets/js/data/bank-math.js",
   "assets/js/data/data-lifeskills.js",
+  "assets/js/data/data-finals.js",
   "assets/js/data/data-activities.js",
   "assets/js/app.js",
   "games/adventure-g1.html",
