@@ -1,5 +1,5 @@
 /* Service Worker — كاش المنصة للعمل دون اتصال بعد أول زيارة */
-var CACHE = "fa-games-v5";
+var CACHE = "fa-games-v6";
 var CORE = [
   "./", "index.html", "icon.svg", "manifest.webmanifest",
   "assets/css/app.css",

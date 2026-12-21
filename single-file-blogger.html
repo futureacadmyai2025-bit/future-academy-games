@@ -11650,6 +11650,15 @@ function renderProfile() {
 }
 
 /* ---------- لوحة المعلم ---------- */
+function openAdminPanel() {
+  $("pinModal").hidden = true;
+  $("gateScreen").hidden = true;
+  $("appShell").hidden = false;
+  if (!me()) $("studentPill").innerHTML = "";
+  buildRibbon();
+  renderAdmin();
+  showView("admin");
+}
 function openPinModal(forSetup) {
   $("pinModal").hidden = false;
   $("pinModalTitle").textContent = forSetup ? "🔐 تعيين الرقم السري للمعلم" : "🔐 منطقة المعلم";
@@ -11658,20 +11667,25 @@ function openPinModal(forSetup) {
 }
 async function submitPin() {
   const pin = $("pinInput").value.trim(); const err = $("pinError");
-  if (S.pinLockUntil && Date.now() < S.pinLockUntil) { err.hidden = false; err.textContent = "🔒 تم قفل المحاولات مؤقتًا بسبب محاولات خاطئة. انتظر قليلًا ثم حاول مجددًا."; return; }
-  if (!S.adminPinHash) {
-    if (pin.replace(/[٠-٩]/g, (d) => AR_DIGITS.indexOf(d)).length < 4) { err.hidden = false; err.textContent = "عيّن رقمًا من 4 أرقام على الأقل."; return; }
-    S.adminPinHash = await hashPin(pin.replace(/[٠-٩]/g, (d) => AR_DIGITS.indexOf(d)));
-    S.adminUnlocked = true; saveState(); $("pinModal").hidden = true; buildRibbon(); toast("✅ تم تعيين رقم المعلم وفتح اللوحة"); renderAdmin(); showView("admin");
-    return;
-  }
-  const h = await hashPin(pin.replace(/[٠-٩]/g, (d) => AR_DIGITS.indexOf(d)));
-  if (h === S.adminPinHash) {
-    S.adminUnlocked = true; S.pinFailures = 0; saveState(); $("pinModal").hidden = true; buildRibbon(); toast("🔓 مرحبًا أستاذنا — لوحة المعلم مفتوحة"); renderAdmin(); showView("admin");
-  } else {
-    S.pinFailures = (S.pinFailures || 0) + 1;
-    if (S.pinFailures >= 5) { S.pinLockUntil = Date.now() + 60000; S.pinFailures = 0; }
-    saveState(); err.hidden = false; err.textContent = "الرقم السري غير صحيح.";
+  try {
+    if (S.pinLockUntil && Date.now() < S.pinLockUntil) { err.hidden = false; err.textContent = "🔒 تم قفل المحاولات مؤقتًا بسبب محاولات خاطئة. انتظر قليلًا ثم حاول مجددًا."; return; }
+    if (!S.adminPinHash) {
+      if (pin.replace(/[٠-٩]/g, (d) => AR_DIGITS.indexOf(d)).length < 4) { err.hidden = false; err.textContent = "عيّن رقمًا من 4 أرقام على الأقل."; return; }
+      S.adminPinHash = await hashPin(pin.replace(/[٠-٩]/g, (d) => AR_DIGITS.indexOf(d)));
+      S.adminUnlocked = true; saveState(); openAdminPanel(); toast("✅ تم تعيين رقم المعلم وفتح اللوحة");
+      return;
+    }
+    const h = await hashPin(pin.replace(/[٠-٩]/g, (d) => AR_DIGITS.indexOf(d)));
+    if (h === S.adminPinHash) {
+      S.adminUnlocked = true; S.pinFailures = 0; saveState(); openAdminPanel(); toast("🔓 مرحبًا أستاذنا — لوحة المعلم مفتوحة");
+    } else {
+      S.pinFailures = (S.pinFailures || 0) + 1;
+      if (S.pinFailures >= 5) { S.pinLockUntil = Date.now() + 60000; S.pinFailures = 0; }
+      saveState(); err.hidden = false; err.textContent = "الرقم السري غير صحيح.";
+    }
+  } catch (e) {
+    $("pinModal").hidden = false;
+    err.hidden = false; err.textContent = "حدث خطأ أثناء فتح اللوحة. حاول مجددًا — وإن تكرر، أعد تحميل الصفحة.";
   }
 }
 let linkCsvRows = [];
@@ -11984,7 +11998,7 @@ function init() {
   $("gateEnterBtn").addEventListener("click", gateEnter);
   $("gatePin").addEventListener("keydown", (e) => { if (e.key === "Enter") gateEnter(); });
   $("gateName").addEventListener("keydown", (e) => { if (e.key === "Enter") gateEnter(); });
-  $("gateTeacherBtn").addEventListener("click", () => openPinModal(!S.adminPinHash));
+  $("gateTeacherBtn").addEventListener("click", () => { if (S.adminUnlocked) openAdminPanel(); else openPinModal(!S.adminPinHash); });
   $("resumeGoBtn").addEventListener("click", () => { if (S.activeId) enterApp(); });
 
   $("btnLeader").addEventListener("click", () => { showView("leaderboard"); renderLeaderboard(); });
