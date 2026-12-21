@@ -1801,18 +1801,13 @@ function renderProfile() {
 
 /* ---------- لوحة المعلم ---------- */
 function openAdminPanel() {
-  console.log("[admin-debug] openAdminPanel begin secure=" + window.isSecureContext + " subtle=" + !!(window.crypto && crypto.subtle));
   $("pinModal").hidden = true;
   $("gateScreen").hidden = true;
   $("appShell").hidden = false;
-  console.log("[admin-debug] toggles done gateHidden=" + $("gateScreen").hidden + " appHidden=" + $("appShell").hidden);
   if (!me()) $("studentPill").innerHTML = "";
   buildRibbon();
-  console.log("[admin-debug] buildRibbon done");
   renderAdmin();
-  console.log("[admin-debug] renderAdmin done");
   showView("admin");
-  console.log("[admin-debug] showView done adminHidden=" + $("view-admin").hidden);
 }
 function openPinModal(forSetup) {
   $("pinModal").hidden = false;
@@ -1822,7 +1817,6 @@ function openPinModal(forSetup) {
 }
 async function submitPin() {
   const pin = $("pinInput").value.trim(); const err = $("pinError");
-  console.log("[admin-debug] submitPin start hashSet=" + !!S.adminPinHash + " pinLen=" + pin.length);
   try {
     if (S.pinLockUntil && Date.now() < S.pinLockUntil) { err.hidden = false; err.textContent = "🔒 تم قفل المحاولات مؤقتًا بسبب محاولات خاطئة. انتظر قليلًا ثم حاول مجددًا."; return; }
     if (!S.adminPinHash) {
@@ -1840,7 +1834,6 @@ async function submitPin() {
       saveState(); err.hidden = false; err.textContent = "الرقم السري غير صحيح.";
     }
   } catch (e) {
-    console.error("[admin-debug] submitPin error: " + (e && e.message));
     $("pinModal").hidden = false;
     err.hidden = false; err.textContent = "حدث خطأ أثناء فتح اللوحة. حاول مجددًا — وإن تكرر، أعد تحميل الصفحة.";
   }

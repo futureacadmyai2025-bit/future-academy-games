@@ -1,5 +1,5 @@
 /* Service Worker — كاش المنصة للعمل دون اتصال بعد أول زيارة */
-var CACHE = "fa-games-v6";
+var CACHE = "fa-games-v7";
 var CORE = [
   "./", "index.html", "icon.svg", "manifest.webmanifest",
   "assets/css/app.css",
@@ -39,6 +39,16 @@ self.addEventListener("activate", function (e) {
 self.addEventListener("fetch", function (e) {
   var url = new URL(e.request.url);
   if (e.request.method !== "GET" || url.origin !== self.location.origin) return;
+  var isMainCode = url.pathname.endsWith("app.js") || url.pathname.endsWith("index.html") || url.pathname.endsWith("/");
+  if (isMainCode) {
+    e.respondWith(
+      fetch(e.request).then(function (res) {
+        if (res && res.ok) { var copy = res.clone(); caches.open(CACHE).then(function (c) { c.put(e.request, copy); }); }
+        return res;
+      }).catch(function () { return caches.match(e.request); })
+    );
+    return;
+  }
   e.respondWith(
     caches.match(e.request).then(function (cached) {
       var network = fetch(e.request).then(function (res) {
